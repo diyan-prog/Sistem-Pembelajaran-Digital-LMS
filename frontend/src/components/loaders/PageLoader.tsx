@@ -14,7 +14,7 @@ export interface PageLoaderProps {
 export const PageLoader: React.FC<PageLoaderProps> = ({
   delay = 150,
   text = 'Memuat halaman...',
-  logoSrc = '/SMK_Negeri_2_Indramayu.png',
+  logoSrc = '/img/baru/SMK_Negeri_2_Indramayu.png',
   className = '',
 }) => {
   const [shouldRender, setShouldRender] = useState(delay === 0);

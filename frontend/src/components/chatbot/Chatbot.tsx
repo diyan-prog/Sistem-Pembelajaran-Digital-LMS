@@ -160,7 +160,7 @@ export function Chatbot() {
             className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 hover:scale-105 active:scale-95 transition-transform duration-200 bg-transparent flex items-center justify-center outline-none"
             style={{ background: 'transparent' }}
           >
-            <img src="/robot.png" alt="EduBot Robot" className="w-full h-full object-contain animate-float drop-shadow-[0_2px_6px_rgba(0,0,0,0.25)]" style={{ background: 'transparent' }} />
+            <img src="/img/baru/robot.png" alt="EduBot Robot" className="w-full h-full object-contain animate-float drop-shadow-[0_2px_6px_rgba(0,0,0,0.25)]" style={{ background: 'transparent' }} />
           </button>
         )}
       </div>
@@ -174,7 +174,7 @@ export function Chatbot() {
           <div className="bg-[#0B3D5F] text-white px-4 sm:px-5 py-3.5 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3 min-w-0">
               <div className="relative w-12 h-12 overflow-visible flex items-center justify-center shrink-0">
-                <img src="/robot.png" alt="EduBot Robot" className="w-12 h-12 object-contain animate-float drop-shadow-[0_2px_6px_rgba(0,0,0,0.25)]" style={{ background: 'transparent' }} />
+                <img src="/img/baru/robot.png" alt="EduBot Robot" className="w-12 h-12 object-contain animate-float drop-shadow-[0_2px_6px_rgba(0,0,0,0.25)]" style={{ background: 'transparent' }} />
                 <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0B3D5F]" />
               </div>
               <div className="min-w-0">

@@ -107,7 +107,7 @@ export function Login() {
       <div className="hidden lg:flex w-[46%] wave-bg text-white flex-col relative overflow-hidden">
         {/* Photo background */}
         <img
-          src={`${import.meta.env.BASE_URL}halaman smk.jpeg`}
+          src={`${import.meta.env.BASE_URL}img/baru/halaman smk.jpeg`}
           alt=""
           className="absolute inset-0 w-full h-full object-cover opacity-15"
         />
@@ -133,7 +133,7 @@ export function Login() {
           {/* Photo card */}
           <div className="rounded-2xl overflow-hidden ring-1 ring-white/15 shadow-lg">
             <img
-              src={`${import.meta.env.BASE_URL}halaman smk.jpeg`}
+              src={`${import.meta.env.BASE_URL}img/baru/halaman smk.jpeg`}
               alt="SMK Negeri 2 Indramayu"
               className="w-full h-60 object-cover"
             />
