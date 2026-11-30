@@ -38,6 +38,17 @@ func (f *fakeAkunRepo) UpdateProfileStatus(ctx context.Context, id, status strin
 	return f.err
 }
 func (f *fakeAkunRepo) ResetPassword(ctx context.Context, id, password string) error { return f.err }
+func (f *fakeAkunRepo) FindEmailByIdentifier(ctx context.Context, identifier string) (string, error) {
+	if f.err != nil {
+		return "", f.err
+	}
+	for _, key := range []string{"email", "full_name"} {
+		if v, ok := f.profile[key].(string); ok && v == identifier {
+			return v, nil
+		}
+	}
+	return "", nil
+}
 
 func TestAkunServiceGetProfile(t *testing.T) {
 	want := map[string]interface{}{"full_name": "Budi", "role": "guru"}

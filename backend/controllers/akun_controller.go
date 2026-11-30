@@ -2,6 +2,7 @@ package controllers
 
 import (
 	"net/http"
+	"strings"
 
 	"github.com/labstack/echo/v4"
 
@@ -23,6 +24,30 @@ func (ctl *AkunController) Me(c echo.Context) error {
 	return write(c, c.Get("legacy") == true, http.StatusOK, data, nil, err)
 }
 
+// Identify memetakan email/username/NIS/NIP menjadi email akun. Publik agar
+// form login bisa memakai identitas selain email sebelum memanggil Supabase Auth.
+func (ctl *AkunController) Identify(c echo.Context) error {
+	var payload struct {
+		Identifier string `json:"identifier"`
+		Email      string `json:"email"`
+	}
+	if err := c.Bind(&payload); err != nil {
+		return write(c, false, 0, nil, nil, bindError(err))
+	}
+	identifier := payload.Identifier
+	if strings.TrimSpace(identifier) == "" {
+		identifier = payload.Email
+	}
+	email, err := ctl.svc.ResolveEmail(c.Request().Context(), identifier)
+	if err != nil {
+		return write(c, false, http.StatusOK, nil, nil, err)
+	}
+	if email == "" {
+		// Jangan bocorkan akun mana yang ada: jawab sama seperti kredensial salah.
+		email = strings.TrimSpace(identifier)
+	}
+	return write(c, false, http.StatusOK, map[string]string{"email": email}, nil, nil)
+}
 func (ctl *AkunController) UpdateMe(c echo.Context) error {
 	var payload models.SelfProfilePayload
 	if err := c.Bind(&payload); err != nil {

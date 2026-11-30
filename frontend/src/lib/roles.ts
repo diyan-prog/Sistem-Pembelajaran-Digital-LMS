@@ -3,14 +3,27 @@ import { BarChart3, BookOpen, CalendarDays, ClipboardCheck, ClipboardList, FileB
 export type Role = 'siswa' | 'guru' | 'wali' | 'kepsek' | 'tu'
 export type Menu = { label: string; icon: LucideIcon; to: string }
 
-/** Normalisasi role dari DB ke enum frontend. */
-export function toRole(value: unknown): Role {
+/** Normalisasi role dari DB ke enum frontend; null bila nilai tidak dikenal. */
+export function roleFromUnknown(value: unknown): Role | null {
   const s = String(value ?? '').trim().toLowerCase().replace(/[\s_]+/g, '-')
+  if (!s) return null
   if (s === 'tu' || s === 'admin' || s === 'super-admin' || s === 'tata-usaha') return 'tu'
   if (s === 'kepsek' || s === 'kepala-sekolah' || s.includes('kepala')) return 'kepsek'
   if (s.includes('wali')) return 'wali'
   if (s.includes('guru')) return 'guru'
-  return 'siswa'
+  if (s.includes('siswa')) return 'siswa'
+  return null
+}
+
+/** Varian longgar untuk data lama yang tidak boleh kehilangan peran. */
+export function toRole(value: unknown): Role {
+  return roleFromUnknown(value) ?? 'siswa'
+}
+
+/** Status profil yang tidak boleh masuk ke aplikasi. */
+export function isInactiveStatus(value: unknown): boolean {
+  const s = String(value ?? '').trim().toLowerCase()
+  return s === 'nonaktif' || s === 'inactive' || s === 'ditangguhkan' || s === 'suspend'
 }
 
 export function homePath(role: Role): string {
@@ -27,8 +40,8 @@ export function resolveRole(profile: unknown, authUser?: unknown): Role | null {
   const u = authUser as { user_metadata?: Record<string, unknown>; app_metadata?: Record<string, unknown> } | null | undefined
   const candidates = [p?.role, u?.user_metadata?.role, u?.app_metadata?.role]
   for (const c of candidates) {
-    const s = String(c ?? '').trim()
-    if (s) return toRole(s)
+    const role = roleFromUnknown(c)
+    if (role) return role
   }
   return null
 }

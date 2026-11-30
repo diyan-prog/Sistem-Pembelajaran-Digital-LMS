@@ -33,9 +33,87 @@ const usePresensiData = (offId?: string) => {
 
 export function PresensiPick() {
   const offs = mine()
-  
-  return <div><PageHeader crumbs={useCrumbs({ l: 'Presensi' })} title="Presensi" subtitle="Pilih kelas untuk melihat daftar pertemuan dan mengelola presensi" />
-    <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">{offs.map((o) => <Link key={o.id} to={`/guru/presensi/${o.id}`}><Card hover className="h-full"><div className="flex items-center gap-3"><span className="w-12 h-12 rounded-2xl bg-primary-light text-primary-dark flex items-center justify-center"><ClipboardCheck /></span><div><b className="block uppercase leading-snug">{offeringTitle(o)}</b><span className="text-xs text-muted">{kelasById(o.kelasId).nama} • {studentsOf(o.kelasId).length} siswa</span></div></div><div className="mt-4 text-sm flex justify-between"><span className="text-muted">Pertemuan terlaksana</span><b>{o.done} / {o.total}</b></div><Progress value={(o.done / o.total) * 100} tone="green" className="mt-2" /></Card></Link>)}</div></div>
+  const totalSesi = offs.reduce((a, o) => a + o.total, 0)
+  const doneSesi = offs.reduce((a, o) => a + o.done, 0)
+
+  return (
+    <div className="space-y-6">
+      <div className="relative left-1/2 -translate-x-1/2 w-screen -mt-8 overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]">
+        <div
+          className="absolute -right-20 -bottom-24 w-96 h-96 rounded-full bg-white/[0.06] pointer-events-none"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 max-w-[1320px] mx-auto px-4 lg:px-6 py-6">
+          <h1 className="text-xl sm:text-2xl font-extrabold uppercase tracking-tight">
+            Presensi Kelas
+          </h1>
+          <p className="text-xs sm:text-sm text-white/85 mt-0.5">
+            Pilih kelas untuk melihat daftar pertemuan dan mengelola presensi
+          </p>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-7 pt-4 border-t border-white/15 text-xs">
+            <div>
+              <div className="text-white/75">Kelas Diampu</div>
+              <div className="font-bold text-sm mt-0.5">{offs.length} kelas</div>
+            </div>
+            <div>
+              <div className="text-white/75">Pertemuan Terlaksana</div>
+              <div className="font-bold text-sm mt-0.5">{doneSesi} sesi</div>
+            </div>
+            <div>
+              <div className="text-white/75">Total Rencana Sesi</div>
+              <div className="font-bold text-sm mt-0.5">{totalSesi} sesi</div>
+            </div>
+            <div>
+              <div className="text-white/75">Progres Semester</div>
+              <div className="font-bold text-sm mt-0.5">
+                {totalSesi ? Math.round((doneSesi / totalSesi) * 100) : 0}%
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        <Link
+          to="/guru/beranda"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline"
+        >
+          <ArrowLeft size={16} />
+          Kembali ke Beranda
+        </Link>
+
+        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+          {offs.map((o) => (
+            <Link key={o.id} to={`/guru/presensi/${o.id}`}>
+              <Card hover className="h-full !p-5">
+                <div className="flex items-center gap-3">
+                  <span className="w-11 h-11 rounded-xl bg-primary-light text-primary flex items-center justify-center shrink-0">
+                    <ClipboardCheck size={20} />
+                  </span>
+                  <div className="min-w-0">
+                    <b className="block uppercase text-sm leading-snug truncate">
+                      {offeringTitle(o)}
+                    </b>
+                    <span className="text-xs text-muted">
+                      {kelasById(o.kelasId).nama} • {studentsOf(o.kelasId).length} siswa
+                    </span>
+                  </div>
+                </div>
+                <div className="mt-4 text-xs flex justify-between">
+                  <span className="text-muted">Pertemuan terlaksana</span>
+                  <b>
+                    {o.done} / {o.total}
+                  </b>
+                </div>
+                <Progress value={o.total ? (o.done / o.total) * 100 : 0} tone="blue" className="mt-2" />
+              </Card>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
 }
 export function PresensiList() {
   const { offId } = useParams(); const o = offeringById(offId!); const nav = useNavigate(); const { toast } = useApp(); const base = sesiOf(o.id)

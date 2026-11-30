@@ -1,41 +1,50 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { Logo } from '@/components/layouts';
-import { resolveRole, homePath, type Role } from '@/lib/roles';
+import { resolveRole, homePath, isInactiveStatus, type Role } from '@/lib/roles';
 import { useApp } from '@/context';
 import { supabase } from '@/lib/supabase';
-import { getMeGo, type MeGo } from '@/services/api-go';
+import { getMeGo, identifyLogin, type MeGo } from '@/services/api-go';
+import PageLoader from '@/components/loaders/PageLoader';
 
-function profileFromSession(session: any, role: Role) {
-  const meta = session?.user?.user_metadata ?? {};
+/**
+ * Supabase membalas 400 dengan error_code berbeda-beda. Pesannya perlu
+ * dibedakan agar pengguna tahu harus apa: salah kata sandi, email belum
+ * dikonfirmasi, akun diblokir, atau terlalu sering mencoba.
+ */
+function loginErrorMessage(err: any): string {
+  const code = err?.code ?? err?.error_code ?? '';
+  const status = err?.status ?? null;
+  if (status === 429 || code === 'over_request_rate_limit' || code === 'over_email_send_rate_limit') {
+    return 'Terlalu banyak percobaan masuk. Tunggu beberapa menit lalu coba lagi.';
+  }
+  if (code === 'email_not_confirmed') return 'Email belum dikonfirmasi. Hubungi Tata Usaha.';
+  if (code === 'user_banned') return 'Akun diblokir. Hubungi Tata Usaha.';
+  if (code === 'signup_disabled') return 'Pendaftaran akun dinonaktifkan. Hubungi Tata Usaha.';
+  if (code === 'validation_failed') return 'Format email/identitas tidak valid. Periksa kembali.';
+  return 'Email/username/NISN/NIP atau kata sandi salah.';
+}
+
+function profileFromUser(user: any, role: Role) {
+  const meta = user?.user_metadata ?? {};
   return {
-    id: session.user.id,
-    full_name: meta.nama_lengkap ?? session.user.email ?? 'Pengguna',
-    email: session.user.email ?? null,
+    id: user?.id ?? null,
+    full_name: meta.nama_lengkap ?? user?.email ?? 'Pengguna',
+    email: user?.email ?? null,
     role,
   };
 }
 
 export function Login() {
-  const { login } = useApp();
+  const { login, role: currentRole, authReady } = useApp();
   const nav = useNavigate();
-  const checkedRef = useRef(false);
 
+  // Sesi yang masih berlaku selalu diarahkan ke beranda perannya. Pemeriksaan
+  // sesi dipusatkan di AppProvider agar tidak ada dua sumber kebenaran.
   useEffect(() => {
-    if (checkedRef.current) return;
-    checkedRef.current = true;
-    (async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) return;
-      let profile: MeGo | null = null;
-      try { profile = await getMeGo(session.access_token); } catch {}
-      const r = resolveRole(profile, session.user);
-      if (!r) return;
-      login(r, profile ? { ...profile, role: r } : profileFromSession(session, r));
-      nav(homePath(r), { replace: true });
-    })();
-  }, [login, nav]);
+    if (authReady && currentRole) nav(homePath(currentRole), { replace: true });
+  }, [authReady, currentRole, nav]);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -45,17 +54,34 @@ export function Login() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !password) return setError('Email dan password wajib diisi');
+    if (!email.trim() || !password) return setError('Email/username dan kata sandi wajib diisi');
     setError('');
     setLoading(true);
     try {
-      const { data, error: err } = await supabase.auth.signInWithPassword({ email, password });
-      if (err || !data.user) throw new Error('Email atau password salah');
+      // Kolom login menerima email, username, atau NIS/NIP. Supabase Auth hanya
+      // mengerti email, jadi identifier dipetakan dulu lewat backend.
+      const ident = email.trim();
+      const resolved = ident.includes('@') ? ident : await identifyLogin(ident);
+      const { data, error: err } = await supabase.auth.signInWithPassword({ email: resolved, password });
+      if (err || !data.user) {
+        // Supabase membalas 400 invalid_credentials untuk email/NIS tak dikenal
+        // maupun kata sandi salah. Detail asli hanya masuk console agar penyebab
+        // (email kosong, rate limit 429, kredensial) bisa dibedakan saat debug.
+        console.error('[login] gagal masuk', {
+          identifier: ident,
+          email: resolved,
+          status: (err as any)?.status ?? null,
+          code: (err as any)?.code ?? (err as any)?.error_code ?? null,
+          message: err?.message ?? null,
+        });
+        throw new Error(loginErrorMessage(err));
+      }
       let profile: MeGo | null = null;
       try { profile = await getMeGo(data.session?.access_token); } catch {}
       const r = resolveRole(profile, data.user);
       if (!r) { await supabase.auth.signOut(); throw new Error('Akun belum memiliki peran. Hubungi Tata Usaha.'); }
-      login(r, profile ? { ...profile, role: r } : profileFromSession(data.session, r));
+      if (isInactiveStatus(profile?.status)) { await supabase.auth.signOut(); throw new Error('Akun dinonaktifkan. Hubungi Tata Usaha.'); }
+      login(r, profile ? { ...profile, role: r } : profileFromUser(data.user, r));
       nav(homePath(r), { replace: true });
     } catch (err: any) {
       setError(err.message);
@@ -72,6 +98,8 @@ export function Login() {
     });
     if (error) { setError('Gagal masuk dengan Google'); setLoading(false); }
   };
+
+  if (!authReady) return <PageLoader delay={0} text="Memeriksa sesi..." />;
 
   return (
     <div className="min-h-screen flex bg-gray-100">
@@ -92,7 +120,7 @@ export function Login() {
           </div>
 
           {/* Center */}
-          <div className="-mt-6">
+          <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-white/50 mb-3">Sistem Pembelajaran Digital</p>
             <h1 className="text-[2.4rem] font-extrabold leading-[1.1] tracking-tight">
               Belajar Lebih Mudah,<br/>Kapan Saja.
@@ -107,7 +135,7 @@ export function Login() {
             <img
               src={`${import.meta.env.BASE_URL}halaman smk.jpeg`}
               alt="SMK Negeri 2 Indramayu"
-              className="w-full h-44 object-cover"
+              className="w-full h-60 object-cover"
             />
           </div>
         </div>
@@ -128,7 +156,7 @@ export function Login() {
           {/* Card */}
           <div className="bg-white rounded-2xl shadow-soft border border-line p-7 sm:p-8">
             <h2 className="text-xl font-extrabold text-ink">Masuk ke Akun</h2>
-            <p className="text-sm text-muted mt-1 mb-6">Gunakan email atau NISN/NIP terdaftar.</p>
+            <p className="text-sm text-muted mt-1 mb-6">Gunakan email, username, atau NISN/NIP terdaftar.</p>
 
             {error && (
               <div className="mb-5 px-3.5 py-2.5 text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl">
@@ -138,13 +166,13 @@ export function Login() {
 
             <form onSubmit={submit} className="space-y-4">
               <label className="block">
-                <span className="text-sm font-semibold mb-1.5 block">Email / NISN / NIP</span>
+                <span className="text-sm font-semibold mb-1.5 block">Email / Username / NISN / NIP</span>
                 <input
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   type="text"
                   autoComplete="username"
-                  placeholder="nama@email.com"
+                  placeholder="nama@email.com atau NISN"
                   className="w-full h-11 rounded-xl border border-line bg-white px-3.5 text-sm outline-none transition focus:ring-4 focus:ring-primary/20 focus:border-primary"
                 />
               </label>

@@ -20,6 +20,7 @@ type AkunRepository interface {
 	UpdateProfileRole(ctx context.Context, id, role string) error
 	UpdateProfileStatus(ctx context.Context, id, status string) error
 	ResetPassword(ctx context.Context, id, password string) error
+	FindEmailByIdentifier(ctx context.Context, identifier string) (string, error)
 }
 
 type AkunService struct {
@@ -32,6 +33,15 @@ func NewAkunService(repo AkunRepository) *AkunService {
 
 func (s *AkunService) GetProfile(ctx context.Context, id string) (map[string]interface{}, error) {
 	return s.repo.GetProfile(ctx, id)
+}
+
+// ResolveEmail mengubah identifier login (email/username/NIS/NIP) menjadi email.
+// Dipakai form login sebelum signInWithPassword.
+func (s *AkunService) ResolveEmail(ctx context.Context, identifier string) (string, error) {
+	if strings.TrimSpace(identifier) == "" {
+		return "", Validation("email atau NIS/NIP wajib diisi")
+	}
+	return s.repo.FindEmailByIdentifier(ctx, identifier)
 }
 
 func (s *AkunService) Me(ctx context.Context, id string) (map[string]interface{}, error) {

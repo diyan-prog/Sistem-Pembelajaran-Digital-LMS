@@ -10,7 +10,7 @@ import (
 	"classin/api/repositories"
 )
 
-func Register(e *echo.Echo, cfg *config.Config, db *repositories.DB, akun *controllers.AkunController, admin *controllers.AdminController, akademik *controllers.AkademikController) {
+func Register(e *echo.Echo, cfg *config.Config, db *repositories.DB, akun *controllers.AkunController, admin *controllers.AdminController, akademik *controllers.AkademikController, aksi *controllers.AksiController, storage *controllers.StorageController) {
 	e.Use(apimw.CORS(cfg.AppOrigin))
 	e.Use(apimw.RateLimit())
 	e.Use(middleware.Logger())
@@ -18,6 +18,8 @@ func Register(e *echo.Echo, cfg *config.Config, db *repositories.DB, akun *contr
 
 	e.GET("/api/v1/health", controllers.Health)
 	e.GET("/ping", controllers.Ping) // deprecated: alias /api/v1/health
+	// Publik: resolusi identifier login (email/username/NIS/NIP) sebelum Supabase Auth.
+	e.POST("/api/v1/auth/identify", akun.Identify)
 
 	legacyAdminRoles := []string{"admin_all", "admin", "tu", "kepsek"}
 	userActionRoles := []string{"super_admin", "tata_usaha", "tu"}
@@ -48,6 +50,35 @@ func Register(e *echo.Echo, cfg *config.Config, db *repositories.DB, akun *contr
 	userLegacy := legacy.Group("/admin", apimw.RequireRole(userActionRoles...))
 	userV1.POST("/users", akun.UserAction)
 	userLegacy.POST("/users", akun.UserAction) // deprecated: alias /api/v1/admin/users
+
+	// ---------- AKSI SISWA ----------
+	siswa := v1.Group("", apimw.RequireRole("siswa"))
+	siswa.POST("/tugas/:id/kumpul", aksi.KumpulTugas)
+	siswa.DELETE("/tugas/:id/kumpul", aksi.BatalKumpul)
+	siswa.POST("/kuis/:id/kirim", aksi.KirimKuis)
+	siswa.GET("/presensi/saya", aksi.PresensiSiswa)
+
+	// ---------- AKSI GURU ----------
+	guru := v1.Group("/guru", apimw.RequireRole("guru", "guru_mapel"))
+	guru.POST("/tugas", aksi.BuatTugas)
+	guru.POST("/kuis", aksi.BuatKuis)
+	guru.POST("/materi", aksi.BuatMateri)
+	guru.PUT("/tugas/:id", aksi.UbahTugas)
+	guru.DELETE("/tugas/:id", aksi.HapusTugas)
+	guru.PUT("/materi/:id", aksi.UbahMateri)
+	guru.DELETE("/materi/:id", aksi.HapusMateri)
+	guru.PUT("/pengumpulan/:id/nilai", aksi.NilaiTugas)
+	guru.POST("/presensi", aksi.SimpanPresensi)
+	guru.GET("/presensi/:id", aksi.PresensiPengampu)
+
+	// ---------- NOTIFIKASI ----------
+	notif := v1.Group("/notifikasi")
+	notif.POST("/read-all", aksi.BacaSemuaNotif)
+	notif.POST("/:id/read", aksi.BacaNotif)
+
+	// ---------- UPLOAD ----------
+	files := v1.Group("/files")
+	files.POST("", storage.Upload)
 }
 
 func markLegacy(next echo.HandlerFunc) echo.HandlerFunc {

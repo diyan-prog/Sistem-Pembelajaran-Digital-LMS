@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { AppProvider, useApp } from '@/context'
 import { useStore } from '@/lib/store'
-import { ROLES } from '@/lib/roles'
+import { homePath } from '@/lib/roles'
 import { RoleGate, SidebarLayout, TopNavLayout } from '@/components/layouts'
 import { PageHeader, useCrumbs } from '@/components/ui'
 import PageLoader from '@/components/loaders/PageLoader'
@@ -81,7 +81,11 @@ const common = [<Route key="n" path="notifikasi" element={<NotifikasiPage />} />
 const pengaturan = <Route path="pengaturan" element={<PengaturanPage />} />
 const pengumuman = [<Route key="p" path="pengumuman" element={<PengumumanList />} />, <Route key="pd" path="pengumuman/:id" element={<PengumumanDetail />} />]
 
-function Home() { const { role } = useApp(); return <Navigate to={role ? ROLES[role].base + (role === 'tu' ? '/dashboard' : '/beranda') : '/login'} replace /> }
+function Home() {
+  const { role, authReady } = useApp()
+  if (!authReady) return <PageLoader delay={0} text="Memeriksa sesi..." />
+  return <Navigate to={role ? homePath(role) : '/login'} replace />
+}
 
 export default function App() {
   // Berlangganan snapshot: seluruh pohon rute ikut render ulang setelah

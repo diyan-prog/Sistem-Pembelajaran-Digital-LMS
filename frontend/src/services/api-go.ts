@@ -133,6 +133,27 @@ export interface MeGo extends ProfilGo {
 
 export const getMeGo = async (token?: string): Promise<MeGo> => request<MeGo>('/me', {}, token);
 
+/**
+ * Memetakan email/username/NIS/NIP menjadi email login.
+ * Backend mengembalikan identifier apa adanya bila tidak ada yang cocok,
+ * sehingga kegagalan tetap muncul sebagai "Email atau password salah".
+ */
+export const identifyLogin = async (identifier: string): Promise<string> => {
+  try {
+    const res = await fetch(`${BASE_URL}/auth/identify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ identifier }),
+    });
+    if (!res.ok) return identifier;
+    const body = await res.json().catch(() => ({}));
+    const email = body?.data?.email ?? body?.email;
+    return typeof email === 'string' && email ? email : identifier;
+  } catch {
+    return identifier;
+  }
+};
+
 export const updateMeGo = async (data: Partial<{
   full_name: string;
   hp: string;

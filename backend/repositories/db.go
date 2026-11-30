@@ -122,6 +122,13 @@ func (d *DB) Count(ctx context.Context, query string, args ...interface{}) (int,
 	return count, err
 }
 
+// Exists menjalankan query EXISTS dan mengembalikan nilainya.
+func (d *DB) Exists(ctx context.Context, query string, args ...interface{}) (bool, error) {
+	var ok bool
+	err := d.Pool.QueryRow(ctx, query, args...).Scan(&ok)
+	return ok, err
+}
+
 // One mengembalikan satu baris hasil query dalam bentuk map kolom -> nilai.
 func (d *DB) One(ctx context.Context, query string, args ...interface{}) (map[string]interface{}, error) {
 	rows, err := d.Pool.Query(ctx, query, args...)
@@ -145,6 +152,23 @@ func (d *DB) One(ctx context.Context, query string, args ...interface{}) (map[st
 		names[i] = string(field.Name)
 	}
 	return rowMap(names, values), nil
+}
+
+// num membaca angka dari nilai kolom apa pun; nilai tidak valid menjadi 0.
+func num(v interface{}) int {
+	switch t := v.(type) {
+	case int:
+		return t
+	case int32:
+		return int(t)
+	case int64:
+		return int(t)
+	case float64:
+		return int(t)
+	case float32:
+		return int(t)
+	}
+	return 0
 }
 
 // nullable mengembalikan nil jika string kosong (untuk kolom NULL).

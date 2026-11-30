@@ -1,9 +1,10 @@
-import { createContext, useCallback, useContext, useMemo, useState, useEffect, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useRef, useState, useEffect, type ReactNode } from 'react'
 import { CheckCircle2, XCircle, Info, AlertTriangle, X } from 'lucide-react'
 import { notifGuru, notifUmum, notifikasi } from '@/lib/data'
-import { ROLES, resolveRole, toRole, type Role } from '@/lib/roles'
+import { ROLES, resolveRole, roleFromUnknown, isInactiveStatus, type Role } from '@/lib/roles'
 import { supabase } from '@/lib/supabase'
 import { getMeGo } from '@/services/api-go'
+import { bacaNotif, bacaSemuaNotif } from '@/services/aksi'
 import { loadAkademik } from '@/services/bootstrap'
 import { clearSnapshot, useStore } from '@/lib/store'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
@@ -12,6 +13,8 @@ type ToastT = { id: number; msg: string; type: 'ok' | 'err' | 'info' | 'warn' }
 type ConfirmT = { title: string; message: string; okLabel?: string; danger?: boolean; onOk: () => void } | null
 type Ctx = {
   role: Role | null; userData: any | null; login: (r: Role, data: any) => void; logout: () => void
+  /** True setelah sesi Supabase selesai diperiksa dan peran sudah ditentukan. */
+  authReady: boolean
   toast: (msg: string, type?: ToastT['type']) => void
   confirm: (c: NonNullable<ConfirmT>) => void
   notifs: { id: string; judul: string; waktu: string; grup: string; jenis: string; ikon: string; read: boolean }[]
@@ -49,22 +52,30 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [role, setRole] = useState<Role | null>(() => {
     const stored = localStorage.getItem('spd-role')
     if (!stored || stored === 'undefined') return null
-    return toRole(stored)
+    return roleFromUnknown(stored)
   })
   const [userData, setUserData] = useState<any>(() => {
     const stored = localStorage.getItem('spd-user')
     if (!stored || stored === 'undefined') return null
-    return JSON.parse(stored)
+    try { return JSON.parse(stored) } catch { return null }
   })
+  const [authReady, setAuthReady] = useState(false)
   const [toasts, setToasts] = useState<ToastT[]>([])
   const [conf, setConf] = useState<ConfirmT>(null)
   const [notifs, setNotifs] = useState(() => fallbackNotif(role))
   const snapshot = useStore()
+  // Nomor urut pengecekan sesi: hasil sesi lama yang datang terlambat
+  // (mis. getSession selesai setelah SIGNED_IN) diabaikan.
+  const sessionSeq = useRef(0)
 
   // Notifikasi asli dari database menggantikan data dummy setelah bootstrap dimuat.
   useEffect(() => {
     if (snapshot.notifikasi.length) setNotifs(mapNotif(snapshot.notifikasi))
   }, [snapshot])
+
+  const toast = useCallback((msg: string, type: ToastT['type'] = 'ok') => {
+    const id = Date.now() + Math.random(); setToasts((t) => [...t, { id, msg, type }]); setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3800)
+  }, [])
 
   const login = useCallback((r: Role, data: any) => {
     localStorage.setItem('spd-role', r);
@@ -74,17 +85,48 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setNotifs(fallbackNotif(r));
   }, [])
 
+  const clearSession = useCallback(() => {
+    localStorage.removeItem('spd-role');
+    localStorage.removeItem('spd-user');
+    setRole(null);
+    setUserData(null);
+    setNotifs(fallbackNotif(null));
+    clearSnapshot();
+  }, [])
+
+  // Satu-satunya tempat sesi Supabase diterjemahkan menjadi peran aplikasi.
+  // Peran harus berasal dari profil backend atau metadata; bila tidak ada,
+  // sesi dibuang supaya pengguna kembali ke halaman login.
   const handleSession = useCallback(async (session: any) => {
+    const ticket = ++sessionSeq.current;
+    if (!session?.user) {
+      if (ticket === sessionSeq.current) clearSession();
+      return;
+    }
     let profile: any = null;
     try {
-      profile = await getMeGo(session?.access_token);
+      profile = await getMeGo(session.access_token);
     } catch {
       // Backend belum tersedia: tetap coba role dari metadata sesi Supabase.
     }
-    const r = resolveRole(profile, session?.user);
-    if (!r) {
-      // Jangan menebak role. Halaman login yang menampilkan pesan ke pengguna.
+    if (ticket !== sessionSeq.current) return;
+    const r = resolveRole(profile, session.user);
+    if (!r || isInactiveStatus(profile?.status)) {
+      clearSession();
+      supabase.auth.signOut();
+      toast(r ? 'Akun dinonaktifkan. Hubungi Tata Usaha.' : 'Akun belum memiliki peran. Hubungi Tata Usaha.', 'err');
       return;
+    }
+    if (profile) {
+      login(r, { ...profile, role: r });
+    } else {
+      const meta = session.user.user_metadata ?? {};
+      login(r, {
+        id: session.user.id,
+        full_name: meta.nama_lengkap ?? session.user.email ?? 'Pengguna',
+        email: session.user.email ?? null,
+        role: r,
+      });
     }
     // Muat data akademik ter-scope peran; kegagalan (mis. sesi kadang berakhir)
     // harus terlihat jelas, bukan diam-diam dibiarkan membuat halaman kosong.
@@ -92,67 +134,55 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const msg = e?.message ? String(e.message) : 'Tidak dapat memuat data'
       toast(`Gagal memuat data akademik: ${msg}`, 'err')
     });
-    if (profile) {
-      login(r, { ...profile, role: r });
-      return;
-    }
-    const meta = session?.user?.user_metadata ?? {};
-    login(r, {
-      id: session.user.id,
-      full_name: meta.nama_lengkap ?? session.user.email ?? 'Pengguna',
-      email: session.user.email ?? null,
-      role: r,
-    });
-  }, [login]);
+  }, [clearSession, login, toast]);
 
   useEffect(() => {
-    // Sesi tersimpan (localStorage) adalah sumber kebenaran. Bila tidak ada,
-    // peran lama di localStorage harus dibuang supaya RoleGate mengarahkan
-    // pengguna ke halaman login, bukan merender halaman tanpa token.
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) {
-        handleSession(session);
-        return;
-      }
-      localStorage.removeItem('spd-role');
-      localStorage.removeItem('spd-user');
-      setRole(null);
-      setUserData(null);
-    });
+    let live = true;
+    const finish = () => { if (live) setAuthReady(true) };
+    // Sesi tersimpan diverifikasi ke Supabase Auth sebelum route peran dirender.
+    supabase.auth.getSession()
+      .then(({ data: { session } }) => { if (live) handleSession(session).finally(finish) })
+      .catch(finish);
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_OUT' || !session) {
-        localStorage.removeItem('spd-role');
-        localStorage.removeItem('spd-user');
-        setRole(null);
-        setUserData(null);
+      if (event === 'SIGNED_OUT') {
+        sessionSeq.current++;
+        clearSession();
+        setAuthReady(true);
         return;
       }
-      if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'INITIAL_SESSION') {
+      if (event === 'INITIAL_SESSION') {
+        handleSession(session).finally(finish);
+        return;
+      }
+      if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
         handleSession(session);
       }
     });
-    return () => subscription.unsubscribe();
-  }, [handleSession]);
+    return () => { live = false; subscription.unsubscribe() };
+  }, [clearSession, handleSession]);
 
-  const logout = () => { localStorage.removeItem('spd-role'); localStorage.removeItem('spd-user'); setRole(null); setUserData(null); clearSnapshot(); supabase.auth.signOut(); }
+  const logout = useCallback(() => {
+    sessionSeq.current++;
+    clearSession();
+    supabase.auth.signOut();
+  }, [clearSession]);
+
   const refreshUser = useCallback(async () => {
     if (!userData?.id) return;
     try {
       const profile = await getMeGo();
-      setUserData(profile);
-      localStorage.setItem('spd-user', JSON.stringify(profile));
+      const r = resolveRole(profile, null) ?? role;
+      if (r) login(r, { ...profile, role: r });
+      else setUserData(profile);
       await loadAkademik(true).catch(() => undefined);
     } catch {
       // Biarkan data lokal apa adanya bila backend tidak merespons.
     }
-  }, [userData?.id]);
-  const toast = useCallback((msg: string, type: ToastT['type'] = 'ok') => {
-    const id = Date.now() + Math.random(); setToasts((t) => [...t, { id, msg, type }]); setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3800)
-  }, [])
+  }, [login, role, userData?.id]);
   const icons = { ok: <CheckCircle2 className="text-ok" size={20} />, err: <XCircle className="text-danger" size={20} />, info: <Info className="text-accent" size={20} />, warn: <AlertTriangle className="text-warn" size={20} /> }
   return (
-    <C.Provider value={{ role, userData, login, logout, toast, confirm: setConf, notifs, markRead: (id) => setNotifs((n) => n.map((x) => (x.id === id ? { ...x, read: true } : x))), markAll: () => setNotifs((n) => n.map((x) => ({ ...x, read: true }))), refreshUser }}>
+    <C.Provider value={{ role, userData, authReady, login, logout, toast, confirm: setConf, notifs, markRead: (id) => setNotifs((n) => n.map((x) => (x.id === id ? { ...x, read: true } : x))), markAll: () => setNotifs((n) => n.map((x) => ({ ...x, read: true }))), refreshUser }}>
       <ErrorBoundary>{children}</ErrorBoundary>
       <div className="fixed top-20 right-4 z-[100] flex flex-col gap-2" role="status" aria-live="polite">
         {toasts.map((t) => (

@@ -2,6 +2,7 @@ package middleware
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"net/http"
 	"os"
@@ -29,15 +30,16 @@ type identity struct {
 }
 
 // tokenTTL adalah masa simpan hasil verifikasi token agar satu sesi tidak
-// memanggil Supabase Auth pada setiap permintaan. Peran tidak ikut di-cache;
-// nilainya selalu dibaca dari tabel profiles supaya perubahan hak akses
-// langsung berlaku.
+// memanggil Supabase Auth pada setiap permintaan. Peran dari metadata ikut
+// disimpan karena hanya dipakai sebagai cadangan saat profiles.role kosong;
+// peran utama tetap dibaca dari tabel profiles pada setiap permintaan.
 const tokenTTL = 5 * time.Minute
 
 var (
 	cacheMu sync.Mutex
 	cache   = map[string]struct {
 		userID string
+		role   string
 		exp    time.Time
 	}{}
 )
@@ -91,10 +93,28 @@ func profileRole(ctx context.Context, db *repositories.DB, userID string) string
 }
 
 // verifier mengembalikan fungsi verifikasi token sesuai konfigurasi.
+//
+// SUPABASE_JWT_SECRET (HMAC legacy) hanya dipakai untuk token HS256/384/512.
+// Project Supabase yang sudah memakai signing key asimetris menerbitkan token
+// ES256/RS256; token seperti itu tidak akan cocok dengan secret HMAC, jadi
+// verifikasi jatuh ke Supabase Auth memakai service role key.
 func verifier(secret string) func(string) (identity, error) {
+	remote := remoteVerifier()
 	if secret != "" && !strings.HasPrefix(secret, "http") {
-		return func(tokenStr string) (identity, error) { return verifyHMAC([]byte(secret), tokenStr) }
+		return func(tokenStr string) (identity, error) {
+			if isHMAC(tokenStr) {
+				if id, err := verifyHMAC([]byte(secret), tokenStr); err == nil {
+					return id, nil
+				}
+			}
+			return remote(tokenStr)
+		}
 	}
+	return remote
+}
+
+// remoteVerifier memvalidasi token ke endpoint /auth/v1/user Supabase.
+func remoteVerifier() func(string) (identity, error) {
 	base := strings.TrimRight(os.Getenv("SUPABASE_URL"), "/")
 	apiKey := os.Getenv("SUPABASE_SERVICE_ROLE_KEY")
 	if apiKey == "" {
@@ -115,6 +135,26 @@ func verifier(secret string) func(string) (identity, error) {
 		cachePut(tokenStr, id)
 		return id, nil
 	}
+}
+
+// isHMAC melaporkan apakah token memakai algoritma HMAC. Token yang tidak
+// terbaca dibiarkan ke verifier remote agar pesan errornya seragam.
+func isHMAC(tokenStr string) bool {
+	parts := strings.Split(tokenStr, ".")
+	if len(parts) != 3 {
+		return false
+	}
+	raw, err := base64.RawURLEncoding.DecodeString(parts[0])
+	if err != nil {
+		return false
+	}
+	var header struct {
+		Alg string `json:"alg"`
+	}
+	if err := json.Unmarshal(raw, &header); err != nil {
+		return false
+	}
+	return strings.HasPrefix(header.Alg, "HS")
 }
 
 func verifyHMAC(secret []byte, tokenStr string) (identity, error) {
@@ -226,7 +266,7 @@ func cacheGet(token string) (identity, bool) {
 	if !ok || time.Now().After(entry.exp) {
 		return identity{}, false
 	}
-	return identity{userID: entry.userID}, true
+	return identity{userID: entry.userID, role: entry.role}, true
 }
 
 func cachePut(token string, id identity) {
@@ -241,6 +281,7 @@ func cachePut(token string, id identity) {
 	}
 	cache[token] = struct {
 		userID string
+		role   string
 		exp    time.Time
-	}{userID: id.userID, exp: now.Add(tokenTTL)}
+	}{userID: id.userID, role: id.role, exp: now.Add(tokenTTL)}
 }

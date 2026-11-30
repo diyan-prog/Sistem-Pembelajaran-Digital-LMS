@@ -128,6 +128,7 @@ type PengaturanPayload struct {
 
 type MateriPayload struct {
 	IdPengampu    string `json:"id_pengampu"`
+	IdPertemuan   string `json:"id_pertemuan"`
 	Judul         string `json:"judul"`
 	Deskripsi     string `json:"deskripsi"`
 	FileMateri    string `json:"file_materi"`

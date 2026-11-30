@@ -17,7 +17,7 @@ export function TopNavLayout() {
   useEffect(() => setMob(false), [pathname])
   const cls = ({ isActive }: { isActive: boolean }) => cn('relative flex flex-col xl:flex-row items-center gap-0.5 xl:gap-2 px-3.5 py-1.5 rounded-xl text-white text-[13px] xl:text-sm transition-colors whitespace-nowrap', isActive ? 'bg-[--color-navbar-active] font-extrabold after:absolute after:left-3 after:right-3 after:-bottom-1.5 after:h-[3px] after:bg-white after:rounded-full' : 'font-semibold opacity-80 hover:bg-[--color-navbar-inactive-hover]')
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-clip">
       <header className="wave-bg sticky top-0 z-50 h-[72px] shadow-md no-print">
         <div className="h-full max-w-[1480px] mx-auto px-4 lg:px-6 flex items-center gap-4">
           <button className="lg:hidden text-white p-2 -ml-2" aria-label="Menu" onClick={() => setMob(!mob)}>{mob ? <X /> : <MenuIcon />}</button>

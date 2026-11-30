@@ -38,8 +38,13 @@ func main() {
 	admin := controllers.NewAdminController(services.NewAdminService(adminRepo))
 	akademik := controllers.NewAkademikController(services.NewAkademikService(akademikRepo))
 
+	aksiRepo := repositories.NewAksiRepositoryImpl(db)
+	aksi := controllers.NewAksiController(services.NewAksiService(aksiRepo))
+	storage := services.NewStorageService(cfg.SupabaseURL, cfg.ServiceRoleKey, "berkas")
+	storageCtrl := controllers.NewStorageController(storage)
+
 	e := echo.New()
-	routes.Register(e, cfg, db, akun, admin, akademik)
+	routes.Register(e, cfg, db, akun, admin, akademik, aksi, storageCtrl)
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()

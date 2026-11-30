@@ -267,18 +267,18 @@ var specs = map[string]resourceSpec{
 		createMsg: "pengaturan created", updateMsg: "pengaturan updated", deleteMsg: "pengaturan deleted",
 	},
 	"materi": {
-		list:      "SELECT id_materi, id_pengampu, judul, deskripsi, file_materi, link_video, tanggal_upload FROM materi",
+		list:      "SELECT id_materi, id_pengampu, id_pertemuan, judul, deskripsi, file_materi, link_video, tanggal_upload FROM materi",
 		filterCol: "id_pengampu",
-		insert:    "INSERT INTO materi (id_pengampu, judul, deskripsi, file_materi, link_video) VALUES ($1, $2, $3, $4, $5)",
-		update:    "UPDATE materi SET id_pengampu = $1, judul = $2, deskripsi = $3, file_materi = $4, link_video = $5 WHERE id_materi = $6",
+		insert:    "INSERT INTO materi (id_pengampu, id_pertemuan, judul, deskripsi, file_materi, link_video) VALUES ($1, $2, $3, $4, $5, $6)",
+		update:    "UPDATE materi SET id_pengampu = $1, id_pertemuan = $2, judul = $3, deskripsi = $4, file_materi = $5, link_video = $6 WHERE id_materi = $7",
 		remove:    "DELETE FROM materi WHERE id_materi = $1",
 		insertArgs: func(p interface{}) []interface{} {
 			v := p.(models.MateriPayload)
-			return []interface{}{v.IdPengampu, v.Judul, v.Deskripsi, nullable(v.FileMateri), nullable(v.LinkVideo)}
+			return []interface{}{v.IdPengampu, nullable(v.IdPertemuan), v.Judul, v.Deskripsi, nullable(v.FileMateri), nullable(v.LinkVideo)}
 		},
 		updateArgs: func(p interface{}, id string) []interface{} {
 			v := p.(models.MateriPayload)
-			return []interface{}{v.IdPengampu, v.Judul, v.Deskripsi, nullable(v.FileMateri), nullable(v.LinkVideo), id}
+			return []interface{}{v.IdPengampu, nullable(v.IdPertemuan), v.Judul, v.Deskripsi, nullable(v.FileMateri), nullable(v.LinkVideo), id}
 		},
 		createMsg: "materi created", updateMsg: "materi updated", deleteMsg: "materi deleted",
 	},

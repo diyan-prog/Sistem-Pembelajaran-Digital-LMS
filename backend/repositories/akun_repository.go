@@ -24,6 +24,7 @@ type AkunRepository interface {
 	UpdateProfileRole(ctx context.Context, id, role string) error
 	UpdateProfileStatus(ctx context.Context, id, status string) error
 	ResetPassword(ctx context.Context, id, password string) error
+	FindEmailByIdentifier(ctx context.Context, identifier string) (string, error)
 }
 
 type akunRepo struct {
@@ -227,6 +228,28 @@ func (r *akunRepo) CreateAuthUser(ctx context.Context, payload models.CreateUser
 func (r *akunRepo) ResetPassword(ctx context.Context, id, password string) error {
 	_, err := r.do(ctx, http.MethodPut, "/auth/v1/admin/users/"+id, map[string]interface{}{"password": password})
 	return err
+}
+
+// FindEmailByIdentifier memetakan identifier login (email, username, NIS/NISN/NIP)
+// menjadi email akun Auth. Kosong bila tidak ada yang cocok.
+func (r *akunRepo) FindEmailByIdentifier(ctx context.Context, identifier string) (string, error) {
+	id := strings.TrimSpace(identifier)
+	if id == "" {
+		return "", nil
+	}
+	rows, err := r.db.List(ctx,
+		`SELECT email FROM profiles
+		 WHERE lower(email) = lower($1)
+		    OR lower(username) = lower($1)
+		    OR nip_nis = $1
+		 LIMIT 1`, id)
+	if err != nil {
+		return "", err
+	}
+	if len(rows) == 0 {
+		return "", nil
+	}
+	return str(rows[0]["email"]), nil
 }
 
 // CreateLinkedProfile menautkan user Auth baru ke tabel siswa atau guru.
