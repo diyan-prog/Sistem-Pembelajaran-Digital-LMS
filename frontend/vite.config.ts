@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
 import path from 'node:path'
 
-import siteConfiguration from '../.figma/make/site.json'
+import siteConfiguration from './site.json'
 
 // SUPABASE_URL dibaca dari backend/.env agar URL project Supabase hanya
 // didefinisikan sekali. Urutan: env shell, backend/.env, .env akar repo.
