@@ -9,7 +9,7 @@
     "icon": "/favicon.svg"
   },
   "openGraph": {
-    "image": ""
+    "image": "https://example.com/social-preview.jpg"
   },
   "analytics": {
     "googleAnalyticsId": ""
