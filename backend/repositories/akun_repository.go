@@ -21,6 +21,7 @@ type AkunRepository interface {
 	UpdateSelfProfile(ctx context.Context, id string, payload models.SelfProfilePayload) (map[string]interface{}, error)
 	DeleteProfile(ctx context.Context, id string) (map[string]interface{}, error)
 	CreateAuthUser(ctx context.Context, payload models.CreateUserPayload) (map[string]interface{}, error)
+	DeleteAuthUser(ctx context.Context, id string) error
 	UpdateProfileRole(ctx context.Context, id, role string) error
 	UpdateProfileStatus(ctx context.Context, id, status string) error
 	ResetPassword(ctx context.Context, id, password string) error
@@ -269,6 +270,55 @@ func (r *akunRepo) CreateLinkedProfile(ctx context.Context, payload models.Creat
 	default:
 		return fmt.Errorf("jenis profil tidak dikenal: %s", payload.Kind)
 	}
+}
+
+// FindProfileByEmail mencari profil berdasarkan email (tanpa membedakan
+// huruf besar/kecil). Nil bila belum ada.
+func (r *akunRepo) FindProfileByEmail(ctx context.Context, email string) (map[string]interface{}, error) {
+	rows, err := r.db.List(ctx,
+		`SELECT id, nama_lengkap AS full_name, email, role, status, nip_nis
+		 FROM profiles WHERE lower(email) = lower($1) LIMIT 1`, strings.TrimSpace(email))
+	if err != nil {
+		return nil, err
+	}
+	if len(rows) == 0 {
+		return nil, nil
+	}
+	return rows[0], nil
+}
+
+// LinkedProfileExists memeriksa apakah profil sudah punya baris siswa/guru.
+func (r *akunRepo) LinkedProfileExists(ctx context.Context, kind, profileID string) (bool, error) {
+	var table string
+	switch kind {
+	case "siswa":
+		table = "siswa"
+	case "guru":
+		table = "guru"
+	default:
+		return false, fmt.Errorf("jenis profil tidak dikenal: %s", kind)
+	}
+	return r.db.Exists(ctx, "SELECT EXISTS (SELECT 1 FROM "+table+" WHERE profile_id = $1)", profileID)
+}
+
+// SyncProfileIdentity mengisi NIS/NIP dan nama pada profil yang sudah ada
+// agar pengguna lama tetap bisa login memakai nomor identitas.
+func (r *akunRepo) SyncProfileIdentity(ctx context.Context, profileID, nipNis, namaLengkap string) error {
+	sets := make([]string, 0, 2)
+	args := make([]interface{}, 0, 3)
+	if v := strings.TrimSpace(nipNis); v != "" {
+		args = append(args, v)
+		sets = append(sets, fmt.Sprintf("nip_nis = $%d", len(args)))
+	}
+	if v := strings.TrimSpace(namaLengkap); v != "" {
+		args = append(args, v)
+		sets = append(sets, fmt.Sprintf("nama_lengkap = $%d", len(args)))
+	}
+	if len(sets) == 0 {
+		return nil
+	}
+	args = append(args, profileID)
+	return r.db.Exec(ctx, "UPDATE profiles SET "+strings.Join(sets, ", ")+fmt.Sprintf(" WHERE id = $%d", len(args)), args...)
 }
 
 // DeleteAuthUser menghapus user Supabase Auth. Baris profile ikut terhapus

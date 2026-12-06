@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import { Send, X, Sparkles, RefreshCw, ChevronRight } from 'lucide-react'
 import { useApp, useRole } from '@/context'
 import { supabase } from '@/lib/supabase'
+import { tanyaEduBot } from '@/services/chat'
 import { cn } from '@/components/ui'
 
 type Message = {
@@ -18,6 +19,7 @@ export function Chatbot() {
   const { role } = useApp()
   const { cfg } = useRole()
   const [open, setOpen] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const [input, setInput] = useState('')
   const [typing, setTyping] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -91,31 +93,49 @@ export function Chatbot() {
     let responseText = ''
     let options: string[] | undefined = undefined
 
+    // Dua pertanyaan ini dijawab langsung dari tabel Supabase supaya daftarnya
+    // persis sama dengan data. Sisanya diteruskan ke Gemini dengan pagar topik
+    // di backend.
+    const isDaftarMapel = lower.includes('mapel') || lower.includes('mata pelajaran')
+    const isDaftarKelas = !isDaftarMapel && (lower.includes('kelas') || lower.includes('rombel'))
+
     try {
-      if (lower.includes('mapel') || lower.includes('pelajaran') || lower.includes('mata pelajaran')) {
+      if (isDaftarMapel) {
         const { data, error } = await supabase.from('mapel').select('nama_mapel, kode_mapel')
         if (error || !data || data.length === 0) {
-          responseText = 'Gagal memuat data mata pelajaran dari database Supabase.'
+          responseText = ''
         } else {
           const items = data.map((m: any) => `• ${m.nama_mapel} (${m.kode_mapel})`)
           responseText = `Berikut daftar mata pelajaran dari database Supabase:\n\n${items.join('\n')}`
         }
-      } else if (lower.includes('kelas') || lower.includes('rombel')) {
+      } else if (isDaftarKelas) {
         const { data, error } = await supabase.from('kelas').select('nama_kelas, jurusan, tahun_ajaran')
         if (error || !data || data.length === 0) {
-          responseText = 'Gagal memuat data kelas dari database Supabase.'
+          responseText = ''
         } else {
           const items = data.map((k: any) => `• Kelas ${k.nama_kelas} - ${k.jurusan} (${k.tahun_ajaran})`)
           responseText = `Berikut daftar kelas dari database Supabase:\n\n${items.join('\n')}`
         }
-      } else if (lower.includes('panduan') || lower.includes('bantuan') || lower.includes('halo') || lower.includes('hai')) {
-        responseText = `Halo! Saya **EduBot** yang terhubung ke Supabase. Anda dapat mengetik **"mapel"** untuk melihat daftar mata pelajaran atau **"kelas"** untuk melihat daftar kelas dari database.`
-        options = ['Daftar Mata Pelajaran', 'Daftar Kelas']
-      } else {
-        responseText = `Maaf, saya tidak menemukan informasi mengenai **"${text}"** di database Supabase. Silakan ketik **"mapel"** atau **"kelas"** untuk query data langsung.`
       }
-    } catch (err) {
-      responseText = 'Terjadi kesalahan saat menghubungkan ke database Supabase.'
+    } catch {
+      // Abaikan: diteruskan ke Gemini di bawah.
+    }
+
+    if (!responseText) {
+      const riwayat = messages
+        .filter((m) => m.text.trim().length > 0)
+        .slice(-6)
+        .map((m) => ({ peran: m.sender, teks: m.text }))
+      try {
+        const res = await tanyaEduBot(text, riwayat)
+        responseText = res.balasan || 'Maaf, saya belum bisa menjawab itu sekarang. Silakan coba lagi sebentar.'
+        if (res.ditolak) options = ['Daftar Mata Pelajaran', 'Daftar Kelas']
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : ''
+        responseText = msg.includes('terlalu banyak')
+          ? 'Pesan Anda terlalu banyak dalam waktu singkat. Mohon tunggu beberapa menit lalu coba lagi.'
+          : 'EduBot sedang tidak bisa dihubungi. Silakan coba lagi sebentar atau buka menu yang Anda butuhkan langsung.'
+      }
     }
 
     const timer = window.setTimeout(() => {
@@ -128,7 +148,7 @@ export function Chatbot() {
       }
       setMessages((prev) => [...prev, botMsg])
       setTyping(false)
-    }, 400)
+    }, 200)
     timersRef.current.push(timer)
   }
 
@@ -152,15 +172,35 @@ export function Chatbot() {
 
   return (
     <>
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2 no-print">
-        {!open && (
+      <div className="fixed bottom-20 lg:bottom-5 right-4 sm:right-5 z-50 flex flex-col items-end gap-2 no-print">
+        {!open && !hidden && (
+          <div className="relative group">
+            <button
+              type="button"
+              onClick={() => setHidden(true)}
+              aria-label="Sembunyikan EduBot"
+              title="Sembunyikan EduBot"
+              className="absolute -top-1 -right-1 z-10 w-5 h-5 rounded-full bg-white border border-line text-muted hover:text-ink shadow-xs flex items-center justify-center opacity-80 group-hover:opacity-100"
+            >
+              <X size={12} />
+            </button>
+            <button
+              onClick={() => setOpen(true)}
+              aria-label="Buka EduBot Asisten AI"
+              className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 hover:scale-105 active:scale-95 transition-transform duration-200 bg-transparent flex items-center justify-center outline-none"
+              style={{ background: 'transparent' }}
+            >
+              <img src="/img/baru/robot.png" alt="EduBot Robot" className="w-full h-full object-contain animate-float drop-shadow-[0_2px_6px_rgba(0,0,0,0.25)]" style={{ background: 'transparent' }} />
+            </button>
+          </div>
+        )}
+        {!open && hidden && (
           <button
-            onClick={() => setOpen(true)}
-            aria-label="Buka EduBot Asisten AI"
-            className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 hover:scale-105 active:scale-95 transition-transform duration-200 bg-transparent flex items-center justify-center outline-none"
-            style={{ background: 'transparent' }}
+            type="button"
+            onClick={() => setHidden(false)}
+            className="px-3 py-1.5 rounded-full bg-[#0B3D5F] text-white text-xs font-bold shadow-md hover:bg-[#0E86C7] transition"
           >
-            <img src="/img/baru/robot.png" alt="EduBot Robot" className="w-full h-full object-contain animate-float drop-shadow-[0_2px_6px_rgba(0,0,0,0.25)]" style={{ background: 'transparent' }} />
+            EduBot
           </button>
         )}
       </div>
@@ -246,7 +286,7 @@ export function Chatbot() {
                   <span className="w-2 h-2 rounded-full bg-[#0B3D5F] animate-bounce [animation-delay:0.15s]" />
                   <span className="w-2 h-2 rounded-full bg-[#0B3D5F] animate-bounce [animation-delay:0.3s]" />
                 </div>
-                <span className="text-[10px] text-muted px-1">EduBot sedang query Supabase...</span>
+                <span className="text-[10px] text-muted px-1">EduBot sedang menyusun jawaban...</span>
               </div>
             )}
           </div>
@@ -263,7 +303,7 @@ export function Chatbot() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ketik 'mapel' atau 'kelas'..."
+              placeholder="Tanya soal tugas, nilai, atau jadwal..."
               aria-label="Tulis pertanyaan untuk EduBot"
               className="flex-1 h-11 px-4 rounded-full border border-[#0B3D5F]/10 bg-white text-sm text-[#0B3D5F] placeholder:text-muted outline-none focus:ring-2 focus:ring-[#0B3D5F]/20 focus:border-[#0B3D5F] transition"
             />

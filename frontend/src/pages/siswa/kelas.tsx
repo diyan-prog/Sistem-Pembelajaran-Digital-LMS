@@ -97,7 +97,7 @@ export function SiswaKelasSaya() {
   return (
     <div className="space-y-6">
       {/* Full-Width Blue Banner */}
-      <div className="relative left-1/2 -translate-x-1/2 w-screen -mt-8 overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]">
+      <div className="relative left-1/2 -translate-x-1/2 w-screen -mt-6 sm:-mt-8 overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]">
         <div
           className="absolute -right-20 -bottom-24 w-96 h-96 rounded-full bg-white/[0.06] pointer-events-none"
           aria-hidden="true"
@@ -107,7 +107,7 @@ export function SiswaKelasSaya() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-[1320px] mx-auto px-4 lg:px-6 py-6">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-6">
           <h1 className="text-xl sm:text-2xl font-extrabold uppercase tracking-tight">
             Ruang Kelas
           </h1>
@@ -148,7 +148,7 @@ export function SiswaKelasSaya() {
             Kembali
           </Link>
 
-          <nav className="space-y-0.5" aria-label="Status Kelas">
+          <nav className="flex lg:block gap-1.5 overflow-x-auto pb-1 no-scrollbar" aria-label="Status Kelas">
             {[
               { v: 'aktif', l: 'Kelas Aktif', n: active.length },
               { v: 'arsip', l: 'Kelas Arsip', n: arch.length },
@@ -158,7 +158,7 @@ export function SiswaKelasSaya() {
                 type="button"
                 onClick={() => setTab(m.v)}
                 className={cn(
-                  'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] transition-colors',
+                  'shrink-0 lg:w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-[13.5px] transition-colors whitespace-nowrap',
                   tab === m.v
                     ? 'bg-indigo-50 text-indigo-700 font-bold'
                     : 'text-ink/80 font-medium hover:bg-gray-100'
@@ -268,7 +268,7 @@ export function KelasDetailSiswa() {
   const s = subjectById(o.subjectId)
   const peserta = studentsOf(o.kelasId)
   const materiList = materiOf(o.id)
-  const pendingTugas = mt.filter((t) => t.status === 'Belum Dikumpulkan' || t.status === 'Terlambat')
+  const pendingTugas = mt.filter((t) => t.status === 'Belum Dikumpulkan')
   const coNames = o.co.map((cid) => teacherById(cid).sapaan).filter((n) => n && n !== '-')
   const allTeachers = [g.sapaan, ...coNames].filter((n) => n && n !== '-').join(', ')
 
@@ -299,7 +299,7 @@ export function KelasDetailSiswa() {
   return (
     <div className="space-y-6">
       {/* ============ Edlink Full-Width Blue Course Banner ============ */}
-      <div className="relative left-1/2 -translate-x-1/2 w-screen -mt-8 overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]">
+      <div className="relative left-1/2 -translate-x-1/2 w-screen -mt-6 sm:-mt-8 overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]">
         {/* Subtle wave accent */}
         <div
           className="absolute -right-20 -bottom-24 w-96 h-96 rounded-full bg-white/[0.06] pointer-events-none"
@@ -310,7 +310,7 @@ export function KelasDetailSiswa() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-[1320px] mx-auto px-4 lg:px-6 py-6">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-6">
           <h1 className="text-xl sm:text-2xl font-extrabold uppercase tracking-tight">
             {s.nama}
           </h1>
@@ -351,7 +351,7 @@ export function KelasDetailSiswa() {
             Kembali
           </Link>
 
-          <nav className="space-y-0.5" aria-label="Navigasi Kelas">
+          <nav className="flex lg:block gap-1.5 overflow-x-auto pb-1 no-scrollbar" aria-label="Navigasi Kelas">
             {menuItems.map((m) => {
               const active = tab === m.v
               return (
@@ -360,7 +360,7 @@ export function KelasDetailSiswa() {
                   type="button"
                   onClick={() => setTab(m.v)}
                   className={cn(
-                    'w-full text-left px-3.5 py-2.5 rounded-xl text-[13.5px] transition-colors',
+                    'shrink-0 lg:w-full text-left px-3.5 py-2.5 rounded-xl text-[13.5px] transition-colors whitespace-nowrap',
                     active
                       ? 'bg-indigo-50 text-indigo-700 font-bold'
                       : 'text-ink/80 font-medium hover:bg-gray-100'
@@ -763,7 +763,8 @@ export function KelasDetailSiswa() {
           {tab === 'nilai' && (
             <div className="space-y-4">
               <Card pad={false} className="overflow-hidden">
-                <table className="w-full text-sm">
+                <div className="overflow-x-auto">
+                <table className="w-full text-sm min-w-[420px]">
                   <thead className="bg-gray-50 text-xs uppercase text-muted text-left">
                     <tr>
                       <th className="p-4">Komponen</th>
@@ -789,6 +790,7 @@ export function KelasDetailSiswa() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               </Card>
               <Card className="text-center">
                 <CardTitle>Nilai Akhir Sementara</CardTitle>
@@ -837,7 +839,7 @@ export function KelasDetailSiswa() {
                 <Info size={12} />
               </div>
 
-              <div className="grid grid-cols-4 gap-2 text-center mt-4 pt-3 border-t border-line">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center mt-4 pt-3 border-t border-line">
                 <div>
                   <div className="text-[11px] text-muted">Hadir</div>
                   <div className="text-sm font-extrabold text-ink mt-1">{hadirCount}</div>

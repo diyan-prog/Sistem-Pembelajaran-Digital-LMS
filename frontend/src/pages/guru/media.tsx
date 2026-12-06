@@ -21,12 +21,12 @@ export function MediaLibrary() {
   return (
     <div className="space-y-6">
       {/* Full-Width Blue Banner */}
-      <div className="relative left-1/2 -translate-x-1/2 w-screen -mt-8 overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]">
+      <div className="relative left-1/2 -translate-x-1/2 w-screen -mt-6 sm:-mt-8 overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]">
         <div
           className="absolute -right-20 -bottom-24 w-96 h-96 rounded-full bg-white/[0.06] pointer-events-none"
           aria-hidden="true"
         />
-        <div className="relative z-10 max-w-[1320px] mx-auto px-4 lg:px-6 py-6">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <h1 className="text-xl sm:text-2xl font-extrabold uppercase tracking-tight">

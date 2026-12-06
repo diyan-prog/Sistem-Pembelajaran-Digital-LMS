@@ -17,9 +17,7 @@ export function TugasKuisPage() {
   const kz = kuis
   const st = ['Belum Dikumpulkan', 'Dikumpulkan', 'Terlambat', 'Dinilai'] as const
 
-  const pendingCount = mine.filter(
-    (t) => t.status === 'Belum Dikumpulkan' || t.status === 'Terlambat'
-  ).length
+  const pendingCount = mine.filter((t) => t.status === 'Belum Dikumpulkan').length
   const gradedCount = mine.filter((t) => t.status === 'Dinilai').length
   const availableQuizCount = kz.filter((k) => k.status === 'Tersedia').length
 
@@ -42,7 +40,7 @@ export function TugasKuisPage() {
   return (
     <div className="space-y-6">
       {/* Full-Width Blue Banner */}
-      <div className="relative left-1/2 -translate-x-1/2 w-screen -mt-8 overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]">
+      <div className="relative left-1/2 -translate-x-1/2 w-screen -mt-6 sm:-mt-8 overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]">
         <div
           className="absolute -right-20 -bottom-24 w-96 h-96 rounded-full bg-white/[0.06] pointer-events-none"
           aria-hidden="true"
@@ -52,7 +50,7 @@ export function TugasKuisPage() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-[1320px] mx-auto px-4 lg:px-6 py-6">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-6">
           <h1 className="text-xl sm:text-2xl font-extrabold uppercase tracking-tight">
             Tugas &amp; Kuis
           </h1>
@@ -93,7 +91,7 @@ export function TugasKuisPage() {
             Kembali
           </Link>
 
-          <nav className="space-y-0.5" aria-label="Jenis Aktivitas">
+          <nav className="flex lg:block gap-1.5 overflow-x-auto pb-1 no-scrollbar" aria-label="Jenis Aktivitas">
             {[
               { v: 'tugas', l: 'Daftar Tugas', n: mine.length },
               { v: 'kuis', l: 'Daftar Kuis', n: kz.length },
@@ -103,7 +101,7 @@ export function TugasKuisPage() {
                 type="button"
                 onClick={() => setTab(m.v)}
                 className={cn(
-                  'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] transition-colors',
+                  'shrink-0 lg:w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-[13.5px] transition-colors whitespace-nowrap',
                   tab === m.v
                     ? 'bg-indigo-50 text-indigo-700 font-bold'
                     : 'text-ink/80 font-medium hover:bg-gray-100'
@@ -168,7 +166,7 @@ export function TugasKuisPage() {
                     ? 'Cari judul tugas atau mata pelajaran...'
                     : 'Cari judul kuis atau mata pelajaran...'
                 }
-                className="flex-1 min-w-[220px]"
+                className="flex-1 min-w-0 sm:min-w-[220px]"
               />
               {tab === 'tugas' && (
                 <Select

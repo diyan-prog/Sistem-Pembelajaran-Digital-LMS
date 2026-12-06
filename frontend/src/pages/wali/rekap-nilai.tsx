@@ -61,12 +61,12 @@ export function WaliRekapNilai() {
   return (
     <div className="space-y-6">
       {/* Full-Width Blue Banner */}
-      <div className="relative left-1/2 -translate-x-1/2 w-screen -mt-8 overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]">
+      <div className="relative left-1/2 -translate-x-1/2 w-screen -mt-6 sm:-mt-8 overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]">
         <div
           className="absolute -right-20 -bottom-24 w-96 h-96 rounded-full bg-white/[0.06] pointer-events-none"
           aria-hidden="true"
         />
-        <div className="relative z-10 max-w-[1320px] mx-auto px-4 lg:px-6 py-6">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <h1 className="text-xl sm:text-2xl font-extrabold uppercase tracking-tight">
@@ -175,7 +175,7 @@ export function WaliRekapNilai() {
                 <table className="text-sm w-full border-collapse">
                   <thead className="sticky top-0 bg-gray-50 z-20 text-xs text-muted border-b border-line">
                     <tr>
-                      <th className="py-3 px-4 text-left sticky left-0 z-30 bg-gray-50 min-w-[220px] border-r border-line font-extrabold uppercase tracking-wider">
+                      <th className="py-3 px-4 text-left sticky left-0 z-30 bg-gray-50 min-w-[180px] border-r border-line font-extrabold uppercase tracking-wider">
                         Siswa
                       </th>
                       {mapel.map((o) => {
@@ -184,7 +184,7 @@ export function WaliRekapNilai() {
                           <th
                             key={o.id}
                             title={sub.nama}
-                            className="py-2.5 px-3 text-center min-w-[110px] border-r border-line font-bold"
+                            className="py-2.5 px-3 text-center min-w-[96px] border-r border-line font-bold"
                           >
                             <div className="text-ink font-extrabold text-[11px] uppercase">
                               {o.kode || sub.kode || 'MAPEL'}
@@ -195,10 +195,10 @@ export function WaliRekapNilai() {
                           </th>
                         )
                       })}
-                      <th className="py-3 px-4 text-center min-w-[96px] border-r border-line font-extrabold uppercase tracking-wider">
+                      <th className="py-3 px-4 text-center min-w-[80px] border-r border-line font-extrabold uppercase tracking-wider">
                         Rata-rata
                       </th>
-                      <th className="py-3 px-3 text-center min-w-[84px] font-extrabold uppercase tracking-wider">
+                      <th className="py-3 px-3 text-center min-w-[72px] font-extrabold uppercase tracking-wider">
                         Predikat
                       </th>
                     </tr>

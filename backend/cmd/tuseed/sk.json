@@ -1,0 +1,6074 @@
+{
+  "_meta": {
+    "sumber": "SK Kepala SMKN 2 Indramayu No. 676/KPG.03.01.01/SMKN2-CadisdikWil.IX (10 Juli 2026), Lampiran I dan IV",
+    "dibuat": "2026-12-05",
+    "kunci_alami": "Referensi antar-entitas memakai kunci alami (kode jurusan, nama_rombel, kode mapel, guru.key), bukan id database.",
+    "alias_nama": "SK memakai nama berbeda untuk jurusan yang sama: TKJ=TJKT, RPL=PPLG, TAB=Teknik Alat Berat/Teknik Otomotif. Seed memakai TKJ, RPL, TAB.",
+    "verifikasi_ekstraksi": "Jam pengampu diekstrak dari matriks Lampiran IV; jumlah jam setiap baris mapel sudah dicocokkan dengan kolom JML (157 baris, 0 selisih).",
+    "email": "Email guru adalah placeholder non-routable (guruNNN@classin.local). Tata Usaha perlu menggantinya lewat menu Akun.",
+    "placeholder": "Entri bertanda placeholder=true belum ditetapkan sekolah dan hanya nilai awal agar sistem berjalan."
+  },
+  "tahun_ajaran": [
+    {
+      "tahun": "2026/2027",
+      "semester": "Ganjil",
+      "status_aktif": true
+    }
+  ],
+  "jurusan": [
+    {
+      "kode": "NKPI",
+      "nama_jurusan": "Nautika Kapal Penangkap Ikan"
+    },
+    {
+      "kode": "APHP",
+      "nama_jurusan": "Agribisnis Pengolahan Hasil Perikanan"
+    },
+    {
+      "kode": "TKJ",
+      "nama_jurusan": "Teknik Komputer dan Jaringan"
+    },
+    {
+      "kode": "RPL",
+      "nama_jurusan": "Rekayasa Perangkat Lunak"
+    },
+    {
+      "kode": "TAB",
+      "nama_jurusan": "Teknik Alat Berat"
+    },
+    {
+      "kode": "KUL",
+      "nama_jurusan": "Kuliner"
+    },
+    {
+      "kode": "APAPL",
+      "nama_jurusan": "Agribisnis Perikanan Air Payau dan Laut"
+    },
+    {
+      "kode": "TP",
+      "nama_jurusan": "Teknik Pengelasan"
+    }
+  ],
+  "kelas": [
+    {
+      "nama_rombel": "X NKPI 1",
+      "tingkat": 10,
+      "jurusan_kode": "NKPI",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "X NKPI 2",
+      "tingkat": 10,
+      "jurusan_kode": "NKPI",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "X APHP 1",
+      "tingkat": 10,
+      "jurusan_kode": "APHP",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "X APHP 2",
+      "tingkat": 10,
+      "jurusan_kode": "APHP",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "X TKJ 1",
+      "tingkat": 10,
+      "jurusan_kode": "TKJ",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "X TKJ 2",
+      "tingkat": 10,
+      "jurusan_kode": "TKJ",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "X TKJ 3",
+      "tingkat": 10,
+      "jurusan_kode": "TKJ",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "X RPL 1",
+      "tingkat": 10,
+      "jurusan_kode": "RPL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "X RPL 2",
+      "tingkat": 10,
+      "jurusan_kode": "RPL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "X TAB 1",
+      "tingkat": 10,
+      "jurusan_kode": "TAB",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "X TAB 2",
+      "tingkat": 10,
+      "jurusan_kode": "TAB",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "X TAB 3",
+      "tingkat": 10,
+      "jurusan_kode": "TAB",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "X KUL 1",
+      "tingkat": 10,
+      "jurusan_kode": "KUL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "X KUL 2",
+      "tingkat": 10,
+      "jurusan_kode": "KUL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "X KUL 3",
+      "tingkat": 10,
+      "jurusan_kode": "KUL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "X APAPL",
+      "tingkat": 10,
+      "jurusan_kode": "APAPL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "X TP 1",
+      "tingkat": 10,
+      "jurusan_kode": "TP",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "X TP 2",
+      "tingkat": 10,
+      "jurusan_kode": "TP",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI NKPI 1",
+      "tingkat": 11,
+      "jurusan_kode": "NKPI",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI NKPI 2",
+      "tingkat": 11,
+      "jurusan_kode": "NKPI",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI APHP 1",
+      "tingkat": 11,
+      "jurusan_kode": "APHP",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI APHP 2",
+      "tingkat": 11,
+      "jurusan_kode": "APHP",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI TKJ 1",
+      "tingkat": 11,
+      "jurusan_kode": "TKJ",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI TKJ 2",
+      "tingkat": 11,
+      "jurusan_kode": "TKJ",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI TKJ 3",
+      "tingkat": 11,
+      "jurusan_kode": "TKJ",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI RPL 1",
+      "tingkat": 11,
+      "jurusan_kode": "RPL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI RPL 2",
+      "tingkat": 11,
+      "jurusan_kode": "RPL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI TAB 1",
+      "tingkat": 11,
+      "jurusan_kode": "TAB",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI TAB 2",
+      "tingkat": 11,
+      "jurusan_kode": "TAB",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI TAB 3",
+      "tingkat": 11,
+      "jurusan_kode": "TAB",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI KUL 1",
+      "tingkat": 11,
+      "jurusan_kode": "KUL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI KUL 2",
+      "tingkat": 11,
+      "jurusan_kode": "KUL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI KUL 3",
+      "tingkat": 11,
+      "jurusan_kode": "KUL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI APAPL",
+      "tingkat": 11,
+      "jurusan_kode": "APAPL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI TP 1",
+      "tingkat": 11,
+      "jurusan_kode": "TP",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XI TP 2",
+      "tingkat": 11,
+      "jurusan_kode": "TP",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII NKPI 1",
+      "tingkat": 12,
+      "jurusan_kode": "NKPI",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII NKPI 2",
+      "tingkat": 12,
+      "jurusan_kode": "NKPI",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII APHP 1",
+      "tingkat": 12,
+      "jurusan_kode": "APHP",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII APHP 2",
+      "tingkat": 12,
+      "jurusan_kode": "APHP",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII TKJ 1",
+      "tingkat": 12,
+      "jurusan_kode": "TKJ",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII TKJ 2",
+      "tingkat": 12,
+      "jurusan_kode": "TKJ",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII TKJ 3",
+      "tingkat": 12,
+      "jurusan_kode": "TKJ",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII RPL 1",
+      "tingkat": 12,
+      "jurusan_kode": "RPL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII RPL 2",
+      "tingkat": 12,
+      "jurusan_kode": "RPL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII TAB 1",
+      "tingkat": 12,
+      "jurusan_kode": "TAB",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII TAB 2",
+      "tingkat": 12,
+      "jurusan_kode": "TAB",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII TAB 3",
+      "tingkat": 12,
+      "jurusan_kode": "TAB",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII KUL 1",
+      "tingkat": 12,
+      "jurusan_kode": "KUL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII KUL 2",
+      "tingkat": 12,
+      "jurusan_kode": "KUL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII KUL 3",
+      "tingkat": 12,
+      "jurusan_kode": "KUL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII APAPL",
+      "tingkat": 12,
+      "jurusan_kode": "APAPL",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII TP 1",
+      "tingkat": 12,
+      "jurusan_kode": "TP",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    },
+    {
+      "nama_rombel": "XII TP 2",
+      "tingkat": 12,
+      "jurusan_kode": "TP",
+      "tahun": "2026/2027",
+      "semester": "Ganjil"
+    }
+  ],
+  "mata_pelajaran": [
+    {
+      "kode": "BAR",
+      "nama_mapel": "Bahasa Arab",
+      "kategori": "umum",
+      "dinilai": true
+    },
+    {
+      "kode": "BIG",
+      "nama_mapel": "Bahasa Inggris",
+      "kategori": "umum",
+      "dinilai": true
+    },
+    {
+      "kode": "BIN",
+      "nama_mapel": "Bahasa Indonesia",
+      "kategori": "umum",
+      "dinilai": true
+    },
+    {
+      "kode": "BJP",
+      "nama_mapel": "Bahasa Jepang",
+      "kategori": "umum",
+      "dinilai": true
+    },
+    {
+      "kode": "BK",
+      "nama_mapel": "Bimbingan Konseling",
+      "kategori": "umum",
+      "dinilai": false
+    },
+    {
+      "kode": "DD-APAPL",
+      "nama_mapel": "Dasar-Dasar Agribisnis Perikanan Air Payau dan Laut",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "DD-APHP",
+      "nama_mapel": "Dasar-Dasar APHP",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "DD-KUL",
+      "nama_mapel": "Dasar-Dasar Kuliner",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "DD-NKPI",
+      "nama_mapel": "Dasar-Dasar NKPI",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "DD-PPLG",
+      "nama_mapel": "Dasar-Dasar PPLG",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "DD-TAB",
+      "nama_mapel": "Dasar-Dasar TAB",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "DD-TJKT",
+      "nama_mapel": "Dasar-Dasar TJKT",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "DD-TO",
+      "nama_mapel": "Dasar-Dasar TO",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "DD-TPFL",
+      "nama_mapel": "Dasar-Dasar TPFL",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "DP-AP",
+      "nama_mapel": "Dasar Program AP",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "INF",
+      "nama_mapel": "Informatika",
+      "kategori": "umum",
+      "dinilai": true
+    },
+    {
+      "kode": "IPAS",
+      "nama_mapel": "Projek IPAS",
+      "kategori": "umum",
+      "dinilai": true
+    },
+    {
+      "kode": "KIK",
+      "nama_mapel": "Kreativitas, Inovasi, dan Kewirausahaan",
+      "kategori": "umum",
+      "dinilai": true
+    },
+    {
+      "kode": "KK-APAPL",
+      "nama_mapel": "Konsentrasi Keahlian APAPL",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "KK-APHP",
+      "nama_mapel": "Konsentrasi Keahlian APHP",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "KK-KUL",
+      "nama_mapel": "Konsentrasi Keahlian Kuliner",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "KK-NKPI",
+      "nama_mapel": "Konsentrasi Keahlian NKPI",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "KK-RPL",
+      "nama_mapel": "Konsentrasi Keahlian RPL",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "KK-TAB",
+      "nama_mapel": "Konsentrasi Keahlian TAB",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "KK-TKJ",
+      "nama_mapel": "Konsentrasi Keahlian TKJ",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "KK-TP",
+      "nama_mapel": "Konsentrasi Keahlian TP",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "KKA",
+      "nama_mapel": "KKA",
+      "kategori": "umum",
+      "dinilai": true
+    },
+    {
+      "kode": "MP",
+      "nama_mapel": "Mapel Pilihan",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "MP-APAPL",
+      "nama_mapel": "Mapel Pilihan APAPL",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "MP-APHP",
+      "nama_mapel": "Mapel Pilihan APHP",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "MP-KUL",
+      "nama_mapel": "Mapel Pilihan Kuliner",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "MP-NKPI",
+      "nama_mapel": "Mapel Pilihan NKPI",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "MP-TAB",
+      "nama_mapel": "Mapel Pilihan TAB",
+      "kategori": "kejuruan",
+      "dinilai": true
+    },
+    {
+      "kode": "MTK",
+      "nama_mapel": "Matematika",
+      "kategori": "umum",
+      "dinilai": true
+    },
+    {
+      "kode": "MULOK",
+      "nama_mapel": "Muatan Lokal",
+      "kategori": "umum",
+      "dinilai": true
+    },
+    {
+      "kode": "PAI",
+      "nama_mapel": "Pendidikan Agama Islam dan Budi Pekerti",
+      "kategori": "umum",
+      "dinilai": true
+    },
+    {
+      "kode": "PJOK",
+      "nama_mapel": "Pendidikan Jasmani, Olahraga, dan Kesehatan",
+      "kategori": "umum",
+      "dinilai": true
+    },
+    {
+      "kode": "PPKN",
+      "nama_mapel": "Pendidikan Pancasila",
+      "kategori": "umum",
+      "dinilai": true
+    },
+    {
+      "kode": "SBD",
+      "nama_mapel": "Seni Budaya",
+      "kategori": "umum",
+      "dinilai": true
+    },
+    {
+      "kode": "SEJ",
+      "nama_mapel": "Sejarah",
+      "kategori": "umum",
+      "dinilai": true
+    }
+  ],
+  "pengaturan": [
+    {
+      "kunci": "batas_unggah_foto_mb",
+      "nilai": "2",
+      "placeholder": false,
+      "sumber": "SDD ALG-03"
+    },
+    {
+      "kunci": "batas_unggah_berkas_mb",
+      "nilai": "10",
+      "placeholder": false,
+      "sumber": "SDD UC-10/ALG-05"
+    },
+    {
+      "kunci": "kkm",
+      "nilai": "75",
+      "placeholder": true
+    },
+    {
+      "kunci": "ambang_kehadiran_persen",
+      "nilai": "75",
+      "placeholder": true
+    }
+  ],
+  "bobot_penilaian": [
+    {
+      "tahun": "2026/2027",
+      "semester": "Ganjil",
+      "jenis": "tugas",
+      "bobot": 20,
+      "placeholder": true
+    },
+    {
+      "tahun": "2026/2027",
+      "semester": "Ganjil",
+      "jenis": "kuis",
+      "bobot": 10,
+      "placeholder": true
+    },
+    {
+      "tahun": "2026/2027",
+      "semester": "Ganjil",
+      "jenis": "ulangan",
+      "bobot": 20,
+      "placeholder": true
+    },
+    {
+      "tahun": "2026/2027",
+      "semester": "Ganjil",
+      "jenis": "uts",
+      "bobot": 25,
+      "placeholder": true
+    },
+    {
+      "tahun": "2026/2027",
+      "semester": "Ganjil",
+      "jenis": "uas",
+      "bobot": 25,
+      "placeholder": true
+    }
+  ],
+  "akun_kepala_sekolah": {
+    "nama": "YETI SUMIYATI, S.Pd., M.M.Pd.",
+    "email": "kepala.sekolah@classin.local",
+    "role": "kepala_sekolah",
+    "nip_referensi": "197012081994122002",
+    "catatan": "Tidak punya baris di tabel guru; Lampiran IV mencatat 0 jam mengajar."
+  },
+  "guru": [
+    {
+      "key": "g002",
+      "no_urut_sk": 2,
+      "nama": "SATIBI, M.Pd",
+      "nip": "196806011993011003",
+      "bidang": "Bahasa Indonesia",
+      "tugas_tambahan": "Kepala Perpustakaan",
+      "email": "guru002@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g003",
+      "no_urut_sk": 3,
+      "nama": "RUDI LESMANA T, M.Pd",
+      "nip": "197206281999031005",
+      "bidang": "PJOK",
+      "tugas_tambahan": "Guru Piket",
+      "email": "guru003@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g004",
+      "no_urut_sk": 4,
+      "nama": "RR. TUTI PURWANDARI, M.Pd.",
+      "nip": "197611022000032001",
+      "bidang": "Projek IPAS; Kreativitas Inovasi dan Kewirausahaan",
+      "tugas_tambahan": "Kepala Lab Biologi",
+      "email": "guru004@classin.local",
+      "status_aktif": true,
+      "catatan": "Nama di Lampiran I: Rara Tuti Purwandari"
+    },
+    {
+      "key": "g005",
+      "no_urut_sk": 5,
+      "nama": "HESTI SULASTRI, S.Pd",
+      "nip": "197212042000122005",
+      "bidang": "Konsentrasi Keahlian Kuliner; Dasar-Dasar Kuliner",
+      "tugas_tambahan": "Guru Piket",
+      "email": "guru005@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g006",
+      "no_urut_sk": 6,
+      "nama": "LULU BARIANTI, S.Pd",
+      "nip": "197609052001122001",
+      "bidang": "Bahasa Inggris",
+      "tugas_tambahan": "Ketua Program Adiwiyata",
+      "email": "guru006@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g007",
+      "no_urut_sk": 7,
+      "nama": "TITIK SUNARNIK, S.Pd",
+      "nip": "196808202005012006",
+      "bidang": "Bimbingan Konseling",
+      "tugas_tambahan": null,
+      "email": "guru007@classin.local",
+      "status_aktif": true,
+      "catatan": "Bukan mapel dinilai (BK)"
+    },
+    {
+      "key": "g008",
+      "no_urut_sk": 8,
+      "nama": "Hj. LIA MALIANI, S.Pd",
+      "nip": "197810152006042018",
+      "bidang": "Matematika",
+      "tugas_tambahan": "Guru Piket",
+      "email": "guru008@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g009",
+      "no_urut_sk": 9,
+      "nama": "JAJA SUGIARTO, S.Ag",
+      "nip": "197004032007011012",
+      "bidang": "PAI dan Budi Pekerti",
+      "tugas_tambahan": "Guru Piket",
+      "email": "guru009@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g010",
+      "no_urut_sk": 10,
+      "nama": "H. SUDIRNO FAUZA, S.Pd, M.Pd.I",
+      "nip": "196904062002121006",
+      "bidang": "Matematika",
+      "tugas_tambahan": "Guru Piket",
+      "email": "guru010@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g011",
+      "no_urut_sk": 11,
+      "nama": "AANG ADELA, S.Si",
+      "nip": "197711092005011005",
+      "bidang": "Matematika; KKA",
+      "tugas_tambahan": "Staf Kurikulum",
+      "email": "guru011@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g012",
+      "no_urut_sk": 12,
+      "nama": "YENI SUSIANA, S.Pd",
+      "nip": "197405062006042010",
+      "bidang": "Bahasa Inggris",
+      "tugas_tambahan": "Penanggung Jawab Kesra",
+      "email": "guru012@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g013",
+      "no_urut_sk": 13,
+      "nama": "DIAN NOVIANA TS, SS",
+      "nip": "198210202007012001",
+      "bidang": "Bahasa Inggris",
+      "tugas_tambahan": "Waka Kurikulum dan MR",
+      "email": "guru013@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g014",
+      "no_urut_sk": 14,
+      "nama": "ABDUL ROHMAN, S.Ag, M.Pd.I",
+      "nip": "197303062007011016",
+      "bidang": "Pendidikan Agama Islam",
+      "tugas_tambahan": "Waka Kesiswaan",
+      "email": "guru014@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g015",
+      "no_urut_sk": 15,
+      "nama": "MAKRUS, S.Pi., M.Si",
+      "nip": "197705032007011005",
+      "bidang": "Konsentrasi Keahlian APHP; Mapel Pilihan TAB; Konsentrasi Keahlian APAPL",
+      "tugas_tambahan": "Ketua Program Keahlian AP",
+      "email": "guru015@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g016",
+      "no_urut_sk": 16,
+      "nama": "UCU YUYUN YUNENGSIH, S.Pd",
+      "nip": "198011112007012007",
+      "bidang": "Pendidikan Pancasila",
+      "tugas_tambahan": "Pembina Olahraga",
+      "email": "guru016@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g017",
+      "no_urut_sk": 17,
+      "nama": "RETNA KUSTIYAH TA, S.Pd",
+      "nip": "197209262006042004",
+      "bidang": "Pendidikan Pancasila; Muatan Lokal",
+      "tugas_tambahan": "Guru Piket",
+      "email": "guru017@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g018",
+      "no_urut_sk": 18,
+      "nama": "WARJONO, S.Ag",
+      "nip": "197207252007011008",
+      "bidang": "PAI dan Budi Pekerti",
+      "tugas_tambahan": "Kepala Lab PAI",
+      "email": "guru018@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g019",
+      "no_urut_sk": 19,
+      "nama": "NINING NURACI NINGSIH, SH",
+      "nip": "197508052006042022",
+      "bidang": "Pendidikan Pancasila",
+      "tugas_tambahan": "Penanggung Jawab Sesapa",
+      "email": "guru019@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g020",
+      "no_urut_sk": 20,
+      "nama": "DEDE PRYANTO, S.Pd., M.Pd.",
+      "nip": "197903222007011002",
+      "bidang": "Matematika; Muatan Lokal",
+      "tugas_tambahan": "Ketua BKK",
+      "email": "guru020@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g021",
+      "no_urut_sk": 21,
+      "nama": "R. RARA TRI WULANDARI, S.Pd",
+      "nip": "198202032009022001",
+      "bidang": "Dasar-Dasar Kuliner; Kreativitas Inovasi dan Kewirausahaan; Mapel Pilihan Kuliner",
+      "tugas_tambahan": "Koordinator Kokurikuler",
+      "email": "guru021@classin.local",
+      "status_aktif": true,
+      "catatan": "Nama di Lampiran I: RR Tri Wulandari Budi Winasih"
+    },
+    {
+      "key": "g022",
+      "no_urut_sk": 22,
+      "nama": "TAYIM SULAIMAN AMIN, S.Kom",
+      "nip": "198102032010011007",
+      "bidang": "Dasar-Dasar TJKT; Konsentrasi Keahlian TKJ",
+      "tugas_tambahan": "Ketua LSP P1",
+      "email": "guru022@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g023",
+      "no_urut_sk": 23,
+      "nama": "FIAN ARIFIANI, S.Kom",
+      "nip": "198503082010012003",
+      "bidang": "Konsentrasi Keahlian RPL; KKA; Muatan Lokal",
+      "tugas_tambahan": "Koordinator Kokurikuler; Ketua Program Tefa Reguler",
+      "email": "guru023@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g024",
+      "no_urut_sk": 24,
+      "nama": "GITA ANGGARINI, S.Pd",
+      "nip": "198609062010012003",
+      "bidang": "Kreativitas Inovasi dan Kewirausahaan; Dasar-Dasar Kuliner",
+      "tugas_tambahan": "Ketua Unit Produksi",
+      "email": "guru024@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g025",
+      "no_urut_sk": 25,
+      "nama": "DEWI INDRAYANTI, S.Pd",
+      "nip": "197909152014092001",
+      "bidang": "Bahasa Inggris",
+      "tugas_tambahan": "Waka Sarana Prasarana dan SDM",
+      "email": "guru025@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g026",
+      "no_urut_sk": 26,
+      "nama": "EGAR DWI PRAYUDA, S.Pi",
+      "nip": "199208152019031006",
+      "bidang": "Konsentrasi Keahlian NKPI; Muatan Lokal",
+      "tugas_tambahan": "Waka Hubin/Humas",
+      "email": "guru026@classin.local",
+      "status_aktif": true,
+      "catatan": "Lampiran I: Egar Dwi Prayudha"
+    },
+    {
+      "key": "g027",
+      "no_urut_sk": 27,
+      "nama": "FARIDA HANUM, S.Pd.",
+      "nip": "199512302019032012",
+      "bidang": "Konsentrasi Keahlian Kuliner",
+      "tugas_tambahan": "Guru Piket",
+      "email": "guru027@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g028",
+      "no_urut_sk": 28,
+      "nama": "GABRIEL DAVID KRISHARTADI, S.Pd",
+      "nip": "199704202020121006",
+      "bidang": "Konsentrasi Keahlian TP; Dasar-Dasar TP",
+      "tugas_tambahan": "Ketua Program Keahlian TPFL",
+      "email": "guru028@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g029",
+      "no_urut_sk": 29,
+      "nama": "INTAN NURALAMIAH, S.Pi",
+      "nip": "198412032020122004",
+      "bidang": "Konsentrasi Keahlian APAPL; Dasar-Dasar APAPL",
+      "tugas_tambahan": "Kepala Bengkel APAPL",
+      "email": "guru029@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g030",
+      "no_urut_sk": 30,
+      "nama": "ABDURRAHMAN TAJUDDIN HANIF, S.Pd",
+      "nip": "199510022020121009",
+      "bidang": "Konsentrasi Keahlian RPL; Dasar Program PPLG; KKA",
+      "tugas_tambahan": "Koordinator ICT",
+      "email": "guru030@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g031",
+      "no_urut_sk": 31,
+      "nama": "SITI HARYATI PERTIWI, S.TP",
+      "nip": "199305182020122008",
+      "bidang": "Dasar-Dasar APHP; Konsentrasi Keahlian APHP; Mapel Pilihan APHP",
+      "tugas_tambahan": "Kepala Bengkel APHP",
+      "email": "guru031@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g032",
+      "no_urut_sk": 32,
+      "nama": "SRI NAPYULYANA, S.Pd",
+      "nip": "197104062021212002",
+      "bidang": "Projek IPAS; Sejarah",
+      "tugas_tambahan": "PJ One Day One Student",
+      "email": "guru032@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g033",
+      "no_urut_sk": 33,
+      "nama": "ABDUL GOFUR, S.Kom.",
+      "nip": "197904022022211008",
+      "bidang": "Dasar TJKT; Konsentrasi Keahlian TKJ; Konsentrasi Keahlian RPL",
+      "tugas_tambahan": "Ketua Program Keahlian PPLG",
+      "email": "guru033@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g034",
+      "no_urut_sk": 34,
+      "nama": "NUVIANTI, S.Kom",
+      "nip": "198105132022212018",
+      "bidang": "Konsentrasi Keahlian RPL; Kreativitas Inovasi dan Kewirausahaan; KKA",
+      "tugas_tambahan": null,
+      "email": "guru034@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g035",
+      "no_urut_sk": 35,
+      "nama": "OKTAVRIANA VERONICA, S.Kom",
+      "nip": "198310122022212015",
+      "bidang": "Dasar-Dasar TJKT; Konsentrasi Keahlian TKJ",
+      "tugas_tambahan": "Kepala Bengkel TJKT",
+      "email": "guru035@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g036",
+      "no_urut_sk": 36,
+      "nama": "ABDUL ROHIM, S.Kom",
+      "nip": "198310172022211005",
+      "bidang": "Konsentrasi Keahlian TKJ; KKA; Kreativitas Inovasi dan Kewirausahaan",
+      "tugas_tambahan": "Ketua Program Keahlian TJKT",
+      "email": "guru036@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g037",
+      "no_urut_sk": 37,
+      "nama": "WASILAH, S.Pd",
+      "nip": "198205222022212011",
+      "bidang": "Konsentrasi Keahlian Kuliner",
+      "tugas_tambahan": "Ketua Program Keahlian Kuliner",
+      "email": "guru037@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g038",
+      "no_urut_sk": 38,
+      "nama": "MAIDATUS SALAMAH, S.Pd",
+      "nip": "198601292022212021",
+      "bidang": "Bahasa Indonesia",
+      "tugas_tambahan": "Pembina PMR",
+      "email": "guru038@classin.local",
+      "status_aktif": true,
+      "catatan": "Lampiran I: Maidatussalamah"
+    },
+    {
+      "key": "g039",
+      "no_urut_sk": 39,
+      "nama": "TETI WIDIARTI, S.Kom",
+      "nip": "198702212022212006",
+      "bidang": "Dasar-Dasar PPLG; Konsentrasi Keahlian RPL; Mapel Pilihan; KKA",
+      "tugas_tambahan": "Guru Piket",
+      "email": "guru039@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g040",
+      "no_urut_sk": 40,
+      "nama": "ERIEK ANDHIKA FRATAMA, S.Pd",
+      "nip": "198406172022211011",
+      "bidang": "Seni Budaya",
+      "tugas_tambahan": "Pembina Kesenian",
+      "email": "guru040@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g041",
+      "no_urut_sk": 41,
+      "nama": "NENI SOPARIAH TESLA, S.Pd",
+      "nip": "198710052022212011",
+      "bidang": "Konsentrasi Keahlian Kuliner",
+      "tugas_tambahan": "Kepala Bengkel Kuliner",
+      "email": "guru041@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g042",
+      "no_urut_sk": 42,
+      "nama": "TRIYANA NURHAYATI PUTRANTI, S.Pd",
+      "nip": "198909292022212014",
+      "bidang": "Mapel Pilihan Kuliner; Konsentrasi Keahlian Kuliner",
+      "tugas_tambahan": "Pembina KIR",
+      "email": "guru042@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g043",
+      "no_urut_sk": 43,
+      "nama": "PERMANA SUHARYADIE, S.Pd.",
+      "nip": "199201152022211004",
+      "bidang": "Konsentrasi Keahlian TAB; Dasar-Dasar TO",
+      "tugas_tambahan": "Ketua Program Keahlian Teknik Otomotif",
+      "email": "guru043@classin.local",
+      "status_aktif": true,
+      "catatan": "Daftar kelas memakai 'Teknik Alat Berat'"
+    },
+    {
+      "key": "g044",
+      "no_urut_sk": 44,
+      "nama": "TOIKIN, ST",
+      "nip": "198709252022211004",
+      "bidang": "Konsentrasi Keahlian TKJ",
+      "tugas_tambahan": "Staf Sarana Prasarana dan SDM",
+      "email": "guru044@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g045",
+      "no_urut_sk": 45,
+      "nama": "NURAENIH, S.Pd",
+      "nip": "197905042022212019",
+      "bidang": "Bahasa Indonesia",
+      "tugas_tambahan": "Bendahara UP",
+      "email": "guru045@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g046",
+      "no_urut_sk": 46,
+      "nama": "RIF'ATUL ISTIGHNA, S.Pd",
+      "nip": "198110222022212017",
+      "bidang": "Bahasa Indonesia",
+      "tugas_tambahan": "Staf Perpustakaan",
+      "email": "guru046@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g047",
+      "no_urut_sk": 47,
+      "nama": "DESSY KOEMALASARI FATMAWATI, S.Pd",
+      "nip": "199612072022212015",
+      "bidang": "Bimbingan Konseling",
+      "tugas_tambahan": "Koordinator BK; Penanggung Jawab BP/BK",
+      "email": "guru047@classin.local",
+      "status_aktif": true,
+      "catatan": "Bukan mapel dinilai (BK)"
+    },
+    {
+      "key": "g048",
+      "no_urut_sk": 48,
+      "nama": "TAUFIK HIDAYAT, S.Pi",
+      "nip": "198305112022211009",
+      "bidang": "Dasar-Dasar APHP; Konsentrasi Keahlian APHP; Mapel Pilihan APHP",
+      "tugas_tambahan": "Ketua Program Keahlian APHP",
+      "email": "guru048@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g049",
+      "no_urut_sk": 49,
+      "nama": "CIPTO KARATON, S.Pi",
+      "nip": "197807272022211007",
+      "bidang": "Konsentrasi Keahlian APHP; Kreativitas Inovasi dan Kewirausahaan",
+      "tugas_tambahan": "Staf Damay Media Solution",
+      "email": "guru049@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g050",
+      "no_urut_sk": 50,
+      "nama": "WIDI SEPTINO, S.Pd",
+      "nip": "198309102023211012",
+      "bidang": "PJOK; Sejarah",
+      "tugas_tambahan": "Staf Sarana Prasarana dan SDM",
+      "email": "guru050@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g051",
+      "no_urut_sk": 51,
+      "nama": "FITRI YULIANTI, S.Pd",
+      "nip": "198907092023212026",
+      "bidang": "PAI dan Budi Pekerti",
+      "tugas_tambahan": "Pembina Kerohanian Putri",
+      "email": "guru051@classin.local",
+      "status_aktif": true,
+      "catatan": "Lampiran I: Fitri Yuliyanti"
+    },
+    {
+      "key": "g052",
+      "no_urut_sk": 52,
+      "nama": "SAMSUL, S.Pd.I",
+      "nip": "197512252023211002",
+      "bidang": "Pendidikan Agama dan Budi Pekerti",
+      "tugas_tambahan": "Pembina Pramuka Putra",
+      "email": "guru052@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g053",
+      "no_urut_sk": 53,
+      "nama": "SUCIA PRIHATININGRUM, S.Pd.I",
+      "nip": "199007252023212027",
+      "bidang": "Matematika; Sejarah",
+      "tugas_tambahan": "Pembina Paskibra",
+      "email": "guru053@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g054",
+      "no_urut_sk": 54,
+      "nama": "RINA NURMALA DEWI, S.Pd",
+      "nip": "198706172024212008",
+      "bidang": "Bahasa Inggris",
+      "tugas_tambahan": null,
+      "email": "guru054@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g055",
+      "no_urut_sk": 55,
+      "nama": "DAMINAH, S.Pd",
+      "nip": "197410202024211003",
+      "bidang": "Matematika; Kreativitas Inovasi dan Kewirausahaan",
+      "tugas_tambahan": "PJ Gerakan Numerasi dan Literasi",
+      "email": "guru055@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g056",
+      "no_urut_sk": 56,
+      "nama": "RUDI, S.Pd",
+      "nip": "198003152024211005",
+      "bidang": "Matematika; Kreativitas Inovasi dan Kewirausahaan",
+      "tugas_tambahan": null,
+      "email": "guru056@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g057",
+      "no_urut_sk": 57,
+      "nama": "GATOT MAULIDDINNA, S.Pd",
+      "nip": "198101082024211005",
+      "bidang": "PJOK; Konsentrasi Keahlian TAB",
+      "tugas_tambahan": "Staf BKK",
+      "email": "guru057@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g058",
+      "no_urut_sk": 58,
+      "nama": "EVI ASHFIHANI, S.Th.I",
+      "nip": "198210152024212004",
+      "bidang": "Pendidikan Agama Islam; Bahasa Arab",
+      "tugas_tambahan": "PJ Kerohanian; Pembina Pramuka Putri",
+      "email": "guru058@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g059",
+      "no_urut_sk": 59,
+      "nama": "TRISNAWATI, S.Pd",
+      "nip": "198304122024212000",
+      "bidang": "Bahasa Inggris; Kreativitas Inovasi dan Kewirausahaan",
+      "tugas_tambahan": "Staf Kurikulum; PJ Happy Day",
+      "email": "guru059@classin.local",
+      "status_aktif": true,
+      "catatan": "NIP berakhir 000, mohon dicek"
+    },
+    {
+      "key": "g060",
+      "no_urut_sk": 60,
+      "nama": "WAHYU BANI ANHAR, S.Pd",
+      "nip": "199706072024211007",
+      "bidang": "PJOK; Muatan Lokal",
+      "tugas_tambahan": "Staf Pembina Kesiswaan; Pembina OSIS",
+      "email": "guru060@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g061",
+      "no_urut_sk": 61,
+      "nama": "EKSA NOVRITASARI, S.Kel.",
+      "nip": "199111172025212007",
+      "bidang": "Dasar-Dasar NKPI; Konsentrasi Keahlian NKPI; Mapel Pilihan NKPI",
+      "tugas_tambahan": "Ketua Program Keahlian NKPI",
+      "email": "guru061@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g062",
+      "no_urut_sk": 62,
+      "nama": "NINA KOMALASARI, S.Pi",
+      "nip": "198702122025212006",
+      "bidang": "Dasar-Dasar NKPI; Kreativitas Inovasi dan Kewirausahaan; Muatan Lokal",
+      "tugas_tambahan": "Kepala Bengkel NKPI",
+      "email": "guru062@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g063",
+      "no_urut_sk": 63,
+      "nama": "NINO SUKARIO, S.Pi.",
+      "nip": "199711202025211001",
+      "bidang": "Konsentrasi Keahlian NKPI; Kreativitas Inovasi dan Kewirausahaan; Muatan Lokal",
+      "tugas_tambahan": "Guru Piket",
+      "email": "guru063@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g064",
+      "no_urut_sk": 64,
+      "nama": "NERFY NERFIANA, S.Pd",
+      "nip": "199204122025212020",
+      "bidang": "Projek IPAS; Kreativitas Inovasi dan Kewirausahaan",
+      "tugas_tambahan": "Koordinator Kokurikuler; Ketua Program PKK",
+      "email": "guru064@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g065",
+      "no_urut_sk": 65,
+      "nama": "APRIYANI WULAN SARI, S.Pd",
+      "nip": "199204292025212009",
+      "bidang": "Projek IPAS; Dasar Program AP; Informatika",
+      "tugas_tambahan": "Staf SDM",
+      "email": "guru065@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g066",
+      "no_urut_sk": 66,
+      "nama": "SOFYAN ANDI, S.Si",
+      "nip": "198011052025211106",
+      "bidang": "Projek IPAS; Informatika; Muatan Lokal",
+      "tugas_tambahan": "Koordinator Kokurikuler; Staf Hubin/Humas",
+      "email": "guru066@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g067",
+      "no_urut_sk": 67,
+      "nama": "EKI YUNINGSIH, SS",
+      "nip": "198206012025212084",
+      "bidang": "Bahasa Jepang",
+      "tugas_tambahan": "Ketua Program Bahasa Asing",
+      "email": "guru067@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g068",
+      "no_urut_sk": 68,
+      "nama": "IMROATUL JAMALIYAH, S.Pd",
+      "nip": "198807132025212139",
+      "bidang": "Bahasa Inggris; Kreativitas Inovasi dan Kewirausahaan",
+      "tugas_tambahan": "PJ Senin Berseka",
+      "email": "guru068@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g069",
+      "no_urut_sk": 69,
+      "nama": "SISKA RAHAYU, S.Pd",
+      "nip": "198809132025212098",
+      "bidang": "Bahasa Indonesia",
+      "tugas_tambahan": "Ketua Program Sekolah Model",
+      "email": "guru069@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g070",
+      "no_urut_sk": 70,
+      "nama": "JALALUDIN NURROHMAN, S.Pd",
+      "nip": "199203052025211133",
+      "bidang": "Sejarah",
+      "tugas_tambahan": "Staf Hubin/Humas",
+      "email": "guru070@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g071",
+      "no_urut_sk": 71,
+      "nama": "ARTI IIN PARLINA, S.Pd",
+      "nip": "199309092025212180",
+      "bidang": "Matematika; Informatika; KKA",
+      "tugas_tambahan": "Staf Hubin/Humas",
+      "email": "guru071@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g072",
+      "no_urut_sk": 72,
+      "nama": "NURHASANAH, S.Pd",
+      "nip": "199309122025212146",
+      "bidang": "Matematika; Sejarah; Informatika",
+      "tugas_tambahan": "Staf Kurikulum",
+      "email": "guru072@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g073",
+      "no_urut_sk": 73,
+      "nama": "NURMA WIJAYANTI, S.Pi.",
+      "nip": "199411192025212102",
+      "bidang": "Konsentrasi Keahlian APHP; Kreativitas Inovasi dan Kewirausahaan",
+      "tugas_tambahan": "Guru Piket",
+      "email": "guru073@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g074",
+      "no_urut_sk": 74,
+      "nama": "ZAENAL FAIZIN, ST",
+      "nip": "199502242025211120",
+      "bidang": "Konsentrasi Keahlian RPL; Dasar-Dasar PPLG; Mapel Pilihan",
+      "tugas_tambahan": "Kepala Bengkel PPLG",
+      "email": "guru074@classin.local",
+      "status_aktif": true,
+      "catatan": "Di Lampiran IV tertulis Konsentrasi Keahlian TKJ; jam mengajar di kelas RPL, mohon dicek"
+    },
+    {
+      "key": "g075",
+      "no_urut_sk": 75,
+      "nama": "ALIF MAULANA MAHARDIKA, S.Pd.",
+      "nip": "199508062025211108",
+      "bidang": "Bimbingan Konseling",
+      "tugas_tambahan": "Damay Media Solution",
+      "email": "guru075@classin.local",
+      "status_aktif": true,
+      "catatan": "Bukan mapel dinilai (BK)"
+    },
+    {
+      "key": "g076",
+      "no_urut_sk": 76,
+      "nama": "DIDI ARPINDI, S.Pi.",
+      "nip": "199608212025211113",
+      "bidang": "Konsentrasi Keahlian NKPI; Mapel Pilihan APAPL; Muatan Lokal",
+      "tugas_tambahan": "Ketua Program Sertifikasi Kompetensi",
+      "email": "guru076@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g077",
+      "no_urut_sk": 77,
+      "nama": "BAGAS PRASETYO, ST",
+      "nip": "199611272025211121",
+      "bidang": "Dasar-Dasar TO; Konsentrasi Keahlian TAB",
+      "tugas_tambahan": null,
+      "email": "guru077@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g078",
+      "no_urut_sk": 78,
+      "nama": "OPE ABDUL AZIZ, S.Pd",
+      "nip": "199704122025211088",
+      "bidang": "Dasar-Dasar TAB; Konsentrasi Keahlian TAB",
+      "tugas_tambahan": "Kepala Bengkel TAB",
+      "email": "guru078@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g079",
+      "no_urut_sk": 79,
+      "nama": "DIAN NOVITASARI, S.Tr.T",
+      "nip": "199711202025212147",
+      "bidang": "Dasar-Dasar TPFL; Konsentrasi Keahlian TP",
+      "tugas_tambahan": null,
+      "email": "guru079@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g080",
+      "no_urut_sk": 80,
+      "nama": "GALIH PUJA ASMAYANTO, S.Pd",
+      "nip": "199804162025212107",
+      "bidang": "Pendidikan Pancasila (PKN); Sejarah",
+      "tugas_tambahan": "Guru Piket",
+      "email": "guru080@classin.local",
+      "status_aktif": true,
+      "catatan": "Mapel tertulis PKN, sama dengan Pendidikan Pancasila"
+    },
+    {
+      "key": "g081",
+      "no_urut_sk": 81,
+      "nama": "FAHMI HUWAIDI, S.Pd",
+      "nip": "200002122025211058",
+      "bidang": "Dasar-Dasar TPFL; Konsentrasi Keahlian TP; Informatika",
+      "tugas_tambahan": "Kepala Bengkel TP",
+      "email": "guru081@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g082",
+      "no_urut_sk": 82,
+      "nama": "FATHUR ROHMAN, S.Pd",
+      "nip": "200003122025211045",
+      "bidang": "Bimbingan Konseling",
+      "tugas_tambahan": null,
+      "email": "guru082@classin.local",
+      "status_aktif": true,
+      "catatan": "Bukan mapel dinilai (BK); tidak ada di daftar tugas tambahan Lampiran I"
+    },
+    {
+      "key": "g083",
+      "no_urut_sk": 83,
+      "nama": "CASMANA, S.Pi",
+      "nip": "200012222025211043",
+      "bidang": "Konsentrasi Keahlian NKPI; Muatan Lokal",
+      "tugas_tambahan": "Pembina Pusbinter (NKPI)",
+      "email": "guru083@classin.local",
+      "status_aktif": true
+    },
+    {
+      "key": "g084",
+      "no_urut_sk": 84,
+      "nama": "DANDY SAEFUDIN, S.Tr.T",
+      "nip": null,
+      "bidang": "Dasar-Dasar APAPL; Konsentrasi Keahlian APAPL; Kreativitas Inovasi dan Kewirausahaan",
+      "tugas_tambahan": "Ketua Program SPW; Pembina Marching Band",
+      "email": "guru084@classin.local",
+      "status_aktif": true,
+      "catatan": "NIP TIDAK ADA di SK, wajib dilengkapi"
+    }
+  ],
+  "wali_kelas": [
+    {
+      "guru_key": "g003",
+      "nama_rombel": "XI TKJ 2"
+    },
+    {
+      "guru_key": "g004",
+      "nama_rombel": "X TKJ 1"
+    },
+    {
+      "guru_key": "g005",
+      "nama_rombel": "XII KUL 3"
+    },
+    {
+      "guru_key": "g006",
+      "nama_rombel": "XI APAPL"
+    },
+    {
+      "guru_key": "g008",
+      "nama_rombel": "X TKJ 2"
+    },
+    {
+      "guru_key": "g009",
+      "nama_rombel": "XII TKJ 2"
+    },
+    {
+      "guru_key": "g010",
+      "nama_rombel": "XI TAB 3"
+    },
+    {
+      "guru_key": "g011",
+      "nama_rombel": "X KUL 2"
+    },
+    {
+      "guru_key": "g012",
+      "nama_rombel": "X APHP 2"
+    },
+    {
+      "guru_key": "g016",
+      "nama_rombel": "XI RPL 1"
+    },
+    {
+      "guru_key": "g018",
+      "nama_rombel": "XI APHP 1"
+    },
+    {
+      "guru_key": "g019",
+      "nama_rombel": "X TP 2"
+    },
+    {
+      "guru_key": "g024",
+      "nama_rombel": "XII KUL 1"
+    },
+    {
+      "guru_key": "g027",
+      "nama_rombel": "XII KUL 2"
+    },
+    {
+      "guru_key": "g030",
+      "nama_rombel": "XII RPL 2"
+    },
+    {
+      "guru_key": "g031",
+      "nama_rombel": "XI APHP 2"
+    },
+    {
+      "guru_key": "g032",
+      "nama_rombel": "X APAPL"
+    },
+    {
+      "guru_key": "g034",
+      "nama_rombel": "XII RPL 1"
+    },
+    {
+      "guru_key": "g035",
+      "nama_rombel": "XII TKJ 1"
+    },
+    {
+      "guru_key": "g038",
+      "nama_rombel": "XI TAB 1"
+    },
+    {
+      "guru_key": "g039",
+      "nama_rombel": "X RPL 2"
+    },
+    {
+      "guru_key": "g040",
+      "nama_rombel": "X TAB 2"
+    },
+    {
+      "guru_key": "g041",
+      "nama_rombel": "XI KUL 3"
+    },
+    {
+      "guru_key": "g042",
+      "nama_rombel": "XI KUL 1"
+    },
+    {
+      "guru_key": "g044",
+      "nama_rombel": "XII TKJ 3"
+    },
+    {
+      "guru_key": "g045",
+      "nama_rombel": "XII TAB 2"
+    },
+    {
+      "guru_key": "g046",
+      "nama_rombel": "X RPL 1"
+    },
+    {
+      "guru_key": "g049",
+      "nama_rombel": "XII APHP 1"
+    },
+    {
+      "guru_key": "g050",
+      "nama_rombel": "X NKPI 1"
+    },
+    {
+      "guru_key": "g051",
+      "nama_rombel": "X KUL 3"
+    },
+    {
+      "guru_key": "g052",
+      "nama_rombel": "XI TKJ 1"
+    },
+    {
+      "guru_key": "g053",
+      "nama_rombel": "XI TP 2"
+    },
+    {
+      "guru_key": "g054",
+      "nama_rombel": "XI NKPI 1"
+    },
+    {
+      "guru_key": "g055",
+      "nama_rombel": "XI TAB 2"
+    },
+    {
+      "guru_key": "g056",
+      "nama_rombel": "XII TP 2"
+    },
+    {
+      "guru_key": "g058",
+      "nama_rombel": "XI TP 1"
+    },
+    {
+      "guru_key": "g059",
+      "nama_rombel": "XI KUL 2"
+    },
+    {
+      "guru_key": "g062",
+      "nama_rombel": "X NKPI 2"
+    },
+    {
+      "guru_key": "g063",
+      "nama_rombel": "XII NKPI 1"
+    },
+    {
+      "guru_key": "g065",
+      "nama_rombel": "X TAB 3"
+    },
+    {
+      "guru_key": "g067",
+      "nama_rombel": "XI TKJ 3"
+    },
+    {
+      "guru_key": "g068",
+      "nama_rombel": "X KUL 1"
+    },
+    {
+      "guru_key": "g069",
+      "nama_rombel": "X TP 1"
+    },
+    {
+      "guru_key": "g070",
+      "nama_rombel": "X TKJ 3"
+    },
+    {
+      "guru_key": "g071",
+      "nama_rombel": "XI RPL 2"
+    },
+    {
+      "guru_key": "g072",
+      "nama_rombel": "X APHP 1"
+    },
+    {
+      "guru_key": "g073",
+      "nama_rombel": "XII APHP 2"
+    },
+    {
+      "guru_key": "g076",
+      "nama_rombel": "XII NKPI 2"
+    },
+    {
+      "guru_key": "g077",
+      "nama_rombel": "XII TAB 1"
+    },
+    {
+      "guru_key": "g078",
+      "nama_rombel": "XII TAB 3"
+    },
+    {
+      "guru_key": "g079",
+      "nama_rombel": "XII TP 1"
+    },
+    {
+      "guru_key": "g080",
+      "nama_rombel": "X TAB 1"
+    },
+    {
+      "guru_key": "g083",
+      "nama_rombel": "XI NKPI 2"
+    },
+    {
+      "guru_key": "g084",
+      "nama_rombel": "XII APAPL"
+    }
+  ],
+  "pengampu": [
+    {
+      "guru_key": "g058",
+      "mapel_kode": "BAR",
+      "nama_rombel": "XI TAB 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g058",
+      "mapel_kode": "BAR",
+      "nama_rombel": "XI TAB 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g058",
+      "mapel_kode": "BAR",
+      "nama_rombel": "XI TAB 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g058",
+      "mapel_kode": "BAR",
+      "nama_rombel": "XI TP 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g058",
+      "mapel_kode": "BAR",
+      "nama_rombel": "XI TP 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g006",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X APAPL",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g012",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X APHP 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g012",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X APHP 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g068",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X KUL 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g068",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X KUL 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g068",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X KUL 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g012",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X NKPI 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g012",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X NKPI 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g006",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X RPL 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g006",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X RPL 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g054",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X TAB 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g054",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X TAB 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g054",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X TAB 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g006",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X TKJ 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g006",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X TKJ 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g006",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X TKJ 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g054",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X TP 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g054",
+      "mapel_kode": "BIG",
+      "nama_rombel": "X TP 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g006",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI APAPL",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g012",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI APHP 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g012",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI APHP 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g059",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI KUL 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g059",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI KUL 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g059",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI KUL 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g054",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI NKPI 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g054",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI NKPI 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g006",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI RPL 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g006",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI RPL 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g012",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI TAB 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g012",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI TAB 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g012",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI TAB 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g059",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI TKJ 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g059",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI TKJ 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g059",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI TKJ 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g054",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI TP 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g054",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XI TP 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g068",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII APAPL",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g068",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII APHP 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g068",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII APHP 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g068",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII KUL 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g068",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII KUL 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g068",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII KUL 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g013",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII NKPI 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g013",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII NKPI 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g059",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII RPL 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g059",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII RPL 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g013",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII TAB 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g013",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII TAB 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g013",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII TAB 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g025",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII TKJ 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g025",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII TKJ 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g025",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII TKJ 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g025",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII TP 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g025",
+      "mapel_kode": "BIG",
+      "nama_rombel": "XII TP 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g046",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X APAPL",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g046",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X APHP 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g046",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X APHP 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g046",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X KUL 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g046",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X KUL 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g046",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X KUL 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g002",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X NKPI 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g002",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X NKPI 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g046",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X RPL 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g046",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X RPL 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g069",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X TAB 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g069",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X TAB 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g069",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X TAB 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g069",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X TKJ 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g069",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X TKJ 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g069",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X TKJ 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g069",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X TP 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g069",
+      "mapel_kode": "BIN",
+      "nama_rombel": "X TP 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g038",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI APAPL",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g002",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI APHP 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g002",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI APHP 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g038",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI KUL 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g038",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI KUL 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g038",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI KUL 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g002",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI NKPI 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g002",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI NKPI 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g045",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI RPL 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g045",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI RPL 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g038",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI TAB 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g038",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI TAB 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g038",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI TAB 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g045",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI TKJ 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g045",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI TKJ 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g045",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI TKJ 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g069",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI TP 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g069",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XI TP 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g038",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII APAPL",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g002",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII APHP 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g002",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII APHP 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g038",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII KUL 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g038",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII KUL 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g038",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII KUL 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g002",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII NKPI 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g002",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII NKPI 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g045",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII RPL 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g045",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII RPL 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g045",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII TAB 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g045",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII TAB 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g045",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII TAB 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g045",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII TKJ 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g045",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII TKJ 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g045",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII TKJ 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g038",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII TP 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g038",
+      "mapel_kode": "BIN",
+      "nama_rombel": "XII TP 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g067",
+      "mapel_kode": "BJP",
+      "nama_rombel": "XI APAPL",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g067",
+      "mapel_kode": "BJP",
+      "nama_rombel": "XI KUL 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g067",
+      "mapel_kode": "BJP",
+      "nama_rombel": "XI KUL 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g067",
+      "mapel_kode": "BJP",
+      "nama_rombel": "XI KUL 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g067",
+      "mapel_kode": "BJP",
+      "nama_rombel": "XI RPL 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g067",
+      "mapel_kode": "BJP",
+      "nama_rombel": "XI RPL 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g067",
+      "mapel_kode": "BJP",
+      "nama_rombel": "XI TKJ 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g067",
+      "mapel_kode": "BJP",
+      "nama_rombel": "XI TKJ 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g067",
+      "mapel_kode": "BJP",
+      "nama_rombel": "XI TKJ 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g061",
+      "mapel_kode": "DD-NKPI",
+      "nama_rombel": "X NKPI 1",
+      "jam_per_minggu": 12
+    },
+    {
+      "guru_key": "g062",
+      "mapel_kode": "DD-NKPI",
+      "nama_rombel": "X NKPI 2",
+      "jam_per_minggu": 12
+    },
+    {
+      "guru_key": "g078",
+      "mapel_kode": "DD-TAB",
+      "nama_rombel": "X TAB 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g078",
+      "mapel_kode": "DD-TAB",
+      "nama_rombel": "X TAB 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g078",
+      "mapel_kode": "DD-TAB",
+      "nama_rombel": "X TAB 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g065",
+      "mapel_kode": "DP-AP",
+      "nama_rombel": "X APAPL",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g066",
+      "mapel_kode": "INF",
+      "nama_rombel": "X APAPL",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g065",
+      "mapel_kode": "INF",
+      "nama_rombel": "X APHP 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g065",
+      "mapel_kode": "INF",
+      "nama_rombel": "X APHP 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g072",
+      "mapel_kode": "INF",
+      "nama_rombel": "X KUL 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g072",
+      "mapel_kode": "INF",
+      "nama_rombel": "X KUL 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g072",
+      "mapel_kode": "INF",
+      "nama_rombel": "X KUL 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g066",
+      "mapel_kode": "INF",
+      "nama_rombel": "X NKPI 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g066",
+      "mapel_kode": "INF",
+      "nama_rombel": "X NKPI 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g071",
+      "mapel_kode": "INF",
+      "nama_rombel": "X RPL 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g071",
+      "mapel_kode": "INF",
+      "nama_rombel": "X RPL 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g081",
+      "mapel_kode": "INF",
+      "nama_rombel": "X TAB 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g081",
+      "mapel_kode": "INF",
+      "nama_rombel": "X TAB 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g081",
+      "mapel_kode": "INF",
+      "nama_rombel": "X TAB 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g072",
+      "mapel_kode": "INF",
+      "nama_rombel": "X TKJ 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g072",
+      "mapel_kode": "INF",
+      "nama_rombel": "X TKJ 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g072",
+      "mapel_kode": "INF",
+      "nama_rombel": "X TKJ 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g071",
+      "mapel_kode": "INF",
+      "nama_rombel": "X TP 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g071",
+      "mapel_kode": "INF",
+      "nama_rombel": "X TP 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g032",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X APAPL",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g064",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X APHP 1",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g064",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X APHP 2",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g032",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X KUL 1",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g032",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X KUL 2",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g032",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X KUL 3",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g064",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X NKPI 1",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g064",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X NKPI 2",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g065",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X RPL 1",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g065",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X RPL 2",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g004",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X TAB 1",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g066",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X TAB 2",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g065",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X TAB 3",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g004",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X TKJ 1",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g004",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X TKJ 2",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g004",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X TKJ 3",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g066",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X TP 1",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g066",
+      "mapel_kode": "IPAS",
+      "nama_rombel": "X TP 2",
+      "jam_per_minggu": 6
+    },
+    {
+      "guru_key": "g084",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI APAPL",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g049",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI APHP 1",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g049",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI APHP 2",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g021",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI KUL 1",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g021",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI KUL 2",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g021",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI KUL 3",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g062",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI NKPI 1",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g062",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI NKPI 2",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g034",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI RPL 1",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g034",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI RPL 2",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g068",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI TAB 1",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g055",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI TAB 2",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g064",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI TAB 3",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g036",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI TKJ 1",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g036",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI TKJ 2",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g036",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI TKJ 3",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g059",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI TP 1",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g059",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XI TP 2",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g084",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII APAPL",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g049",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII APHP 1",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g049",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII APHP 2",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g024",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII KUL 1",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g024",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII KUL 2",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g024",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII KUL 3",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g063",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII NKPI 1",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g063",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII NKPI 2",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g034",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII RPL 1",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g034",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII RPL 2",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g004",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII TAB 1",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g004",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII TAB 2",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g064",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII TAB 3",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g036",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII TKJ 1",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g036",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII TKJ 2",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g036",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII TKJ 3",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g056",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII TP 1",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g056",
+      "mapel_kode": "KIK",
+      "nama_rombel": "XII TP 2",
+      "jam_per_minggu": 5
+    },
+    {
+      "guru_key": "g039",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X APAPL",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g023",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X APHP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g023",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X APHP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g011",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X KUL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g011",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X KUL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g011",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X KUL 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g071",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X NKPI 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g071",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X NKPI 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g034",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X RPL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g034",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X RPL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g030",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X TAB 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g030",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X TAB 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g030",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X TAB 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g036",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X TKJ 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g036",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X TKJ 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g036",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X TKJ 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g071",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X TP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g071",
+      "mapel_kode": "KKA",
+      "nama_rombel": "X TP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g074",
+      "mapel_kode": "MP",
+      "nama_rombel": "XII RPL 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g039",
+      "mapel_kode": "MP",
+      "nama_rombel": "XII RPL 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g074",
+      "mapel_kode": "MP",
+      "nama_rombel": "XII TKJ 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g074",
+      "mapel_kode": "MP",
+      "nama_rombel": "XII TKJ 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g074",
+      "mapel_kode": "MP",
+      "nama_rombel": "XII TKJ 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g076",
+      "mapel_kode": "MP-APAPL",
+      "nama_rombel": "XII APAPL",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g048",
+      "mapel_kode": "MP-APHP",
+      "nama_rombel": "XI APHP 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g048",
+      "mapel_kode": "MP-APHP",
+      "nama_rombel": "XI APHP 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g031",
+      "mapel_kode": "MP-APHP",
+      "nama_rombel": "XII APHP 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g031",
+      "mapel_kode": "MP-APHP",
+      "nama_rombel": "XII APHP 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g021",
+      "mapel_kode": "MP-KUL",
+      "nama_rombel": "XII KUL 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g021",
+      "mapel_kode": "MP-KUL",
+      "nama_rombel": "XII KUL 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g042",
+      "mapel_kode": "MP-KUL",
+      "nama_rombel": "XII KUL 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g061",
+      "mapel_kode": "MP-NKPI",
+      "nama_rombel": "XI NKPI 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g061",
+      "mapel_kode": "MP-NKPI",
+      "nama_rombel": "XI NKPI 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g061",
+      "mapel_kode": "MP-NKPI",
+      "nama_rombel": "XII NKPI 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g015",
+      "mapel_kode": "MP-TAB",
+      "nama_rombel": "XII TAB 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g015",
+      "mapel_kode": "MP-TAB",
+      "nama_rombel": "XII TAB 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g015",
+      "mapel_kode": "MP-TAB",
+      "nama_rombel": "XII TAB 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g015",
+      "mapel_kode": "MP-TAB",
+      "nama_rombel": "XII TP 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g015",
+      "mapel_kode": "MP-TAB",
+      "nama_rombel": "XII TP 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g055",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X APAPL",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g072",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X APHP 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g072",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X APHP 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g055",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X KUL 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g055",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X KUL 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g055",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X KUL 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g011",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X NKPI 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g011",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X NKPI 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g011",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X RPL 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g011",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X RPL 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g010",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X TAB 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g010",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X TAB 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g010",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X TAB 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g008",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X TKJ 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g008",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X TKJ 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g008",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X TKJ 3",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g053",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X TP 1",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g053",
+      "mapel_kode": "MTK",
+      "nama_rombel": "X TP 2",
+      "jam_per_minggu": 4
+    },
+    {
+      "guru_key": "g010",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI APAPL",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g020",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI APHP 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g020",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI APHP 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g053",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI KUL 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g053",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI KUL 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g053",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI KUL 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g020",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI NKPI 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g020",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI NKPI 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g071",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI RPL 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g071",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI RPL 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g010",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI TAB 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g010",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI TAB 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g010",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI TAB 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g056",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI TKJ 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g056",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI TKJ 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g056",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI TKJ 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g053",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI TP 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g053",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XI TP 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g008",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII APAPL",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g056",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII APHP 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g056",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII APHP 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g056",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII KUL 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g056",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII KUL 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g056",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII KUL 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g020",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII NKPI 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g020",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII NKPI 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g055",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII RPL 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g055",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII RPL 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g011",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII TAB 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g011",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII TAB 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g011",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII TAB 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g008",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII TKJ 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g008",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII TKJ 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g008",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII TKJ 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g020",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII TP 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g020",
+      "mapel_kode": "MTK",
+      "nama_rombel": "XII TP 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g076",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X APAPL",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g063",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X APHP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g063",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X APHP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g062",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X KUL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g062",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X KUL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g062",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X KUL 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g063",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X NKPI 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g063",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X NKPI 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g083",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X RPL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g083",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X RPL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g083",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X TAB 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g062",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X TAB 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g062",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X TAB 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g063",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X TKJ 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g083",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X TKJ 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g083",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X TKJ 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g076",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X TP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g076",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "X TP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g066",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI APAPL",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g026",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI APHP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g026",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI APHP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g066",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI KUL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g066",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI KUL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g066",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI KUL 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g076",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI NKPI 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g076",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI NKPI 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g020",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI RPL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g020",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI RPL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g020",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI TAB 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g020",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI TAB 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g020",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI TAB 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g026",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI TKJ 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g026",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI TKJ 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g026",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI TKJ 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g023",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI TP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g023",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XI TP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g023",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII APAPL",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII APHP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII APHP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g060",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII KUL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g060",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII KUL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g023",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII KUL 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII NKPI 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII NKPI 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g060",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII RPL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g060",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII RPL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g060",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII TAB 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g060",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII TAB 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g060",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII TAB 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII TKJ 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII TKJ 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII TKJ 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII TP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "MULOK",
+      "nama_rombel": "XII TP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g052",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X APAPL",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g018",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X APHP 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g018",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X APHP 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g051",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X KUL 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g051",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X KUL 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g051",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X KUL 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g018",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X NKPI 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g018",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X NKPI 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g052",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X RPL 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g052",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X RPL 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g018",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X TAB 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g018",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X TAB 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g018",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X TAB 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g052",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X TKJ 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g052",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X TKJ 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g052",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X TKJ 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g051",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X TP 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g051",
+      "mapel_kode": "PAI",
+      "nama_rombel": "X TP 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g052",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI APAPL",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g018",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI APHP 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g018",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI APHP 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g051",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI KUL 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g051",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI KUL 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g051",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI KUL 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g018",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI NKPI 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g018",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI NKPI 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g052",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI RPL 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g052",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI RPL 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g009",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI TAB 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g009",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI TAB 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g009",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI TAB 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g052",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI TKJ 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g052",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI TKJ 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g052",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI TKJ 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g051",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI TP 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g051",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XI TP 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g009",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII APAPL",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g009",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII APHP 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g009",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII APHP 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g014",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII KUL 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g014",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII KUL 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g014",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII KUL 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g009",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII NKPI 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g009",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII NKPI 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g058",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII RPL 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g058",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII RPL 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g014",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII TAB 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g014",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII TAB 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g014",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII TAB 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g009",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII TKJ 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g009",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII TKJ 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g009",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII TKJ 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g014",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII TP 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g014",
+      "mapel_kode": "PAI",
+      "nama_rombel": "XII TP 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g050",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X APAPL",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g060",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X APHP 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g060",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X APHP 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g003",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X KUL 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g003",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X KUL 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g003",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X KUL 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g050",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X NKPI 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g050",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X NKPI 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g060",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X RPL 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g060",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X RPL 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g003",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X TAB 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g003",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X TAB 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g003",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X TAB 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g050",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X TKJ 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g050",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X TKJ 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g050",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X TKJ 3",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g060",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X TP 1",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g060",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "X TP 2",
+      "jam_per_minggu": 3
+    },
+    {
+      "guru_key": "g057",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI APAPL",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g057",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI APHP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g057",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI APHP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g057",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI KUL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g057",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI KUL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g057",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI KUL 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g050",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI NKPI 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g050",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI NKPI 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g057",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI RPL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g057",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI RPL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g057",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI TAB 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g057",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI TAB 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g057",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI TAB 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g003",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI TKJ 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g003",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI TKJ 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g003",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI TKJ 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g060",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI TP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g060",
+      "mapel_kode": "PJOK",
+      "nama_rombel": "XI TP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g019",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X APAPL",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g019",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X APHP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g019",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X APHP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g019",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X KUL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g019",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X KUL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g019",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X KUL 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g019",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X NKPI 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g019",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X NKPI 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g080",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X RPL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g080",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X RPL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g080",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X TAB 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g080",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X TAB 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g080",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X TAB 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g019",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X TKJ 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g019",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X TKJ 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g019",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X TKJ 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g019",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X TP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g019",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "X TP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI APAPL",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g016",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI APHP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g016",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI APHP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI KUL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI KUL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI KUL 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI NKPI 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI NKPI 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g016",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI RPL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g016",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI RPL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI TAB 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI TAB 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI TAB 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI TKJ 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI TKJ 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g017",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI TKJ 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g019",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI TP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g019",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XI TP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g016",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII APAPL",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g080",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII APHP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g080",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII APHP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g016",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII KUL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g016",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII KUL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g016",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII KUL 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g080",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII NKPI 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g080",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII NKPI 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g016",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII RPL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g016",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII RPL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g016",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII TAB 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g016",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII TAB 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g016",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII TAB 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g080",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII TKJ 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g080",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII TKJ 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g080",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII TKJ 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g016",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII TP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g016",
+      "mapel_kode": "PPKN",
+      "nama_rombel": "XII TP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X APAPL",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X APHP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X APHP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X KUL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X KUL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X KUL 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X NKPI 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X NKPI 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X RPL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X RPL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X TAB 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X TAB 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X TAB 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X TKJ 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X TKJ 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X TKJ 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X TP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g040",
+      "mapel_kode": "SBD",
+      "nama_rombel": "X TP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X APAPL",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X APHP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X APHP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X KUL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X KUL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X KUL 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X NKPI 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X NKPI 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X RPL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X RPL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X TAB 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X TAB 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X TAB 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X TKJ 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X TKJ 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X TKJ 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X TP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g070",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "X TP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g032",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI APAPL",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g053",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI APHP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g053",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI APHP 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g032",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI KUL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g032",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI KUL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g032",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI KUL 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g050",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI NKPI 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g050",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI NKPI 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g080",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI RPL 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g080",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI RPL 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g080",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI TAB 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g080",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI TAB 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g080",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI TAB 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g072",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI TKJ 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g072",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI TKJ 2",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g072",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI TKJ 3",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g053",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI TP 1",
+      "jam_per_minggu": 2
+    },
+    {
+      "guru_key": "g053",
+      "mapel_kode": "SEJ",
+      "nama_rombel": "XI TP 2",
+      "jam_per_minggu": 2
+    }
+  ],
+  "pengampu_konflik": [
+    {
+      "mapel_kode": "DD-APAPL",
+      "nama_rombel": "X APAPL",
+      "kandidat": [
+        {
+          "guru_key": "g029",
+          "jam_per_minggu": 3
+        },
+        {
+          "guru_key": "g084",
+          "jam_per_minggu": 3
+        }
+      ]
+    },
+    {
+      "mapel_kode": "DD-APHP",
+      "nama_rombel": "X APHP 1",
+      "kandidat": [
+        {
+          "guru_key": "g031",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g048",
+          "jam_per_minggu": 6
+        }
+      ]
+    },
+    {
+      "mapel_kode": "DD-APHP",
+      "nama_rombel": "X APHP 2",
+      "kandidat": [
+        {
+          "guru_key": "g031",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g048",
+          "jam_per_minggu": 6
+        }
+      ]
+    },
+    {
+      "mapel_kode": "DD-KUL",
+      "nama_rombel": "X KUL 1",
+      "kandidat": [
+        {
+          "guru_key": "g005",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g021",
+          "jam_per_minggu": 2
+        },
+        {
+          "guru_key": "g024",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "DD-KUL",
+      "nama_rombel": "X KUL 2",
+      "kandidat": [
+        {
+          "guru_key": "g005",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g021",
+          "jam_per_minggu": 2
+        },
+        {
+          "guru_key": "g024",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "DD-KUL",
+      "nama_rombel": "X KUL 3",
+      "kandidat": [
+        {
+          "guru_key": "g005",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g021",
+          "jam_per_minggu": 2
+        },
+        {
+          "guru_key": "g024",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "DD-PPLG",
+      "nama_rombel": "X RPL 1",
+      "kandidat": [
+        {
+          "guru_key": "g030",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g039",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g074",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "DD-PPLG",
+      "nama_rombel": "X RPL 2",
+      "kandidat": [
+        {
+          "guru_key": "g030",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g039",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g074",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "DD-TJKT",
+      "nama_rombel": "X TKJ 1",
+      "kandidat": [
+        {
+          "guru_key": "g022",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g033",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g035",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "DD-TJKT",
+      "nama_rombel": "X TKJ 2",
+      "kandidat": [
+        {
+          "guru_key": "g022",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g033",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g035",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "DD-TJKT",
+      "nama_rombel": "X TKJ 3",
+      "kandidat": [
+        {
+          "guru_key": "g022",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g033",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g035",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "DD-TO",
+      "nama_rombel": "X TAB 1",
+      "kandidat": [
+        {
+          "guru_key": "g043",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g077",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "DD-TO",
+      "nama_rombel": "X TAB 2",
+      "kandidat": [
+        {
+          "guru_key": "g043",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g077",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "DD-TO",
+      "nama_rombel": "X TAB 3",
+      "kandidat": [
+        {
+          "guru_key": "g043",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g077",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "DD-TPFL",
+      "nama_rombel": "X TP 1",
+      "kandidat": [
+        {
+          "guru_key": "g028",
+          "jam_per_minggu": 2
+        },
+        {
+          "guru_key": "g079",
+          "jam_per_minggu": 8
+        },
+        {
+          "guru_key": "g081",
+          "jam_per_minggu": 2
+        }
+      ]
+    },
+    {
+      "mapel_kode": "DD-TPFL",
+      "nama_rombel": "X TP 2",
+      "kandidat": [
+        {
+          "guru_key": "g028",
+          "jam_per_minggu": 2
+        },
+        {
+          "guru_key": "g079",
+          "jam_per_minggu": 8
+        },
+        {
+          "guru_key": "g081",
+          "jam_per_minggu": 2
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-APAPL",
+      "nama_rombel": "XI APAPL",
+      "kandidat": [
+        {
+          "guru_key": "g029",
+          "jam_per_minggu": 9
+        },
+        {
+          "guru_key": "g084",
+          "jam_per_minggu": 9
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-APAPL",
+      "nama_rombel": "XII APAPL",
+      "kandidat": [
+        {
+          "guru_key": "g015",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g029",
+          "jam_per_minggu": 10
+        },
+        {
+          "guru_key": "g084",
+          "jam_per_minggu": 8
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-APHP",
+      "nama_rombel": "XI APHP 1",
+      "kandidat": [
+        {
+          "guru_key": "g015",
+          "jam_per_minggu": 3
+        },
+        {
+          "guru_key": "g031",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g073",
+          "jam_per_minggu": 10
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-APHP",
+      "nama_rombel": "XI APHP 2",
+      "kandidat": [
+        {
+          "guru_key": "g015",
+          "jam_per_minggu": 3
+        },
+        {
+          "guru_key": "g031",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g073",
+          "jam_per_minggu": 10
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-APHP",
+      "nama_rombel": "XII APHP 1",
+      "kandidat": [
+        {
+          "guru_key": "g015",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g048",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g049",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g073",
+          "jam_per_minggu": 5
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-APHP",
+      "nama_rombel": "XII APHP 2",
+      "kandidat": [
+        {
+          "guru_key": "g015",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g048",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g049",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g073",
+          "jam_per_minggu": 5
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-KUL",
+      "nama_rombel": "XI KUL 1",
+      "kandidat": [
+        {
+          "guru_key": "g027",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g037",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g041",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g042",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-KUL",
+      "nama_rombel": "XI KUL 2",
+      "kandidat": [
+        {
+          "guru_key": "g027",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g037",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g041",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g042",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-KUL",
+      "nama_rombel": "XI KUL 3",
+      "kandidat": [
+        {
+          "guru_key": "g027",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g037",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g041",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g042",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-KUL",
+      "nama_rombel": "XII KUL 1",
+      "kandidat": [
+        {
+          "guru_key": "g005",
+          "jam_per_minggu": 3
+        },
+        {
+          "guru_key": "g027",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g037",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g041",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g042",
+          "jam_per_minggu": 5
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-KUL",
+      "nama_rombel": "XII KUL 2",
+      "kandidat": [
+        {
+          "guru_key": "g005",
+          "jam_per_minggu": 3
+        },
+        {
+          "guru_key": "g027",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g037",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g041",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g042",
+          "jam_per_minggu": 5
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-KUL",
+      "nama_rombel": "XII KUL 3",
+      "kandidat": [
+        {
+          "guru_key": "g005",
+          "jam_per_minggu": 3
+        },
+        {
+          "guru_key": "g027",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g037",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g041",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g042",
+          "jam_per_minggu": 5
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-NKPI",
+      "nama_rombel": "XI NKPI 1",
+      "kandidat": [
+        {
+          "guru_key": "g026",
+          "jam_per_minggu": 8
+        },
+        {
+          "guru_key": "g083",
+          "jam_per_minggu": 10
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-NKPI",
+      "nama_rombel": "XI NKPI 2",
+      "kandidat": [
+        {
+          "guru_key": "g026",
+          "jam_per_minggu": 8
+        },
+        {
+          "guru_key": "g083",
+          "jam_per_minggu": 10
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-NKPI",
+      "nama_rombel": "XII NKPI 1",
+      "kandidat": [
+        {
+          "guru_key": "g026",
+          "jam_per_minggu": 1
+        },
+        {
+          "guru_key": "g062",
+          "jam_per_minggu": 2
+        },
+        {
+          "guru_key": "g063",
+          "jam_per_minggu": 7
+        },
+        {
+          "guru_key": "g076",
+          "jam_per_minggu": 12
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-NKPI",
+      "nama_rombel": "XII NKPI 2",
+      "kandidat": [
+        {
+          "guru_key": "g026",
+          "jam_per_minggu": 1
+        },
+        {
+          "guru_key": "g061",
+          "jam_per_minggu": 2
+        },
+        {
+          "guru_key": "g063",
+          "jam_per_minggu": 7
+        },
+        {
+          "guru_key": "g076",
+          "jam_per_minggu": 12
+        },
+        {
+          "guru_key": "g083",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-RPL",
+      "nama_rombel": "XI RPL 1",
+      "kandidat": [
+        {
+          "guru_key": "g023",
+          "jam_per_minggu": 10
+        },
+        {
+          "guru_key": "g030",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g034",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-RPL",
+      "nama_rombel": "XI RPL 2",
+      "kandidat": [
+        {
+          "guru_key": "g023",
+          "jam_per_minggu": 10
+        },
+        {
+          "guru_key": "g030",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g034",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-RPL",
+      "nama_rombel": "XII RPL 1",
+      "kandidat": [
+        {
+          "guru_key": "g030",
+          "jam_per_minggu": 8
+        },
+        {
+          "guru_key": "g033",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g039",
+          "jam_per_minggu": 8
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-RPL",
+      "nama_rombel": "XII RPL 2",
+      "kandidat": [
+        {
+          "guru_key": "g023",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g030",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g033",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g039",
+          "jam_per_minggu": 8
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-TAB",
+      "nama_rombel": "XI TAB 1",
+      "kandidat": [
+        {
+          "guru_key": "g043",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g077",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g078",
+          "jam_per_minggu": 6
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-TAB",
+      "nama_rombel": "XI TAB 2",
+      "kandidat": [
+        {
+          "guru_key": "g043",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g077",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g078",
+          "jam_per_minggu": 6
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-TAB",
+      "nama_rombel": "XI TAB 3",
+      "kandidat": [
+        {
+          "guru_key": "g043",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g077",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g078",
+          "jam_per_minggu": 6
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-TAB",
+      "nama_rombel": "XII TAB 1",
+      "kandidat": [
+        {
+          "guru_key": "g043",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g057",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g077",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g078",
+          "jam_per_minggu": 6
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-TAB",
+      "nama_rombel": "XII TAB 2",
+      "kandidat": [
+        {
+          "guru_key": "g043",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g057",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g077",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g078",
+          "jam_per_minggu": 6
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-TAB",
+      "nama_rombel": "XII TAB 3",
+      "kandidat": [
+        {
+          "guru_key": "g043",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g057",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g077",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g078",
+          "jam_per_minggu": 6
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-TKJ",
+      "nama_rombel": "XI TKJ 1",
+      "kandidat": [
+        {
+          "guru_key": "g022",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g044",
+          "jam_per_minggu": 10
+        },
+        {
+          "guru_key": "g074",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-TKJ",
+      "nama_rombel": "XI TKJ 2",
+      "kandidat": [
+        {
+          "guru_key": "g022",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g044",
+          "jam_per_minggu": 10
+        },
+        {
+          "guru_key": "g074",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-TKJ",
+      "nama_rombel": "XI TKJ 3",
+      "kandidat": [
+        {
+          "guru_key": "g022",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g044",
+          "jam_per_minggu": 10
+        },
+        {
+          "guru_key": "g074",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-TKJ",
+      "nama_rombel": "XII TKJ 1",
+      "kandidat": [
+        {
+          "guru_key": "g022",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g035",
+          "jam_per_minggu": 9
+        },
+        {
+          "guru_key": "g036",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g044",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-TKJ",
+      "nama_rombel": "XII TKJ 2",
+      "kandidat": [
+        {
+          "guru_key": "g022",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g035",
+          "jam_per_minggu": 9
+        },
+        {
+          "guru_key": "g036",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g044",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-TKJ",
+      "nama_rombel": "XII TKJ 3",
+      "kandidat": [
+        {
+          "guru_key": "g022",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g033",
+          "jam_per_minggu": 5
+        },
+        {
+          "guru_key": "g035",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g036",
+          "jam_per_minggu": 4
+        },
+        {
+          "guru_key": "g044",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-TP",
+      "nama_rombel": "XI TP 1",
+      "kandidat": [
+        {
+          "guru_key": "g028",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g079",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g081",
+          "jam_per_minggu": 6
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-TP",
+      "nama_rombel": "XI TP 2",
+      "kandidat": [
+        {
+          "guru_key": "g028",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g079",
+          "jam_per_minggu": 6
+        },
+        {
+          "guru_key": "g081",
+          "jam_per_minggu": 6
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-TP",
+      "nama_rombel": "XII TP 1",
+      "kandidat": [
+        {
+          "guru_key": "g028",
+          "jam_per_minggu": 10
+        },
+        {
+          "guru_key": "g079",
+          "jam_per_minggu": 8
+        },
+        {
+          "guru_key": "g081",
+          "jam_per_minggu": 4
+        }
+      ]
+    },
+    {
+      "mapel_kode": "KK-TP",
+      "nama_rombel": "XII TP 2",
+      "kandidat": [
+        {
+          "guru_key": "g028",
+          "jam_per_minggu": 10
+        },
+        {
+          "guru_key": "g079",
+          "jam_per_minggu": 8
+        },
+        {
+          "guru_key": "g081",
+          "jam_per_minggu": 4
+        }
+      ]
+    }
+  ],
+  "guru_bk_tidak_diimpor_sebagai_pengampu": [
+    "g007",
+    "g047",
+    "g075",
+    "g082"
+  ]
+}

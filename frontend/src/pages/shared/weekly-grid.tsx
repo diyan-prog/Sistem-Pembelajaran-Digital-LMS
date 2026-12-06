@@ -30,7 +30,7 @@ export function WeeklyGrid({ blocks }: { blocks: { o: Offering; s: Slot }[] }) {
 
   return (
     <div className="overflow-x-auto border border-line rounded-xl bg-white">
-      <table className="w-full min-w-[780px] border-collapse text-left">
+      <table className="w-full min-w-[600px] lg:min-w-0 border-collapse text-left">
         <thead>
           <tr className="bg-gray-50 border-b border-line">
             <th className="w-28 py-3 px-3 text-xs font-extrabold text-muted uppercase tracking-wider border-r border-line">

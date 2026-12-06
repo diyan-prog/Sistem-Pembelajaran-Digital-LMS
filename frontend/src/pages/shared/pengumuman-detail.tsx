@@ -54,7 +54,7 @@ export function PengumumanDetail() {
           'relative overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]',
           isSidebarLayout
             ? 'rounded-2xl'
-            : 'left-1/2 -translate-x-1/2 w-screen -mt-8'
+            : 'left-1/2 -translate-x-1/2 w-screen -mt-6 sm:-mt-8'
         )}
       >
         <div
@@ -64,7 +64,7 @@ export function PengumumanDetail() {
         <div
           className={cn(
             'relative z-10 py-6',
-            isSidebarLayout ? 'px-6 sm:px-8' : 'max-w-[1320px] mx-auto px-4 lg:px-6'
+            isSidebarLayout ? 'px-6 sm:px-8' : 'w-full px-4 sm:px-6 lg:px-8'
           )}
         >
           <div className="flex flex-wrap items-center gap-2 mb-2">

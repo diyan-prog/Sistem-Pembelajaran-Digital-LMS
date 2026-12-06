@@ -110,7 +110,7 @@ export function JadwalPage() {
   return (
     <div className="space-y-6">
       {/* Full-Width Blue Banner */}
-      <div className="relative left-1/2 -translate-x-1/2 w-screen -mt-8 overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]">
+      <div className="relative left-1/2 -translate-x-1/2 w-screen -mt-6 sm:-mt-8 overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]">
         <div
           className="absolute -right-20 -bottom-24 w-96 h-96 rounded-full bg-white/[0.06] pointer-events-none"
           aria-hidden="true"
@@ -120,7 +120,7 @@ export function JadwalPage() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-[1320px] mx-auto px-4 lg:px-6 py-6">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-6">
           <h1 className="text-xl sm:text-2xl font-extrabold uppercase tracking-tight">
             {title}
           </h1>
@@ -163,7 +163,7 @@ export function JadwalPage() {
             Kembali
           </Link>
 
-          <nav className="space-y-0.5" aria-label="Menu Jadwal">
+          <nav className="flex lg:block gap-1.5 overflow-x-auto pb-1 no-scrollbar" aria-label="Menu Jadwal">
             {[
               { v: 'jadwal', l: 'Jadwal Mingguan' },
               { v: 'kalender', l: 'Kalender Akademik' },
@@ -173,7 +173,7 @@ export function JadwalPage() {
                 type="button"
                 onClick={() => setTab(m.v)}
                 className={cn(
-                  'w-full text-left px-3.5 py-2.5 rounded-xl text-[13.5px] transition-colors',
+                  'shrink-0 lg:w-full text-left px-3.5 py-2.5 rounded-xl text-[13.5px] transition-colors whitespace-nowrap',
                   tab === m.v
                     ? 'bg-indigo-50 text-indigo-700 font-bold'
                     : 'text-ink/80 font-medium hover:bg-gray-100'
@@ -384,7 +384,7 @@ export function JadwalPage() {
 
                 {/* 7-Column Calendar Table */}
                 <div className="overflow-x-auto">
-                  <div className="min-w-[680px] border border-line rounded-xl overflow-hidden">
+                  <div className="border border-line rounded-xl overflow-hidden">
                     <div className="grid grid-cols-7 bg-gray-50 border-b border-line">
                       {CAL_DAYS.map((d) => (
                         <div

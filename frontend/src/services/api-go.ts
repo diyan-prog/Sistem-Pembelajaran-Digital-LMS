@@ -21,6 +21,20 @@ const getHeaders = async (token?: string) => {
   };
 };
 
+export class ApiError extends Error {
+  code?: string
+  field?: string
+  details?: unknown
+  status?: number
+  constructor(message: string, opts?: { code?: string; field?: string; details?: unknown; status?: number }) {
+    super(message)
+    this.code = opts?.code
+    this.field = opts?.field
+    this.details = opts?.details
+    this.status = opts?.status
+  }
+}
+
 /** request membungkus respons standar {success,data,error,meta} dan mengembalikan data. */
 const request = async <T = any>(path: string, options: RequestInit = {}, token?: string): Promise<T> => {
   const headers = await getHeaders(token);
@@ -31,10 +45,34 @@ const request = async <T = any>(path: string, options: RequestInit = {}, token?:
   const body = await res.json().catch(() => ({}));
   if (!res.ok) {
     const msg = body?.error?.message || body?.error || `Request gagal: ${res.status}`;
-    throw new Error(typeof msg === 'string' ? msg : JSON.stringify(msg));
+    throw new ApiError(typeof msg === 'string' ? msg : JSON.stringify(msg), {
+      code: body?.error?.code,
+      field: body?.error?.field,
+      details: body?.error?.details,
+      status: res.status,
+    });
   }
   if (res.status === 204) return null as T;
   return (body?.data ?? body) as T;
+};
+
+const requestWithMeta = async <T = any, M = any>(path: string, options: RequestInit = {}, token?: string): Promise<{ data: T; meta: M }> => {
+  const headers = await getHeaders(token);
+  const res = await fetch(`${BASE_URL}${path}`, {
+    ...options,
+    headers: { ...headers, ...(options.headers || {}) },
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const msg = body?.error?.message || body?.error || `Request gagal: ${res.status}`;
+    throw new ApiError(typeof msg === 'string' ? msg : JSON.stringify(msg), {
+      code: body?.error?.code,
+      field: body?.error?.field,
+      details: body?.error?.details,
+      status: res.status,
+    });
+  }
+  return { data: body?.data as T, meta: body?.meta as M };
 };
 
 export const requestGo = request;
@@ -313,6 +351,111 @@ export const updateGuruGo = async (id: string, data: GuruInput, token?: string):
 
 export const deleteGuruGo = async (id: string, token?: string): Promise<void> => {
   await userAction({ action: 'delete', id }, token);
+};
+
+// ==================== GURU V2 (konsisten FE -> BE -> Supabase) ====================
+export interface GuruV2Item {
+  id_guru: string;
+  id_user: string;
+  nama: string;
+  email: string;
+  nip: string;
+  bidang: string;
+  kontak: string;
+  foto: string;
+  status_aktif: boolean;
+}
+
+export interface GuruV2Meta {
+  total: number;
+  page: number;
+  limit: number;
+  total_pages: number;
+}
+
+export const listGuruV2 = async (params: {
+  q?: string;
+  status?: 'semua' | 'aktif' | 'nonaktif';
+  sort?: 'nama' | 'nip' | 'status';
+  order?: 'asc' | 'desc';
+  page?: number;
+  limit?: number;
+}) => {
+  const sp = new URLSearchParams();
+  if (params.q) sp.set('q', params.q);
+  if (params.status) sp.set('status', params.status);
+  if (params.sort) sp.set('sort', params.sort);
+  if (params.order) sp.set('order', params.order);
+  if (params.page) sp.set('page', String(params.page));
+  if (params.limit) sp.set('limit', String(params.limit));
+  return requestWithMeta<GuruV2Item[], GuruV2Meta>(`/guru?${sp.toString()}`);
+};
+
+export const createGuruV2 = (payload: {
+  nama: string;
+  email: string;
+  nip?: string;
+  bidang?: string;
+  kontak?: string;
+  foto?: string;
+  status_aktif?: boolean;
+}) => request<{ guru: GuruV2Item; initial_password: string }>('/guru', {
+  method: 'POST',
+  body: JSON.stringify(payload),
+});
+
+export const updateGuruV2 = (id: string, payload: {
+  nama: string;
+  email: string;
+  nip?: string;
+  bidang?: string;
+  kontak?: string;
+  foto?: string;
+  status_aktif?: boolean;
+}) => request<GuruV2Item>(`/guru/${encodeURIComponent(id)}`, {
+  method: 'PUT',
+  body: JSON.stringify(payload),
+});
+
+export const setGuruStatusV2 = (id: string, status_aktif: boolean) =>
+  request<GuruV2Item>(`/guru/${encodeURIComponent(id)}/status`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status_aktif }),
+  });
+
+export const bulkSetGuruStatusV2 = (ids: string[], status_aktif: boolean) =>
+  request<{ id: string; nama?: string; ok: boolean; kode?: string; pesan?: string; penugasan?: string[] }[]>(
+    '/guru/status-massal',
+    { method: 'PATCH', body: JSON.stringify({ ids, status_aktif }) },
+  );
+
+export const resetGuruPasswordV2 = (id: string) =>
+  request<{ id_user: string; initial_password: string }>(
+    `/guru/${encodeURIComponent(id)}/reset-password`,
+    { method: 'POST' },
+  );
+
+export const deleteGuruV2 = (id: string) =>
+  request<{ deleted: boolean; soft_deleted: boolean; message: string }>(
+    `/guru/${encodeURIComponent(id)}`,
+    { method: 'DELETE' },
+  );
+
+export const exportGuruV2 = async (params: { q?: string; status?: string; ids?: string[] }) => {
+  const headers = await getHeaders();
+  const sp = new URLSearchParams();
+  if (params.q) sp.set('q', params.q);
+  if (params.status) sp.set('status', params.status);
+  if (params.ids?.length) sp.set('ids', params.ids.join(','));
+  const res = await fetch(`${BASE_URL}/guru/ekspor?${sp.toString()}`, { headers });
+  if (!res.ok) throw new Error('Gagal mengekspor data guru');
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'data-guru.csv';
+  a.click();
+  URL.revokeObjectURL(url);
 };
 
 // ==================== MAPEL ====================

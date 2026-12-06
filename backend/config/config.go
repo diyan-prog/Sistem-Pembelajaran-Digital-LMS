@@ -3,6 +3,7 @@ package config
 import (
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 
 	"github.com/joho/godotenv"
@@ -16,6 +17,9 @@ type Config struct {
 	AppOrigin      string
 	TZ             string
 	DBURL          string
+	GeminiAPIKey   string
+	GeminiModel    string
+	ChatMaxTokens  int
 }
 
 // envFiles adalah lokasi .env yang dicoba berurutan. Berkas pertama yang
@@ -42,6 +46,9 @@ func Load() (*Config, error) {
 		AppOrigin:      env("APP_ORIGIN", "*"),
 		TZ:             env("TZ", "Asia/Jakarta"),
 		DBURL:          os.Getenv("DB_URL"),
+		GeminiAPIKey:   strings.TrimSpace(os.Getenv("GEMINI_API_KEY")),
+		GeminiModel:    env("GEMINI_MODEL", "gemini-2.0-flash"),
+		ChatMaxTokens:  envInt("CHAT_MAX_TOKENS", 400),
 	}
 
 	// SUPABASE_JWT_SECRET boleh kosong: middleware akan memverifikasi token
@@ -81,4 +88,16 @@ func env(key, fallback string) string {
 		return v
 	}
 	return fallback
+}
+
+func envInt(key string, fallback int) int {
+	v := strings.TrimSpace(os.Getenv(key))
+	if v == "" {
+		return fallback
+	}
+	n, err := strconv.Atoi(v)
+	if err != nil || n <= 0 {
+		return fallback
+	}
+	return n
 }

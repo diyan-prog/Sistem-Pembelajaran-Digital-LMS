@@ -12,7 +12,7 @@ import {
   YAxis,
 } from 'recharts'
 import { Avatar, Badge, Card, CardTitle, Empty, SearchBar, Select, cn, useTab } from '@/components/ui'
-import { ScheduleCard } from '@/pages/shared'
+import { MobileTodayCard, ScheduleCard } from '@/pages/shared'
 import {
   archived,
   currentUserId,
@@ -83,10 +83,16 @@ export function GuruBeranda() {
   )
 
   return (
-    <div className="grid lg:grid-cols-[340px_1fr] gap-6 items-start">
-      {/* Left Sidebar: Jadwal Minggu Ini + Perlu Dinilai */}
-      <div className="space-y-5">
-        <ScheduleCard offs={offs} mode="guru" />
+    <div className="space-y-5 lg:space-y-0">
+      {/* Mobile Edlink Hero (Jadwal Hari Ini inside Blue Header) */}
+      <MobileTodayCard offs={offs} mode="guru" />
+
+      <div className="grid lg:grid-cols-[340px_1fr] gap-6 items-start">
+        {/* Left Sidebar: Jadwal Minggu Ini + Perlu Dinilai */}
+        <div className="space-y-5">
+          <div className="hidden lg:block">
+            <ScheduleCard offs={offs} mode="guru" />
+          </div>
 
         <Card className="!p-5">
           <div className="flex items-center justify-between mb-3">
@@ -175,7 +181,7 @@ export function GuruBeranda() {
                 value={q}
                 onChange={setQ}
                 placeholder="Cari berdasarkan mata pelajaran, kode kelas, atau kelas"
-                className="flex-1 min-w-[220px]"
+                className="flex-1 min-w-0 sm:min-w-[220px]"
               />
               <Select
                 aria-label="Filter semester"
@@ -275,6 +281,7 @@ export function GuruBeranda() {
           </div>
         </Card>
       </div>
+    </div>
     </div>
   )
 }

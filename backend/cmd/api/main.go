@@ -33,9 +33,11 @@ func main() {
 
 	akunRepo := repositories.NewAkunRepository(db, cfg.SupabaseURL, cfg.ServiceRoleKey)
 	adminRepo := repositories.NewAdminRepository(db)
+	guruRepo := repositories.NewGuruRepository(db, akunRepo)
 	akademikRepo := repositories.NewAkademikRepository(db)
 	akun := controllers.NewAkunController(services.NewAkunService(akunRepo))
 	admin := controllers.NewAdminController(services.NewAdminService(adminRepo))
+	guruCtrl := controllers.NewGuruController(services.NewGuruService(guruRepo))
 	akademik := controllers.NewAkademikController(services.NewAkademikService(akademikRepo))
 
 	aksiRepo := repositories.NewAksiRepositoryImpl(db)
@@ -43,8 +45,11 @@ func main() {
 	storage := services.NewStorageService(cfg.SupabaseURL, cfg.ServiceRoleKey, "berkas")
 	storageCtrl := controllers.NewStorageController(storage)
 
+	gemini := services.NewGeminiService(cfg.GeminiAPIKey, cfg.GeminiModel, cfg.ChatMaxTokens)
+	chatCtrl := controllers.NewChatController(services.NewChatService(gemini))
+
 	e := echo.New()
-	routes.Register(e, cfg, db, akun, admin, akademik, aksi, storageCtrl)
+	routes.Register(e, cfg, db, akun, admin, guruCtrl, akademik, aksi, storageCtrl, chatCtrl)
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()

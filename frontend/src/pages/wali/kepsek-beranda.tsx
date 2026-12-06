@@ -44,8 +44,39 @@ export function KepsekBeranda() {
 
   return (
     <div className="space-y-6">
-      {/* Full-Width Blue Banner */}
-      <div className="relative left-1/2 -translate-x-1/2 w-screen -mt-8 overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]">
+      {/* Mobile Edlink Hero Card */}
+      <div className="lg:hidden relative left-1/2 -translate-x-1/2 w-screen -mt-6 px-4 pt-3 pb-6 bg-gradient-to-b from-[#0B3D5F] to-[#0E86C7]">
+        <div className="bg-white rounded-2xl shadow-lg p-4">
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-line">
+            <div>
+              <div className="text-[11px] text-muted font-medium">Ringkasan Sekolah</div>
+              <div className="text-sm font-extrabold text-ink">SMKN 2 Indramayu</div>
+            </div>
+            <Link
+              to="/kepsek/statistik"
+              className="px-3 py-1.5 rounded-full bg-primary-light text-primary text-xs font-bold shrink-0"
+            >
+              Statistik
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-3 pt-3">
+            {[
+              ['Total Siswa', '1.080'],
+              ['Total Guru', '64'],
+              ['Rata-rata Hadir', `${avgH}%`],
+              ['Rata-rata Nilai', avgN],
+            ].map(([l, v]) => (
+              <div key={l as string} className="bg-gray-50 rounded-xl p-3">
+                <div className="text-[11px] text-muted">{l}</div>
+                <div className="text-base font-extrabold text-ink mt-0.5">{v}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop Full-Width Blue Banner */}
+      <div className="hidden lg:block relative left-1/2 -translate-x-1/2 w-screen -mt-6 sm:-mt-8 overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]">
         <div
           className="absolute -right-20 -bottom-24 w-96 h-96 rounded-full bg-white/[0.06] pointer-events-none"
           aria-hidden="true"
@@ -55,7 +86,7 @@ export function KepsekBeranda() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-[1320px] mx-auto px-4 lg:px-6 py-6">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-6">
           <h1 className="text-xl sm:text-2xl font-extrabold uppercase tracking-tight">
             Ringkasan Sekolah
           </h1>

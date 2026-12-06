@@ -16,7 +16,7 @@ const tugasIcon = (s: string) =>
 export function TugasRow({ t }: { t: Tugas }) {
   const o = offeringById(t.off)
   const mapel = subjectById(o.subjectId).nama
-  const urgent = t.status === 'Belum Dikumpulkan' || t.status === 'Terlambat'
+  const urgent = t.status === 'Belum Dikumpulkan'
 
   return (
     <Link

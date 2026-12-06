@@ -3,8 +3,10 @@ package views
 import "github.com/labstack/echo/v4"
 
 type ErrorResp struct {
-	Code    string `json:"code"`
-	Message string `json:"message"`
+	Code    string      `json:"code"`
+	Message string      `json:"message"`
+	Field   string      `json:"field,omitempty"`
+	Details interface{} `json:"details,omitempty"`
 }
 
 type APIResponse struct {
@@ -22,6 +24,13 @@ func Fail(c echo.Context, code int, errorCode, message string) error {
 	return c.JSON(code, APIResponse{
 		Success: false,
 		Error:   &ErrorResp{Code: errorCode, Message: message},
+	})
+}
+
+func FailDetail(c echo.Context, code int, errorCode, field, message string, details interface{}) error {
+	return c.JSON(code, APIResponse{
+		Success: false,
+		Error:   &ErrorResp{Code: errorCode, Field: field, Message: message, Details: details},
 	})
 }
 

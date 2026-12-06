@@ -26,7 +26,7 @@ export function DataTable<T extends { id: string | number }>({ rows, cols, searc
     <div className="bg-white border border-line rounded-[20px] shadow-soft overflow-hidden relative">
       {(searchText || filters) && <div className="p-4 flex flex-wrap items-center gap-3 border-b border-line">{searchText && <SearchBar value={q} onChange={setQ} placeholder={searchPlaceholder} className="w-full sm:w-80" />}{filters}<span className="ml-auto text-sm text-muted">{data.length} data</span></div>}
       <div className="overflow-auto max-h-[640px]">
-        <table className="w-full text-sm min-w-[720px]">
+        <table className="w-full text-sm min-w-[600px] lg:min-w-0">
           <thead className="sticky top-0 z-10 bg-gray-50"><tr className="text-left text-muted text-xs uppercase tracking-wide">
             {selectable && <th className="w-12 pl-4"><input type="checkbox" aria-label="Pilih semua" checked={allSel} onChange={() => setSel(allSel ? new Set() : new Set([...sel, ...view.map((r) => r.id)]))} className="w-4 h-4 accent-[#0B3D5F]" /></th>}
             {cols.map((c) => <th key={c.key} className={cn('px-4 h-12 font-bold', c.className)}>{c.sort ? <button onClick={() => setSort(sort?.k === c.key ? { k: c.key, d: (sort.d * -1) as 1 | -1 } : { k: c.key, d: 1 })} className="inline-flex items-center gap-1 uppercase hover:text-ink">{c.header}{sort?.k === c.key ? (sort.d === 1 ? <ChevronUp size={14} /> : <ChevronDown size={14} />) : <ChevronsUpDown size={13} />}</button> : c.header}</th>)}
@@ -43,12 +43,12 @@ export function DataTable<T extends { id: string | number }>({ rows, cols, searc
           </tbody>
         </table>
       </div>
-      <div className="px-4 py-3 border-t border-line flex items-center justify-between text-sm text-muted">
+      <div className="px-4 py-3 border-t border-line flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
         <span>Menampilkan {data.length ? (cur - 1) * pageSize + 1 : 0}-{Math.min(cur * pageSize, data.length)} dari {data.length}</span>
-        <div className="flex items-center gap-1"><IconBtn label="Halaman sebelumnya" onClick={() => setPage(Math.max(1, cur - 1))}><ChevronLeft size={18} /></IconBtn><span className="px-2 font-semibold text-ink">{cur} / {pages}</span><IconBtn label="Halaman berikutnya" onClick={() => setPage(Math.min(pages, cur + 1))}><ChevronRight size={18} /></IconBtn></div>
+        <div className="flex items-center gap-1 ml-auto"><IconBtn label="Halaman sebelumnya" onClick={() => setPage(Math.max(1, cur - 1))}><ChevronLeft size={18} /></IconBtn><span className="px-2 font-semibold text-ink">{cur} / {pages}</span><IconBtn label="Halaman berikutnya" onClick={() => setPage(Math.min(pages, cur + 1))}><ChevronRight size={18} /></IconBtn></div>
       </div>
       {sel.size > 0 && bulk && (
-        <div className="pop fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-ink text-white rounded-2xl shadow-lift px-5 py-3 flex items-center gap-4"><span className="text-sm font-semibold">{sel.size} dipilih</span>
+        <div className="pop fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-1.5rem)] flex flex-wrap items-center justify-center gap-2 sm:gap-4 bg-ink text-white rounded-2xl shadow-lift px-4 sm:px-5 py-3"><span className="text-sm font-semibold">{sel.size} dipilih</span>
           {bulk.map((b) => <button key={b.l} onClick={() => b.onClick([...sel], () => setSel(new Set()))} className={cn('h-9 px-3 rounded-xl text-sm font-semibold inline-flex items-center gap-2', b.danger ? 'bg-danger' : 'bg-white/15 hover:bg-white/25')}>{b.icon}{b.l}</button>)}
           <button aria-label="Batalkan pilihan" onClick={() => setSel(new Set())}><X size={18} /></button></div>)}
     </div>

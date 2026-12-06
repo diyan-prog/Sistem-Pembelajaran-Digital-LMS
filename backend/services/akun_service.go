@@ -94,6 +94,20 @@ type authUserDeleter interface {
 	DeleteAuthUser(ctx context.Context, id string) error
 }
 
+// existingProfileLookup dan kawan-kawan dipakai untuk menautkan akun yang
+// sudah lebih dulu ada (mis. daftar lewat Google) ke baris siswa/guru.
+type existingProfileLookup interface {
+	FindProfileByEmail(ctx context.Context, email string) (map[string]interface{}, error)
+}
+
+type linkedProfileStatus interface {
+	LinkedProfileExists(ctx context.Context, kind, profileID string) (bool, error)
+}
+
+type profileIdentitySync interface {
+	SyncProfileIdentity(ctx context.Context, profileID, nipNis, namaLengkap string) error
+}
+
 // allowedRole daftar slug peran yang cocok constraint profiles_role_check.
 func allowedRole(role string) bool {
 	switch role {
@@ -139,6 +153,18 @@ func (s *AkunService) CreateUser(ctx context.Context, payload models.CreateUserP
 	if err := validateCreate(payload); err != nil {
 		return nil, err
 	}
+	// Akun yang mendaftar lewat Google/OTP sudah ada di auth.users dan
+	// profiles. Saat TU menambahkan siswa/guru dengan email yang sama, akun
+	// itu ditautkan ke baris siswa/guru, bukan ditolak sebagai duplikat.
+	if lookup, ok := s.repo.(existingProfileLookup); ok {
+		existing, err := lookup.FindProfileByEmail(ctx, payload.Email)
+		if err != nil {
+			return nil, err
+		}
+		if existing != nil {
+			return s.attachExistingAccount(ctx, existing, payload)
+		}
+	}
 	result, err := s.repo.CreateAuthUser(ctx, payload)
 	if err != nil {
 		return nil, mapSupabase(err)
@@ -156,6 +182,68 @@ func (s *AkunService) CreateUser(ctx context.Context, payload models.CreateUserP
 		return nil, err
 	}
 	return result, nil
+}
+
+// attachExistingAccount menautkan user Auth lama (mis. akun Google) ke baris
+// siswa atau guru tanpa membuat akun baru. Kata sandi lama tetap berlaku,
+// sehingga pengguna tidak kehilangan aksesnya.
+func (s *AkunService) attachExistingAccount(ctx context.Context, existing map[string]interface{}, payload models.CreateUserPayload) (map[string]interface{}, error) {
+	profileID, _ := existing["id"].(string)
+	if profileID == "" {
+		return nil, Validation("profil lama tidak memiliki ID")
+	}
+	kind := strings.TrimSpace(payload.ProfileKind)
+	if kind == "" {
+		return nil, Conflict("email sudah terdaftar, gunakan email lain")
+	}
+	role, _ := existing["role"].(string)
+	switch role {
+	case "", "siswa", "guru":
+	default:
+		return nil, Conflict("email sudah dipakai akun dengan peran " + role)
+	}
+	if status, ok := s.repo.(linkedProfileStatus); ok {
+		exists, err := status.LinkedProfileExists(ctx, kind, profileID)
+		if err != nil {
+			return nil, err
+		}
+		if exists {
+			return nil, Conflict("email sudah terdaftar sebagai " + kind)
+		}
+	}
+	if sync, ok := s.repo.(profileIdentitySync); ok {
+		nipNis := payload.Nis
+		if kind == "guru" {
+			nipNis = payload.Nip
+		}
+		if err := sync.SyncProfileIdentity(ctx, profileID, nipNis, metadataName(payload)); err != nil {
+			return nil, mapDB(err)
+		}
+	}
+	if err := s.applyProfileExtras(ctx, profileID, payload); err != nil {
+		return nil, err
+	}
+	if role != kind {
+		if err := s.repo.UpdateProfileRole(ctx, profileID, kind); err != nil {
+			return nil, mapDB(err)
+		}
+	}
+	return map[string]interface{}{
+		"user":   map[string]interface{}{"id": profileID},
+		"linked": true,
+	}, nil
+}
+
+// metadataName mengambil nama lengkap dari user_metadata bila dikirim klien.
+func metadataName(payload models.CreateUserPayload) string {
+	for _, key := range []string{"nama_lengkap", "full_name", "name"} {
+		if raw, ok := payload.UserMetadata[key]; ok {
+			if name, ok := raw.(string); ok && strings.TrimSpace(name) != "" {
+				return strings.TrimSpace(name)
+			}
+		}
+	}
+	return ""
 }
 
 // applyProfileExtras melengkapi baris profiles yang dibuat trigger database.

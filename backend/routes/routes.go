@@ -10,7 +10,7 @@ import (
 	"classin/api/repositories"
 )
 
-func Register(e *echo.Echo, cfg *config.Config, db *repositories.DB, akun *controllers.AkunController, admin *controllers.AdminController, akademik *controllers.AkademikController, aksi *controllers.AksiController, storage *controllers.StorageController) {
+func Register(e *echo.Echo, cfg *config.Config, db *repositories.DB, akun *controllers.AkunController, admin *controllers.AdminController, guruCtrl *controllers.GuruController, akademik *controllers.AkademikController, aksi *controllers.AksiController, storage *controllers.StorageController, chat *controllers.ChatController) {
 	e.Use(apimw.CORS(cfg.AppOrigin))
 	e.Use(apimw.RateLimit())
 	e.Use(middleware.Logger())
@@ -51,6 +51,18 @@ func Register(e *echo.Echo, cfg *config.Config, db *repositories.DB, akun *contr
 	userV1.POST("/users", akun.UserAction)
 	userLegacy.POST("/users", akun.UserAction) // deprecated: alias /api/v1/admin/users
 
+	// ---------- MASTER DATA GURU (khusus Tata Usaha) ----------
+	tuGuru := v1.Group("/guru", apimw.RequireRole("super_admin", "tata_usaha", "tu", "admin_all", "admin"))
+	tuGuru.GET("", guruCtrl.List)
+	tuGuru.GET("/ekspor", guruCtrl.Export)
+	tuGuru.GET("/:id", guruCtrl.Get)
+	tuGuru.POST("", guruCtrl.Create)
+	tuGuru.PUT("/:id", guruCtrl.Update)
+	tuGuru.PATCH("/:id/status", guruCtrl.SetStatus)
+	tuGuru.PATCH("/status-massal", guruCtrl.BulkSetStatus)
+	tuGuru.POST("/:id/reset-password", guruCtrl.ResetPassword)
+	tuGuru.DELETE("/:id", guruCtrl.Delete)
+
 	// ---------- AKSI SISWA ----------
 	siswa := v1.Group("", apimw.RequireRole("siswa"))
 	siswa.POST("/tugas/:id/kumpul", aksi.KumpulTugas)
@@ -79,6 +91,11 @@ func Register(e *echo.Echo, cfg *config.Config, db *repositories.DB, akun *contr
 	// ---------- UPLOAD ----------
 	files := v1.Group("/files")
 	files.POST("", storage.Upload)
+
+	// ---------- CHATBOT ----------
+	// Semua peran yang login boleh bertanya; kuota dan penyaring topik di service.
+	chatGroup := v1.Group("/chat", apimw.RequireRole("siswa", "guru", "guru_mapel", "wali_kelas", "kepala_sekolah", "super_admin", "admin_all", "admin"))
+	chatGroup.POST("", chat.Tanya)
 }
 
 func markLegacy(next echo.HandlerFunc) echo.HandlerFunc {
