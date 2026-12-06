@@ -25,3 +25,7 @@ logs/
 # Supabase CLI local state (jangan di-commit)
 /supabase/.temp/
 
+
+# Windows shell metadata
+desktop.ini
+Thumbs.db

@@ -102,12 +102,32 @@ export function Login() {
   if (!authReady) return <PageLoader delay={0} text="Memeriksa sesi..." />;
 
   return (
-    <div className="min-h-screen flex bg-gray-100">
-      {/* ---- Left panel ---- */}
+    <div className="min-h-dvh flex flex-col lg:flex-row bg-gray-100">
+      {/* ---- Mobile Hero Header (< lg) ---- */}
+      <div className="lg:hidden relative wave-bg text-white pt-8 pb-16 px-5 text-center overflow-hidden shrink-0">
+        <img
+          src={`${import.meta.env.BASE_URL}img/baru/halaman-sekolah.jpeg`}
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover opacity-15"
+        />
+        <div className="relative z-10 flex flex-col items-center">
+          <div className="rounded-full bg-white/95 p-1.5 shadow-md mb-3">
+            <Logo size={44} />
+          </div>
+          <h1 className="text-lg font-extrabold tracking-tight leading-snug">
+            SMK Negeri 2 Indramayu
+          </h1>
+          <p className="text-xs text-white/80 mt-0.5">
+            Sistem Pembelajaran Digital
+          </p>
+        </div>
+      </div>
+
+      {/* ---- Left panel (desktop >= lg) ---- */}
       <div className="hidden lg:flex w-[46%] wave-bg text-white flex-col relative overflow-hidden">
         {/* Photo background */}
         <img
-          src={`${import.meta.env.BASE_URL}img/baru/halaman smk.jpeg`}
+          src={`${import.meta.env.BASE_URL}img/baru/halaman-sekolah.jpeg`}
           alt=""
           className="absolute inset-0 w-full h-full object-cover opacity-15"
         />
@@ -133,7 +153,7 @@ export function Login() {
           {/* Photo card */}
           <div className="rounded-2xl overflow-hidden ring-1 ring-white/15 shadow-lg">
             <img
-              src={`${import.meta.env.BASE_URL}img/baru/halaman smk.jpeg`}
+              src={`${import.meta.env.BASE_URL}img/baru/halaman-sekolah.jpeg`}
               alt="SMK Negeri 2 Indramayu"
               className="w-full h-60 object-cover"
             />
@@ -141,45 +161,36 @@ export function Login() {
         </div>
       </div>
 
-      {/* ---- Right panel ---- */}
-      <div className="flex-1 flex items-center justify-center p-6">
+      {/* ---- Right panel / Mobile Card ---- */}
+      <div className="flex-1 flex flex-col items-center justify-start lg:justify-center px-4 pb-8 -mt-10 lg:mt-0 lg:p-6 relative z-10">
         <div className="w-full max-w-sm">
-          {/* Mobile header */}
-          <div className="lg:hidden mb-10 text-center">
-            <div className="inline-flex items-center gap-2.5 mb-3">
-              <Logo size={40} />
-              <span className="font-bold text-sm text-left leading-tight">SMK Negeri 2<br/>Indramayu</span>
-            </div>
-            <p className="text-xs text-muted">Sistem Pembelajaran Digital</p>
-          </div>
-
           {/* Card */}
-          <div className="bg-white rounded-2xl shadow-soft border border-line p-7 sm:p-8">
+          <div className="bg-white rounded-2xl shadow-lg lg:shadow-soft border border-line p-6 sm:p-8">
             <h2 className="text-xl font-extrabold text-ink">Masuk ke Akun</h2>
-            <p className="text-sm text-muted mt-1 mb-6">Gunakan email, username, atau NISN/NIP terdaftar.</p>
+            <p className="text-xs sm:text-sm text-muted mt-1 mb-5 sm:mb-6">Gunakan email, username, atau NISN/NIP terdaftar.</p>
 
             {error && (
-              <div className="mb-5 px-3.5 py-2.5 text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl">
+              <div className="mb-5 px-3.5 py-2.5 text-xs sm:text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl">
                 {error}
               </div>
             )}
 
             <form onSubmit={submit} className="space-y-4">
               <label className="block">
-                <span className="text-sm font-semibold mb-1.5 block">Email / Username / NISN / NIP</span>
+                <span className="text-xs sm:text-sm font-semibold mb-1.5 block">Email / Username / NISN / NIP</span>
                 <input
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   type="text"
                   autoComplete="username"
                   placeholder="nama@email.com atau NISN"
-                  className="w-full h-11 rounded-xl border border-line bg-white px-3.5 text-sm outline-none transition focus:ring-4 focus:ring-primary/20 focus:border-primary"
+                  className="w-full h-11 rounded-xl border border-line bg-white px-3.5 text-base sm:text-sm outline-none transition focus:ring-4 focus:ring-primary/20 focus:border-primary"
                 />
               </label>
 
               <label className="block">
                 <span className="flex justify-between items-center mb-1.5">
-                  <span className="text-sm font-semibold">Kata Sandi</span>
+                  <span className="text-xs sm:text-sm font-semibold">Kata Sandi</span>
                   <Link to="/lupa-sandi" className="text-xs font-semibold text-primary hover:underline">Lupa?</Link>
                 </span>
                 <div className="relative">
@@ -189,10 +200,15 @@ export function Login() {
                     type={showPw ? 'text' : 'password'}
                     autoComplete="current-password"
                     placeholder="••••••••"
-                    className="w-full h-11 rounded-xl border border-line bg-white px-3.5 pr-10 text-sm outline-none transition focus:ring-4 focus:ring-primary/20 focus:border-primary"
+                    className="w-full h-11 rounded-xl border border-line bg-white px-3.5 pr-11 text-base sm:text-sm outline-none transition focus:ring-4 focus:ring-primary/20 focus:border-primary"
                   />
-                  <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink">
-                    {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
+                  <button
+                    type="button"
+                    aria-label={showPw ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
+                    onClick={() => setShowPw(!showPw)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-muted hover:text-ink"
+                  >
+                    {showPw ? <EyeOff size={17} /> : <Eye size={17} />}
                   </button>
                 </div>
               </label>
