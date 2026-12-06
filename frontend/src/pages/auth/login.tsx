@@ -110,7 +110,7 @@ export function Login() {
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/60 via-primary/75 to-primary" />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/55 to-primary/20" />
         <div className="relative z-10 flex flex-col items-center">
           <div className="rounded-full bg-white/95 p-1.5 shadow-md mb-3">
             <Logo size={44} />
@@ -132,8 +132,7 @@ export function Login() {
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-primary/80 to-primary/45" />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary/90 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/55 to-primary/20" />
 
         <div className="relative z-10 flex flex-col justify-between h-full p-10">
           {/* Top */}
