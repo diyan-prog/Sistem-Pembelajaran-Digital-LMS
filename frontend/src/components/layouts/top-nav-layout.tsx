@@ -11,6 +11,7 @@ import {
   FileBarChart,
   HelpCircle,
   Home,
+  LogOut,
   School,
   Table2,
   User,
@@ -60,7 +61,7 @@ const MOBILE_TABS: Record<
 }
 
 export function TopNavLayout() {
-  const { role, userData } = useApp()
+  const { role, userData, logout, confirm } = useApp()
   const cfg = ROLES[role!]
   const { pathname } = useLocation()
   const nav = useNavigate()
@@ -141,6 +142,24 @@ export function TopNavLayout() {
               <CalendarDays size={20} />
             </IconBtn>
             <NotifMenu />
+            <IconBtn
+              label="Keluar"
+              onClick={() =>
+                confirm({
+                  title: 'Keluar dari Akun?',
+                  message: 'Sesi Anda akan diakhiri dan kembali ke halaman masuk.',
+                  okLabel: 'Keluar',
+                  danger: true,
+                  onOk: () => {
+                    logout()
+                    nav('/login')
+                  },
+                })
+              }
+              className="lg:hidden !text-white hover:!bg-white/15 !w-9 !h-9"
+            >
+              <LogOut size={19} />
+            </IconBtn>
             <div className="hidden lg:block">
               <UserMenu />
             </div>

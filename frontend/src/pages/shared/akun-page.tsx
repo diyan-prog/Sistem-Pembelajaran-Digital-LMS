@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Camera, Info, Mail, User } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { Camera, Info, LogOut, Mail, User } from 'lucide-react'
 import { Avatar, Btn, Card, cn, isRO } from '@/components/ui'
 import { useApp, useRole } from '@/context'
 import { updateProfile } from '@/services/profil'
@@ -9,7 +10,8 @@ type AkunTab = 'profil' | 'sandi' | 'drive'
 
 export function AkunPage() {
   const { role, userData } = useRole()
-  const { toast, refreshUser } = useApp()
+  const { toast, refreshUser, logout, confirm } = useApp()
+  const nav = useNavigate()
   const ro = isRO(role)
 
   const [tab, setTab] = useState<AkunTab>('profil')
@@ -112,6 +114,28 @@ export function AkunPage() {
               Google Drive
             </button>
           </nav>
+        </div>
+
+        <div className="pt-2 border-t border-line">
+          <button
+            type="button"
+            onClick={() =>
+              confirm({
+                title: 'Keluar dari Akun?',
+                message: 'Sesi Anda akan diakhiri dan kembali ke halaman masuk.',
+                okLabel: 'Keluar',
+                danger: true,
+                onOk: () => {
+                  logout()
+                  nav('/login')
+                },
+              })
+            }
+            className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-[13.5px] font-bold text-danger hover:bg-red-50 transition-colors"
+          >
+            <LogOut size={16} />
+            Keluar
+          </button>
         </div>
       </div>
 
