@@ -1,9 +1,13 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, Check, FileText, Pencil } from 'lucide-react'
+import { ArrowLeft, Check, ExternalLink, FileText, Pencil } from 'lucide-react'
 import { Btn, Card, DataTable, Drawer, Empty, Input, NameCell, Select, StatusBadge, Textarea, cn } from '@/components/ui'
 import { useApp } from '@/context'
-import { KATEGORI_KOMENTAR, kelasById, offeringById, subSiswa, tugas, tugasById, type TStatus } from '@/lib/data'
+import { KATEGORI_KOMENTAR, kelasById, offeringById, subSiswa, tugas, tugasById, useData } from '@/lib/data'
+import { str } from '@/lib/data/entities'
+import { getSnapshot } from '@/lib/store'
+import { nilaiPengumpulan } from '@/services/aksi'
+import { loadAkademik } from '@/services/bootstrap'
 import { myTugas } from './common'
 
 // ---------- Penilaian ----------
@@ -11,18 +15,53 @@ export function Penilaian() {
   const [sp, setSp] = useSearchParams()
   const mine = myTugas().filter((t) => t.gStatus !== 'Draft')
   const tid = sp.get('tugas') ?? (mine.length > 0 ? mine[0].id : tugas[0]?.id ?? '')
-  
+
   return <PenilaianInner key={tid} tid={tid} mine={mine} setTid={(v) => setSp({ tugas: v })} />
 }
 export function PenilaianInner({ tid, mine, setTid }: { tid: string; mine: typeof tugas; setTid: (v: string) => void }) {
-  const t = mine.find((x: any) => x.id === tid) ? mine.find((x: any) => x.id === tid)! : tugasById(tid); const { toast } = useApp(); const [subs, setSubs] = useState(() => subSiswa(tid)); const [f, setF] = useState('Semua'); const [open, setOpen] = useState<string | null>(null)
-  const [nilai, setNilai] = useState(''); const [fb, setFb] = useState(''); const [err, setErr] = useState('')
+  useData()
+  const t = mine.find((x: any) => x.id === tid) ?? tugasById(tid)
+  const { toast } = useApp()
+  // Selalu baca dari snapshot agar nilai terbaru dari server langsung tampil.
+  const subs = subSiswa(tid)
+  const [f, setF] = useState('Semua')
+  const [open, setOpen] = useState<string | null>(null)
+  const [nilai, setNilai] = useState('')
+  const [fb, setFb] = useState('')
+  const [err, setErr] = useState('')
+  const [saving, setSaving] = useState(false)
   const cnt = (s: string) => subs.filter((x) => x.status === s).length; const wait = cnt('Dikumpulkan') + cnt('Terlambat')
   const rows = subs.filter((s) => f === 'Semua' || (f === 'Menunggu' ? s.status === 'Dikumpulkan' || s.status === 'Terlambat' : s.status === f))
   const cur = subs.find((s) => s.id === open)
   const openRow = (id: string) => { const s = subs.find((x) => x.id === id)!; setOpen(id); setNilai(s.nilai?.toString() ?? ''); setFb(''); setErr('') }
-  const save = (next: boolean) => { const n = Number(nilai); if (nilai === '' || isNaN(n) || n < 0 || n > t.maks) return setErr(`Nilai harus antara 0 dan ${t.maks}`); const l = subs.map((s) => (s.id === open ? { ...s, nilai: n, status: 'Dinilai' as TStatus } : s)); setSubs(l); toast(`Nilai ${cur!.siswa.nama} tersimpan`)
-    if (next) { const nx = l.find((s) => (s.status === 'Dikumpulkan' || s.status === 'Terlambat') && s.id !== open); if (nx) { setOpen(nx.id); setNilai(''); setFb(''); setErr('') } else { setOpen(null); toast('Semua pengumpulan sudah dinilai', 'info') } } else setOpen(null) }
+
+  const save = async (next: boolean) => {
+    if (!cur) return
+    const n = Number(nilai)
+    if (nilai === '' || isNaN(n) || n < 0 || n > t.maks) { setErr(`Nilai harus antara 0 dan ${t.maks}`); return }
+    // ID pengumpulan sebenarnya (bukan ID tampilan) diambil dari snapshot.
+    const row = getSnapshot().pengumpulan.find(
+      (p) => str(p.id_tugas) === tid && str(p.id_siswa) === cur.siswa.id,
+    )
+    if (!row) { setErr('Pengumpulan siswa tidak ditemukan. Muat ulang halaman.'); return }
+    setErr('')
+    setSaving(true)
+    try {
+      await nilaiPengumpulan(str(row.id_pengumpulan), { nilai: n, feedback_guru: fb.trim() || undefined })
+      await loadAkademik(true)
+      toast(`Nilai ${cur.siswa.nama} tersimpan`)
+      if (next) {
+        const updated = subSiswa(tid)
+        const nx = updated.find((s) => (s.status === 'Dikumpulkan' || s.status === 'Terlambat') && s.siswa.id !== cur.siswa.id)
+        if (nx) { setOpen(nx.id); setNilai(''); setFb(''); setErr('') } else { setOpen(null); toast('Semua pengumpulan sudah dinilai', 'info') }
+      } else setOpen(null)
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : 'Gagal menyimpan nilai')
+    } finally {
+      setSaving(false)
+    }
+  }
+
   return (
     <div className="space-y-6">
       {/* Full-Width Blue Banner */}
@@ -138,7 +177,7 @@ export function PenilaianInner({ tid, mine, setTid }: { tid: string; mine: typeo
                   ) : (
                     <span className="flex items-center gap-1.5 text-primary">
                       <FileText size={15} />
-                      {r.berkas}
+                      {r.berkas.split('/').pop()}
                     </span>
                   ),
               },
@@ -162,10 +201,10 @@ export function PenilaianInner({ tid, mine, setTid }: { tid: string; mine: typeo
         </div>
       </div>
 
-      <Drawer open={!!cur} onClose={() => setOpen(null)} title="Penilaian Tugas" footer={cur && cur.status !== 'Belum Dikumpulkan' ? <><Btn variant="outline" onClick={() => save(false)}>Simpan</Btn><Btn icon={<Check size={16} />} onClick={() => save(true)}>Simpan dan Berikutnya</Btn></> : <Btn variant="outline" onClick={() => setOpen(null)}>Tutup</Btn>}>
+      <Drawer open={!!cur} onClose={() => setOpen(null)} title="Penilaian Tugas" footer={cur && cur.status !== 'Belum Dikumpulkan' ? <><Btn variant="outline" onClick={() => save(false)} disabled={saving}>Simpan</Btn><Btn icon={<Check size={16} />} onClick={() => save(true)} disabled={saving}>{saving ? 'Menyimpan...' : 'Simpan dan Berikutnya'}</Btn></> : <Btn variant="outline" onClick={() => setOpen(null)}>Tutup</Btn>}>
         {cur && <><NameCell name={cur.siswa.nama} sub={`${kelasById(cur.siswa.kelasId).nama} • ${t.judul}`} /><StatusBadge s={cur.status} />
           {cur.status === 'Belum Dikumpulkan' ? <Empty title="Belum mengumpulkan" text="Siswa belum mengunggah berkas untuk tugas ini." /> : <>
-            <div className="border border-line rounded-2xl overflow-hidden"><div className="flex items-center gap-2 px-4 py-2.5 bg-gray-50 text-sm font-semibold"><FileText size={16} className="text-primary" />{cur.berkas}<span className="ml-auto text-xs text-muted">{cur.waktu}</span></div><div className="bg-gray-100 p-5"><div className="bg-white rounded-lg p-6 shadow-soft min-h-60"><div className="font-extrabold">{t.judul}</div><div className="text-xs text-muted mb-4">{cur.siswa.nama} • {kelasById(cur.siswa.kelasId).nama}</div>{[100, 92, 96, 70, 100, 84].map((w, i) => <div key={i} className="h-2.5 rounded bg-gray-200 mb-2.5" style={{ width: `${w}%` }} />)}</div></div></div>
+            <div className="border border-line rounded-2xl overflow-hidden"><div className="flex items-center gap-2 px-4 py-2.5 bg-gray-50 text-sm font-semibold"><FileText size={16} className="text-primary" />{cur.berkas.split('/').pop()}<span className="ml-auto text-xs text-muted">{cur.waktu}</span></div><div className="bg-gray-100 p-5"><div className="bg-white rounded-lg p-6 shadow-soft text-center"><div className="font-extrabold">{t.judul}</div><div className="text-xs text-muted mb-4">{cur.siswa.nama} • {kelasById(cur.siswa.kelasId).nama}</div><a href={cur.berkas} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline"><ExternalLink size={16} />Buka berkas jawaban siswa</a></div></div></div>
             <Input label={`Nilai (0 - ${t.maks})`} type="number" value={nilai} onChange={(e) => setNilai(e.target.value)} error={err} /><Textarea label="Umpan Balik" value={fb} onChange={(e) => setFb(e.target.value)} placeholder="Tulis umpan balik untuk siswa..." />
             <div><div className="text-xs font-bold text-muted mb-2">TEMPLATE KOMENTAR</div><div className="flex flex-wrap gap-2">{KATEGORI_KOMENTAR.map((k) => <button key={k} onClick={() => setFb(k)} className="text-xs px-3 py-1.5 rounded-full border border-line hover:bg-primary-light text-left">{k}</button>)}</div></div></>}</>}
       </Drawer>

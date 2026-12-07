@@ -1,15 +1,15 @@
 {
-  "title": "Sistem Pembelajaran Digital Sekolah",
+  "title": "LMS SMKN 2 Indramayu",
   "description": "Platform LMS untuk sekolah",
   "language": "id",
   "robots": {
     "index": true
   },
   "icons": {
-    "icon": "/favicon.svg"
+    "icon": "/img/baru/SMK_Negeri_2_Indramayu.png"
   },
   "openGraph": {
-    "image": "https://example.com/social-preview.jpg"
+    "image": "/img/baru/SMK_Negeri_2_Indramayu.png"
   },
   "analytics": {
     "googleAnalyticsId": ""
