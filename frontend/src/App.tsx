@@ -10,6 +10,8 @@ import { RouteLoader } from '@/components/loaders/RouteLoader'
 
 const GantiSandi = lazy(() => import('@/pages/auth').then(m => ({ default: m.GantiSandi })))
 const LupaSandi = lazy(() => import('@/pages/auth').then(m => ({ default: m.LupaSandi })))
+const VerifikasiOtp = lazy(() => import('@/pages/auth').then(m => ({ default: m.VerifikasiOtp })))
+const AturSandiBaru = lazy(() => import('@/pages/auth').then(m => ({ default: m.AturSandiBaru })))
 const NotFound = lazy(() => import('@/pages/auth').then(m => ({ default: m.NotFound })))
 const Login = lazy(() => import('@/pages/auth').then(m => ({ default: m.Login })))
 
@@ -100,6 +102,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/lupa-sandi" element={<LupaSandi />} />
+          <Route path="/verifikasi-otp" element={<VerifikasiOtp />} />
+          <Route path="/atur-sandi-baru" element={<AturSandiBaru />} />
           <Route path="/ganti-sandi" element={<GantiSandi />} />
 
           <Route path="/siswa" element={<RoleGate role="siswa" />}>

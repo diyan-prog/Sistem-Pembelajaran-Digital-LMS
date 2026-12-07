@@ -54,6 +54,15 @@ export function Chatbot() {
   useEffect(() => () => timersRef.current.forEach((t) => clearTimeout(t)), [])
 
   useEffect(() => {
+    const onOpen = () => {
+      setHidden(false)
+      setOpen(true)
+    }
+    window.addEventListener('open-edubot', onOpen)
+    return () => window.removeEventListener('open-edubot', onOpen)
+  }, [])
+
+  useEffect(() => {
     if (!open) return
     const el = scrollRef.current
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
@@ -172,7 +181,7 @@ export function Chatbot() {
 
   return (
     <>
-      <div className="fixed bottom-20 lg:bottom-5 right-4 sm:right-5 z-50 flex flex-col items-end gap-2 no-print">
+      <div className={cn('fixed bottom-20 lg:bottom-5 right-4 sm:right-5 z-50 flex-col items-end gap-2 no-print', role === 'tu' ? 'flex' : 'hidden lg:flex')}>
         {!open && !hidden && (
           <div className="relative group">
             <button
@@ -187,7 +196,7 @@ export function Chatbot() {
             <button
               onClick={() => setOpen(true)}
               aria-label="Buka EduBot Asisten AI"
-              className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 hover:scale-105 active:scale-95 transition-transform duration-200 bg-transparent flex items-center justify-center outline-none"
+              className="w-12 h-12 sm:w-20 sm:h-20 shrink-0 hover:scale-105 active:scale-95 transition-transform duration-200 bg-transparent flex items-center justify-center outline-none"
               style={{ background: 'transparent' }}
             >
               <img src="/img/baru/robot.png" alt="EduBot Robot" className="w-full h-full object-contain animate-float drop-shadow-[0_2px_6px_rgba(0,0,0,0.25)]" style={{ background: 'transparent' }} />

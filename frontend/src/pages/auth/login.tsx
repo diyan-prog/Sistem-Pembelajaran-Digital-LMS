@@ -193,7 +193,7 @@ export function Login() {
               <label className="block">
                 <span className="flex justify-between items-center mb-1.5">
                   <span className="text-xs sm:text-sm font-semibold">Kata Sandi</span>
-                  <Link to="/lupa-sandi" className="text-xs font-semibold text-primary hover:underline">Lupa?</Link>
+                  <Link to="/lupa-sandi" className="text-xs font-semibold text-primary hover:underline">Lupa kata sandi?</Link>
                 </span>
                 <div className="relative">
                   <input

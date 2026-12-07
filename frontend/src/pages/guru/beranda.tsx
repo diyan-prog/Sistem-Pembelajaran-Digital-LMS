@@ -1,6 +1,16 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ClipboardCheck } from 'lucide-react'
+import {
+  Award,
+  BookOpen,
+  Bot,
+  Calendar,
+  CheckSquare,
+  ClipboardCheck,
+  ClipboardList,
+  HelpCircle,
+  Megaphone,
+} from 'lucide-react'
 import {
   Bar,
   BarChart,
@@ -12,7 +22,7 @@ import {
   YAxis,
 } from 'recharts'
 import { Avatar, Badge, Card, CardTitle, Empty, SearchBar, Select, cn, useTab } from '@/components/ui'
-import { MobileTodayCard, ScheduleCard } from '@/pages/shared'
+import { MobileAcademicMenu, MobileTodayCard, ScheduleCard } from '@/pages/shared'
 import {
   archived,
   currentUserId,
@@ -27,6 +37,17 @@ import {
 } from '@/lib/data'
 import { mine, myTugas, waiting } from './common'
 import { EdlinkGuruClassCard } from './edlink-guru-card'
+
+const MENU_AKADEMIK_GURU = [
+  { label: 'Jadwal', to: '/guru/jadwal', icon: Calendar, tone: 'bg-[#EBF4FF] text-[#1D72C2]' },
+  { label: 'Ruang Kelas', to: '/guru/kelas', icon: BookOpen, tone: 'bg-[#FFF8E1] text-[#D97706]' },
+  { label: 'Presensi', to: '/guru/presensi', icon: CheckSquare, tone: 'bg-[#E8F8F0] text-[#059669]' },
+  { label: 'Kuis', to: '/guru/kuis', icon: HelpCircle, tone: 'bg-[#FDECEC] text-[#DC2626]' },
+  { label: 'Tugas', to: '/guru/tugas', icon: ClipboardList, tone: 'bg-[#E6F7FA] text-[#0891B2]' },
+  { label: 'Penilaian', to: '/guru/penilaian', icon: Award, tone: 'bg-[#F3EEFF] text-[#7C3AED]' },
+  { label: 'Pengumuman', to: '/guru/pengumuman', icon: Megaphone, tone: 'bg-[#FCE7F3] text-[#DB2777]' },
+  { label: 'Asisten', to: null, icon: Bot, tone: 'bg-[#EEF2F8] text-[#0B3D5F]' },
+] as const
 
 export function GuruBeranda() {
   useData()
@@ -83,57 +104,73 @@ export function GuruBeranda() {
   )
 
   return (
-    <div className="space-y-5 lg:space-y-0">
+    <div className="lg:space-y-0">
       {/* Mobile Edlink Hero (Jadwal Hari Ini inside Blue Header) */}
       <MobileTodayCard offs={offs} mode="guru" />
 
       <div className="grid lg:grid-cols-[340px_1fr] gap-6 items-start">
         {/* Left Sidebar: Jadwal Minggu Ini + Perlu Dinilai */}
-        <div className="space-y-5">
+        <div className="lg:space-y-5 min-w-0">
           <div className="hidden lg:block">
             <ScheduleCard offs={offs} mode="guru" />
           </div>
 
-        <Card className="!p-5">
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="text-base font-extrabold flex items-center gap-2">
-              Perlu Dinilai
-              <span className="min-w-5 h-5 px-1.5 rounded-full bg-rose-100 text-rose-600 text-xs font-bold flex items-center justify-center">
-                {total}
-              </span>
-            </h3>
-            <Link to="/guru/penilaian" className="text-xs font-bold text-primary hover:underline">
-              Lihat Semua
-            </Link>
+          <div className="bg-white -mx-4 px-4 pt-5 pb-4 lg:mx-0 lg:border lg:border-line lg:rounded-[20px] lg:shadow-soft lg:p-5 min-w-0">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-lg lg:text-base font-extrabold flex items-center gap-2 text-ink">
+                Perlu Dinilai
+                <span className="min-w-5 h-5 px-1.5 rounded-full bg-rose-100 text-rose-600 text-xs font-bold flex items-center justify-center">
+                  {total}
+                </span>
+              </h3>
+              <Link to="/guru/penilaian" className="hidden lg:inline text-xs font-bold text-primary hover:underline">
+                Lihat Semua
+              </Link>
+            </div>
+
+            {tg.length === 0 ? (
+              <Empty title="Semua beres!" text="Tidak ada pengumpulan yang menunggu penilaian." />
+            ) : (
+              <ul className="divide-y divide-line lg:divide-y-0 lg:space-y-1">
+                {tg.slice(0, 5).map(({ t, n }) => (
+                  <li key={t.id} className="min-w-0">
+                    <Link
+                      to={`/guru/penilaian?tugas=${t.id}`}
+                      className="flex items-center gap-3 py-3 lg:py-2.5 lg:px-2.5 lg:-mx-2.5 rounded-xl hover:bg-gray-50 transition-colors min-w-0"
+                    >
+                      <span className="w-10 h-10 lg:w-9 lg:h-9 rounded-xl lg:rounded-full bg-[#0097A7] text-white lg:bg-cyan-50 lg:text-cyan-600 flex items-center justify-center shrink-0">
+                        <ClipboardCheck size={18} />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="font-bold text-sm lg:text-[13.5px] text-ink leading-snug line-clamp-2 break-words">
+                          {t.judul}
+                        </div>
+                        <div className="text-[11px] uppercase text-muted truncate mt-0.5">
+                          {offeringTitle(offeringById(t.off))}
+                        </div>
+                      </div>
+                      <Badge tone="amber">{n} menunggu</Badge>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {tg.length > 0 && (
+              <div className="pt-3 text-center lg:hidden">
+                <Link to="/guru/penilaian" className="text-xs font-bold text-[#0B3D5F] hover:underline">
+                  Lihat semua ({tg.length})
+                </Link>
+              </div>
+            )}
           </div>
 
-          {tg.length === 0 ? (
-            <Empty title="Semua beres!" text="Tidak ada pengumpulan yang menunggu penilaian." />
-          ) : (
-            <ul className="space-y-1">
-              {tg.slice(0, 5).map(({ t, n }) => (
-                <li key={t.id}>
-                  <Link
-                    to={`/guru/penilaian?tugas=${t.id}`}
-                    className="flex items-start gap-3 p-2.5 -mx-2.5 rounded-xl hover:bg-gray-50 transition-colors"
-                  >
-                    <span className="w-9 h-9 rounded-full bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0 mt-0.5">
-                      <ClipboardCheck size={17} />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="font-bold text-[13.5px] text-ink leading-snug">{t.judul}</div>
-                      <div className="text-[11px] uppercase text-muted truncate mt-0.5">
-                        {offeringTitle(offeringById(t.off))}
-                      </div>
-                    </div>
-                    <Badge tone="amber">{n} menunggu</Badge>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
-      </div>
+          <MobileAcademicMenu
+            title="Menu Akademik"
+            subtitle="Gunakan menu ini untuk mengelola kelas, tugas, dan penilaianmu"
+            items={MENU_AKADEMIK_GURU}
+          />
+        </div>
 
       {/* Right Main Area */}
       <div className="space-y-6 min-w-0">

@@ -1,6 +1,16 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ClipboardList, HelpCircle } from 'lucide-react'
+import {
+  Award,
+  BookOpen,
+  Bot,
+  Calendar,
+  CheckSquare,
+  ClipboardList,
+  HelpCircle,
+  Megaphone,
+  MoreVertical,
+} from 'lucide-react'
 import { Card, Empty, SearchBar, Select, useTab, cn } from '@/components/ui'
 import {
   archived,
@@ -15,7 +25,7 @@ import {
   teacherById,
   useData,
 } from '@/lib/data'
-import { MobileTodayCard, ScheduleCard } from '@/pages/shared'
+import { MobileAcademicMenu, MobileTodayCard, ScheduleCard } from '@/pages/shared'
 import { shortBatas } from './deadline'
 import { EdlinkClassCard } from './edlink-card'
 
@@ -55,15 +65,16 @@ export function PerluDikerjakan({ limit }: { limit?: number }) {
   const visible = items.filter((x) => filterMapel === 'Semua' || x.mapel === filterMapel)
 
   return (
-    <Card className="!p-5">
+    <div className="bg-white -mx-4 px-4 pt-5 pb-4 lg:mx-0 lg:border lg:border-line lg:rounded-[20px] lg:shadow-soft lg:p-5 min-w-0">
       <div className="flex items-center justify-between mb-1">
-        <h3 className="text-base font-extrabold flex items-center gap-2">
-          Perlu Dikerjakan
-          <span className="min-w-5 h-5 px-1.5 rounded-full bg-rose-100 text-rose-600 text-xs font-bold flex items-center justify-center">
+        <h3 className="text-lg lg:text-base font-extrabold flex items-center gap-2 text-ink">
+          <span className="lg:hidden">Perlu kamu kerjakan</span>
+          <span className="hidden lg:inline">Perlu Dikerjakan</span>
+          <span className="hidden lg:flex min-w-5 h-5 px-1.5 rounded-full bg-rose-100 text-rose-600 text-xs font-bold items-center justify-center">
             {items.length}
           </span>
         </h3>
-        <Link to="/siswa/tugas" className="text-xs font-bold text-primary hover:underline">
+        <Link to="/siswa/tugas" className="hidden lg:inline text-xs font-bold text-primary hover:underline">
           Lihat Semua
         </Link>
       </div>
@@ -79,9 +90,9 @@ export function PerluDikerjakan({ limit }: { limit?: number }) {
               type="button"
               onClick={() => setFilterMapel(m)}
               className={cn(
-                'px-3 py-1.5 rounded-xl text-xs font-bold border whitespace-nowrap shrink-0 transition-colors',
+                'px-3.5 py-2 rounded-xl text-xs font-bold border whitespace-nowrap shrink-0 transition-colors',
                 filterMapel === m
-                  ? 'border-primary bg-primary-light text-primary'
+                  ? 'border-[#0B3D5F] bg-[#E6F0F7] text-[#0B3D5F]'
                   : 'border-line bg-white text-ink/80'
               )}
             >
@@ -94,36 +105,62 @@ export function PerluDikerjakan({ limit }: { limit?: number }) {
       {visible.length === 0 ? (
         <Empty title="Semua beres!" text="Tidak ada tugas atau kuis yang perlu dikerjakan." />
       ) : (
-        <ul className="space-y-1">
+        <ul className="divide-y divide-line">
           {visible.slice(0, limit ?? 5).map((t) => (
-            <li key={`${t.k}-${t.id}`}>
+            <li key={`${t.k}-${t.id}`} className="min-w-0">
               <Link
                 to={t.k === 'tugas' ? `/siswa/tugas/${t.id}` : `/siswa/kuis/${t.id}`}
-                className="flex items-start gap-3 p-2.5 -mx-2.5 rounded-xl hover:bg-gray-50 transition-colors"
+                className="flex items-center gap-3.5 py-3.5 lg:py-2.5 hover:bg-gray-50/70 rounded-xl transition-colors min-w-0"
               >
                 <span
                   className={cn(
-                    'w-9 h-9 rounded-full flex items-center justify-center shrink-0 mt-0.5',
-                    t.k === 'kuis' ? 'bg-emerald-50 text-emerald-600' : 'bg-cyan-50 text-cyan-600'
+                    'w-11 h-11 lg:w-9 lg:h-9 rounded-xl flex items-center justify-center shrink-0',
+                    t.k === 'kuis'
+                      ? 'bg-[#E53935] text-white lg:bg-emerald-50 lg:text-emerald-600'
+                      : 'bg-[#0097A7] text-white lg:bg-cyan-50 lg:text-cyan-600'
                   )}
                 >
-                  {t.k === 'kuis' ? <HelpCircle size={17} /> : <ClipboardList size={17} />}
+                  {t.k === 'kuis' ? <HelpCircle size={20} /> : <ClipboardList size={20} />}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="font-bold text-[13.5px] text-ink leading-snug">{t.judul}</div>
-                  <div className="text-[11px] uppercase text-muted truncate mt-0.5">{t.kelas}</div>
-                  <div className="text-[11px] text-muted mt-0.5">
-                    {t.batas ? shortBatas(t.batas) : 'Batas: -'}
+                  <div className="font-bold text-sm lg:text-[13.5px] text-ink leading-snug line-clamp-2 break-words">
+                    {t.judul}
+                  </div>
+                  <div className="hidden lg:block text-[11px] uppercase text-muted truncate mt-0.5">
+                    {t.kelas}
+                  </div>
+                  <div className="text-xs lg:text-[11px] text-muted mt-0.5 truncate">
+                    {t.batas ? `Batas waktu: ${shortBatas(t.batas).replace(/^Batas:\s*/i, '')}` : 'Batas waktu: -'}
                   </div>
                 </div>
+                <MoreVertical size={17} className="text-muted shrink-0 lg:hidden" />
               </Link>
             </li>
           ))}
         </ul>
       )}
-    </Card>
+
+      {visible.length > 0 && (
+        <div className="pt-3 text-center lg:hidden">
+          <Link to="/siswa/tugas" className="text-xs font-bold text-[#0B3D5F] hover:underline">
+            Lihat semua ({visible.length})
+          </Link>
+        </div>
+      )}
+    </div>
   )
 }
+
+const MENU_AKADEMIK_SISWA = [
+  { label: 'Jadwal', to: '/siswa/jadwal', icon: Calendar, tone: 'bg-[#EBF4FF] text-[#1D72C2]' },
+  { label: 'Materi', to: '/siswa/kelas', icon: BookOpen, tone: 'bg-[#FFF8E1] text-[#D97706]' },
+  { label: 'Presensi', to: '/siswa/nilai', icon: CheckSquare, tone: 'bg-[#E8F8F0] text-[#059669]' },
+  { label: 'Kuis', to: '/siswa/tugas', icon: HelpCircle, tone: 'bg-[#FDECEC] text-[#DC2626]' },
+  { label: 'Tugas', to: '/siswa/tugas', icon: ClipboardList, tone: 'bg-[#E6F7FA] text-[#0891B2]' },
+  { label: 'Nilai', to: '/siswa/nilai', icon: Award, tone: 'bg-[#F3EEFF] text-[#7C3AED]' },
+  { label: 'Pengumuman', to: '/siswa/pengumuman', icon: Megaphone, tone: 'bg-[#FCE7F3] text-[#DB2777]' },
+  { label: 'Asisten', to: null, icon: Bot, tone: 'bg-[#EEF2F8] text-[#0B3D5F]' },
+] as const
 
 export function SiswaBeranda() {
   useData()
@@ -151,21 +188,22 @@ export function SiswaBeranda() {
   )
 
   return (
-    <div className="space-y-5 lg:space-y-0">
+    <div className="lg:space-y-0">
       {/* Mobile Edlink Hero (Jadwal Hari Ini inside Blue Header) */}
       <MobileTodayCard offs={offs} mode="siswa" />
 
       <div className="grid lg:grid-cols-[340px_1fr] gap-6 items-start">
         {/* Left Sidebar: Desktop Jadwal + Perlu Dikerjakan */}
-        <div className="space-y-5">
+        <div className="space-y-5 min-w-0">
           <div className="hidden lg:block">
             <ScheduleCard offs={offs} mode="siswa" />
           </div>
           <PerluDikerjakan />
+          <MobileAcademicMenu items={MENU_AKADEMIK_SISWA} />
         </div>
 
-        {/* Right Main Card: Underline Tabs + Search + Filter + 2-col Class Grid */}
-        <Card pad={false} className="overflow-hidden min-w-0">
+        {/* Right Main Card (desktop >= lg; di mobile ada di tab Ruang Kelas) */}
+        <Card pad={false} className="hidden lg:block overflow-hidden min-w-0">
           <div className="grid grid-cols-2 border-b border-line">
             <button
               type="button"

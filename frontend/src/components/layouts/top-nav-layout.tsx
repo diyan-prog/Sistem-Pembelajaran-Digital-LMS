@@ -11,7 +11,6 @@ import {
   FileBarChart,
   HelpCircle,
   Home,
-  LogOut,
   School,
   Table2,
   User,
@@ -61,7 +60,7 @@ const MOBILE_TABS: Record<
 }
 
 export function TopNavLayout() {
-  const { role, userData, logout, confirm } = useApp()
+  const { role, userData } = useApp()
   const cfg = ROLES[role!]
   const { pathname } = useLocation()
   const nav = useNavigate()
@@ -85,7 +84,7 @@ export function TopNavLayout() {
   return (
     <div className="min-h-screen overflow-x-clip">
       {/* Desktop & Mobile Top Header */}
-      <header className="wave-bg sticky top-0 z-50 h-16 lg:h-[72px] shadow-md no-print">
+      <header className="wave-bg !border-b-0 lg:!border-b sticky top-0 z-50 h-16 lg:h-[72px] lg:shadow-md no-print">
         <div className="h-full max-w-[1480px] mx-auto px-4 lg:px-6 flex items-center gap-3 lg:gap-4">
           {/* Mobile: User Avatar + Name & Role (Edlink Mobile Header style) */}
           <Link
@@ -142,24 +141,6 @@ export function TopNavLayout() {
               <CalendarDays size={20} />
             </IconBtn>
             <NotifMenu />
-            <IconBtn
-              label="Keluar"
-              onClick={() =>
-                confirm({
-                  title: 'Keluar dari Akun?',
-                  message: 'Sesi Anda akan diakhiri dan kembali ke halaman masuk.',
-                  okLabel: 'Keluar',
-                  danger: true,
-                  onOk: () => {
-                    logout()
-                    nav('/login')
-                  },
-                })
-              }
-              className="lg:hidden !text-white hover:!bg-white/15 !w-9 !h-9"
-            >
-              <LogOut size={19} />
-            </IconBtn>
             <div className="hidden lg:block">
               <UserMenu />
             </div>

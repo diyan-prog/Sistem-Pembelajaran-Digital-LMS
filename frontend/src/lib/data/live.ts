@@ -16,9 +16,14 @@ export function live<T>(get: () => T[]): T[] {
     const next = get()
     if (next === last) return target
     last = next
-    // `length` pada target bersifat non-configurable, jadi isi diubah di tempat
-    // (bukan mengganti objek target) agar invariant proksi tetap terpenuhi.
-    target.length = 0
+    // Gunakan splice untuk menghindari error "Cannot assign to read only property 'length'"
+    // pada environment tertentu (mis. freeze array di snapshot).
+    try {
+      target.length = 0
+    } catch {
+      // Fallback: clear via splice
+      target.splice(0, target.length)
+    }
     for (let i = 0; i < next.length; i += 1) {
       target[i] = next[i]
     }

@@ -41,6 +41,8 @@ func main() {
 		runSeed(ctx, conn)
 	case "verify":
 		runVerify(ctx, conn)
+	case "aktivitas":
+		runAktivitas(ctx, conn)
 	default:
 		fmt.Println("unknown mode", mode)
 	}

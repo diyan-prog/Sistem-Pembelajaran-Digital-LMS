@@ -1,7 +1,6 @@
 import { supabase } from '@/lib/supabase'
 import { requestGo } from '@/services/api-go'
-
-const BASE_URL = (import.meta as any).env?.VITE_API_URL ?? 'http://localhost:8080/api/v1'
+import { BASE_URL } from '@/services/base-url'
 
 // ==================== UPLOAD ====================
 

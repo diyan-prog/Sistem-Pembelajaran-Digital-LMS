@@ -1,9 +1,8 @@
 import { supabase } from '@/lib/supabase';
-
-const BASE_URL = (import.meta as any).env?.VITE_API_URL ?? 'http://localhost:8080/api/v1';
+import { BASE_URL } from '@/services/base-url';
 
 // Vite mengisi variabel VITE_* yang tidak ada di .env dengan string kosong.
-// `??` tidak menangkap kasus itu, jadi pakai `||` agar fallback benar-benar aktif.
+// `??` tidak menangkap kasus itu, jadi fallback di base-url.ts memakai `||`.
 export const DEFAULT_PASSWORD = ((import.meta as any).env?.VITE_DEFAULT_PASSWORD as string | undefined)?.trim() || 'Admin123!';
 
 const getHeaders = async (token?: string) => {

@@ -1,6 +1,17 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BarChart3, FileText, Medal, Trophy, Users } from 'lucide-react'
+import {
+  BarChart3,
+  Bell,
+  Bot,
+  FileText,
+  HelpCircle,
+  Medal,
+  Megaphone,
+  Trophy,
+  User,
+  Users,
+} from 'lucide-react'
 import {
   Bar,
   BarChart,
@@ -14,7 +25,19 @@ import {
   YAxis,
 } from 'recharts'
 import { Card, CardTitle, Select } from '@/components/ui'
+import { MobileAcademicMenu } from '@/pages/shared'
 import { kelas, kelasStat, subjects } from '@/lib/data'
+
+const MENU_AKADEMIK_KEPSEK = [
+  { label: 'Statistik', to: '/kepsek/statistik', icon: BarChart3, tone: 'bg-[#EBF4FF] text-[#1D72C2]' },
+  { label: 'Laporan', to: '/kepsek/laporan', icon: FileText, tone: 'bg-[#E6F7FA] text-[#0891B2]' },
+  { label: 'Data Guru', to: '/kepsek/guru', icon: Users, tone: 'bg-[#E8F8F0] text-[#059669]' },
+  { label: 'Pengumuman', to: '/kepsek/pengumuman', icon: Megaphone, tone: 'bg-[#FCE7F3] text-[#DB2777]' },
+  { label: 'Notifikasi', to: '/kepsek/notifikasi', icon: Bell, tone: 'bg-[#FFF8E1] text-[#D97706]' },
+  { label: 'Panduan', to: '/kepsek/panduan', icon: HelpCircle, tone: 'bg-[#FDECEC] text-[#DC2626]' },
+  { label: 'Akun', to: '/kepsek/akun', icon: User, tone: 'bg-[#F3EEFF] text-[#7C3AED]' },
+  { label: 'Asisten', to: null, icon: Bot, tone: 'bg-[#EEF2F8] text-[#0B3D5F]' },
+] as const
 
 const PERIODE: Record<string, number> = {
   'Bulan Ini': 0.97,
@@ -43,9 +66,9 @@ export function KepsekBeranda() {
   const med = ['text-amber-500', 'text-gray-400', 'text-orange-700']
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 lg:space-y-6">
       {/* Mobile Edlink Hero Card */}
-      <div className="lg:hidden relative left-1/2 -translate-x-1/2 w-screen -mt-6 px-4 pt-3 pb-6 bg-gradient-to-b from-[#0B3D5F] to-[#0E86C7]">
+      <div className="lg:hidden relative left-1/2 -translate-x-1/2 w-screen -mt-6 px-4 pt-3 pb-5 bg-[#0B3D5F]">
         <div className="bg-white rounded-2xl shadow-lg p-4">
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-line">
             <div>
@@ -74,6 +97,13 @@ export function KepsekBeranda() {
           </div>
         </div>
       </div>
+
+      <MobileAcademicMenu
+        title="Menu Pimpinan"
+        subtitle="Gunakan menu ini untuk memantau statistik, laporan, dan data sekolah"
+        items={MENU_AKADEMIK_KEPSEK}
+        className="!-mt-5 border-t-0 border-b-8"
+      />
 
       {/* Desktop Full-Width Blue Banner */}
       <div className="hidden lg:block relative left-1/2 -translate-x-1/2 w-screen -mt-6 sm:-mt-8 overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]">
@@ -114,6 +144,13 @@ export function KepsekBeranda() {
           </div>
         </div>
       </div>
+
+      <MobileAcademicMenu
+        title="Menu Pimpinan"
+        subtitle="Gunakan menu ini untuk memantau statistik, laporan, dan data sekolah"
+        items={MENU_AKADEMIK_KEPSEK}
+        className="!-mt-5 border-t-0 border-b-8"
+      />
 
       {/* Edlink 2-Column Body */}
       <div className="grid lg:grid-cols-[235px_1fr] gap-6 items-start">
@@ -256,6 +293,13 @@ export function KepsekBeranda() {
           </Card>
         </div>
       </div>
+
+      <MobileAcademicMenu
+        title="Menu Pimpinan"
+        subtitle="Gunakan menu ini untuk memantau statistik, laporan, dan data sekolah"
+        items={MENU_AKADEMIK_KEPSEK}
+        className="!-mt-5 border-t-0 border-b-8"
+      />
     </div>
   )
 }

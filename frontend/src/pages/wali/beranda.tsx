@@ -1,6 +1,18 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { AlertTriangle, Award, BookOpen, CalendarCheck, FileSpreadsheet } from 'lucide-react'
+import {
+  AlertTriangle,
+  Award,
+  Bell,
+  BookOpen,
+  Bot,
+  CalendarCheck,
+  CheckSquare,
+  FileSpreadsheet,
+  HelpCircle,
+  Megaphone,
+  User,
+} from 'lucide-react'
 import {
   Area,
   AreaChart,
@@ -14,8 +26,20 @@ import {
   YAxis,
 } from 'recharts'
 import { Badge, Card, CardTitle, DataTable, NameCell, StatusBadge, cn } from '@/components/ui'
+import { MobileAcademicMenu } from '@/pages/shared'
 import { bulanHadir, distribusiNilai, jurusanNama } from '@/lib/data'
 import { statusOf, useWaliData } from './common'
+
+const MENU_AKADEMIK_WALI = [
+  { label: 'Kelas', to: '/wali/kelas', icon: BookOpen, tone: 'bg-[#FFF8E1] text-[#D97706]' },
+  { label: 'Rekap Nilai', to: '/wali/rekap-nilai', icon: Award, tone: 'bg-[#F3EEFF] text-[#7C3AED]' },
+  { label: 'Kehadiran', to: '/wali/rekap-kehadiran', icon: CheckSquare, tone: 'bg-[#E8F8F0] text-[#059669]' },
+  { label: 'Pengumuman', to: '/wali/pengumuman', icon: Megaphone, tone: 'bg-[#FCE7F3] text-[#DB2777]' },
+  { label: 'Notifikasi', to: '/wali/notifikasi', icon: Bell, tone: 'bg-[#EBF4FF] text-[#1D72C2]' },
+  { label: 'Panduan', to: '/wali/panduan', icon: HelpCircle, tone: 'bg-[#E6F7FA] text-[#0891B2]' },
+  { label: 'Akun', to: '/wali/akun', icon: User, tone: 'bg-[#EEF2FF] text-[#4F46E5]' },
+  { label: 'Asisten', to: null, icon: Bot, tone: 'bg-[#EEF2F8] text-[#0B3D5F]' },
+] as const
 
 export function WaliBeranda() {
   const nav = useNavigate()
@@ -33,9 +57,9 @@ export function WaliBeranda() {
   const jurusan = jurusanNama(kelasInfo?.jurusan ?? '') || '-'
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 lg:space-y-6">
       {/* Mobile Edlink Hero Card */}
-      <div className="lg:hidden relative left-1/2 -translate-x-1/2 w-screen -mt-6 px-4 pt-3 pb-6 bg-gradient-to-b from-[#0B3D5F] to-[#0E86C7]">
+      <div className="lg:hidden relative left-1/2 -translate-x-1/2 w-screen -mt-6 px-4 pt-3 pb-5 bg-[#0B3D5F]">
         <div className="bg-white rounded-2xl shadow-lg p-4">
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-line">
             <div>
@@ -64,6 +88,13 @@ export function WaliBeranda() {
           </div>
         </div>
       </div>
+
+      <MobileAcademicMenu
+        title="Menu Perwalian"
+        subtitle="Gunakan menu ini untuk memantau kelas, nilai, dan kehadiran siswa"
+        items={MENU_AKADEMIK_WALI}
+        className="!-mt-5 border-t-0 border-b-8"
+      />
 
       {/* Desktop Full-Width Blue Banner */}
       <div className="hidden lg:block relative left-1/2 -translate-x-1/2 w-screen -mt-6 sm:-mt-8 overflow-hidden text-white shadow-soft bg-gradient-to-r from-[#0B3D5F] via-[#0d5485] to-[#0E86C7]">
@@ -105,6 +136,13 @@ export function WaliBeranda() {
         </div>
       </div>
 
+      <MobileAcademicMenu
+        title="Menu Perwalian"
+        subtitle="Gunakan menu ini untuk memantau kelas, nilai, dan kehadiran siswa"
+        items={MENU_AKADEMIK_WALI}
+        className="!-mt-5 border-t-0 border-b-8"
+      />
+
       {/* Edlink 2-Column Body */}
       <div className="grid lg:grid-cols-[235px_1fr] gap-6 items-start">
         <div className="space-y-4">
@@ -143,7 +181,7 @@ export function WaliBeranda() {
               {[
                 { to: '/wali/kelas', l: 'Kelas Perwalian', icon: BookOpen },
                 { to: '/wali/rekap-nilai', l: 'Rekap Nilai', icon: Award },
-                { to: '/wali/rekap-hadir', l: 'Rekap Kehadiran', icon: CalendarCheck },
+                { to: '/wali/rekap-kehadiran', l: 'Rekap Kehadiran', icon: CalendarCheck },
                 { to: '/wali/pengumuman', l: 'Pengumuman', icon: FileSpreadsheet },
               ].map((m) => (
                 <Link
@@ -261,6 +299,13 @@ export function WaliBeranda() {
           </div>
         </div>
       </div>
+
+      <MobileAcademicMenu
+        title="Menu Perwalian"
+        subtitle="Gunakan menu ini untuk memantau kelas, nilai, dan kehadiran siswa"
+        items={MENU_AKADEMIK_WALI}
+        className="!-mt-5 border-t-0 border-b-8"
+      />
     </div>
   )
 }
